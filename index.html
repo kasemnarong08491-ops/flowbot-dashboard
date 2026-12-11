@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Flow bot • Interactive Dashboard</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#F1F5F9;color:#0F172A}
+    .top{background:#0F172A;color:#fff;padding:20px 16px}
+    .wrap{max-width:960px;margin:0 auto}
+    .header-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:14px}
+    .card{background:#1E293B;padding:12px;border-radius:12px}
+    .card small{color:#94A3B8;display:block;font-size:12px}
+    .card b{font-size:20px;margin-top:4px;display:block}
+    .mini-btn{background:#334155;color:#E2E8F0;border:none;border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;margin-top:6px}
+    .mini-btn:hover{background:#475569}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#4F46E5;color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:600;border:none;cursor:pointer;font-size:14px}
+    .btn:hover{background:#4338CA}
+    .btn:disabled{opacity:.6;cursor:not-allowed}
+    .btn-green{background:#059669}.btn-green:hover{background:#047857}
+    .btn-amber{background:#D97706}.btn-amber:hover{background:#B45309}
+    .btn-ghost{background:#E2E8F0;color:#1E293B}.btn-ghost:hover{background:#CBD5E1}
+    .panel{background:#fff;border-radius:14px;padding:16px;margin:14px auto;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+    .add-form{display:grid;grid-template-columns:130px 1fr 130px auto;gap:10px;align-items:center}
+    .toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px}
+    .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    input,select{padding:10px 12px;border:1px solid #CBD5E1;border-radius:9px;font-size:14px;font-family:inherit;background:#fff}
+    input:focus,select:focus{outline:2px solid #818CF8;border-color:#6366F1}
+    .table-wrap{overflow-x:auto}
+    table{width:100%;border-collapse:collapse;font-size:14px}
+    th,td{padding:10px 8px;border-bottom:1px solid #E2E8F0;text-align:left;vertical-align:middle}
+    th{color:#64748B;font-size:12px}
+    .badge{padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;display:inline-block}
+    .inc{background:#ECFDF5;color:#059669}.exp{background:#FEF2F2;color:#DC2626}
+    .act-btn{border:none;border-radius:7px;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer;margin-left:4px}
+    .edit-btn{background:#EEF2FF;color:#4338CA}.edit-btn:hover{background:#E0E7FF}
+    .del-btn{background:#FEF2F2;color:#DC2626}.del-btn:hover{background:#FEE2E2}
+    .pill{font-size:12px;color:#CBD5E1;background:#1E293B;padding:6px 10px;border-radius:8px}
+    .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+    .modal-bg.open{display:flex}
+    .modal{background:#fff;border-radius:14px;padding:20px;width:100%;max-width:400px;box-shadow:0 20px 40px rgba(0,0,0,.2)}
+    .modal h3{margin:0 0 14px;font-size:18px}
+    .field{margin-bottom:12px}.field label{display:block;font-size:12px;color:#475569;margin-bottom:4px;font-weight:600}
+    .field input,.field select{width:100%}
+    .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+    .toast{position:fixed;bottom:20px;right:20px;background:#0F172A;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+    .toast.show{opacity:1}
+    @media(max-width:680px){.add-form{grid-template-columns:1fr 1fr}.add-form input[name=category]{grid-column:span 2}.add-form button{grid-column:span 2}}
+  </style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="header-row">
+    <div>
+      <small style="color:#818CF8;font-weight:700">FLOW BOT REAL-TIME DASHBOARD</small>
+      <h1 id="pageTitle" style="margin:6px 0 0">กำลังโหลดข้อมูล...</h1>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+      <span class="pill" id="expiryPill">กำลังเชื่อมต่อ...</span>
+      <button type="button" class="btn btn-amber" id="btnUndo">↩️ ย้อนกลับ</button>
+      <a class="btn btn-green" id="csvBtn" href="#" target="_blank" rel="noopener">📥 Excel</a>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><small>คงเหลือสุทธิ</small><b id="statNet">0 ฿</b></div>
+    <div class="card"><small>เงินต้น</small><b id="statBudget">0 ฿</b><button class="mini-btn" id="btnEditBudget" type="button">แก้เงินต้น</button></div>
+    <div class="card"><small>รายรับเพิ่ม</small><b id="statInc" style="color:#34D399">+0 ฿</b></div>
+    <div class="card"><small>รายจ่ายรวม</small><b id="statExp" style="color:#F87171">-0 ฿</b></div>
+    <div class="card"><small>จำนวนรายการ</small><b id="statCount">0 รายการ</b></div>
+  </div>
+</div></div>
+
+<div class="wrap">
+  <div class="panel">
+    <form class="add-form" id="addForm">
+      <select id="addType" name="type"><option value="expense">รายจ่าย (-)</option><option value="income">รายรับ (+)</option></select>
+      <input id="addCategory" name="category" type="text" placeholder="รายการ เช่น ค่าข้าว, ค่ารถ, เงินเดือน" required>
+      <input id="addAmount" name="amount" type="number" step="any" min="0.01" placeholder="จำนวนเงิน" required>
+      <button class="btn" type="submit" id="addSubmit">+ เพิ่มรายการ</button>
+    </form>
+  </div>
+
+  <div class="panel">
+    <div class="toolbar">
+      <div class="filters">
+        <input id="searchInput" type="search" placeholder="ค้นหารายการ...">
+        <select id="typeFilter"><option value="all">ทั้งหมด</option><option value="expense">เฉพาะรายจ่าย</option><option value="income">เฉพาะรายรับ</option></select>
+      </div>
+      <small style="color:#64748B">เพิ่ม/แก้ไข/ลบแล้วซิงก์เข้า LINE ทันที</small>
+    </div>
+    <div class="table-wrap">
+      <table><thead><tr><th>วัน-เวลา</th><th>ประเภท</th><th>รายการ</th><th style="text-align:right">จำนวนเงิน</th><th style="text-align:right">จัดการ</th></tr></thead>
+      <tbody id="txBody"><tr><td colspan="5" style="text-align:center;color:#64748B">กำลังโหลด...</td></tr></tbody></table>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="editModal">
+  <div class="modal">
+    <h3>แก้ไขรายการ</h3>
+    <form id="editForm">
+      <input type="hidden" id="editId">
+      <div class="field"><label>ประเภท</label><select id="editType"><option value="expense">รายจ่าย (-)</option><option value="income">รายรับ (+)</option></select></div>
+      <div class="field"><label>ชื่อรายการ</label><input id="editCategory" type="text" required></div>
+      <div class="field"><label>จำนวนเงิน (บาท)</label><input id="editAmount" type="number" step="any" min="0.01" required></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="editCancel">ยกเลิก</button>
+        <button type="submit" class="btn" id="editSave">บันทึก</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-bg" id="budgetModal">
+  <div class="modal">
+    <h3>ตั้งเงินต้น</h3>
+    <form id="budgetForm">
+      <div class="field"><label>เงินต้น (บาท)</label><input id="budgetInput" type="number" step="any" min="0" required></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="budgetCancel">ยกเลิก</button>
+        <button type="submit" class="btn" id="budgetSave">บันทึกเงินต้น</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  const params = new URLSearchParams(location.search);
+  const uid = params.get("uid") || "";
+  const y = params.get("y") || "";
+  const m = params.get("m") || "";
+  const exp = Number(params.get("exp") || "0");
+  const sig = params.get("sig") || "";
+  const apiBase = params.get("api") || "https://bbsqhblknssrswwfwpoi.supabase.co/functions/v1/line-webhook";
+  const qs = "uid=" + encodeURIComponent(uid) + "&y=" + encodeURIComponent(y) + "&m=" + encodeURIComponent(m) + "&exp=" + encodeURIComponent(String(exp)) + "&sig=" + encodeURIComponent(sig);
+  const apiUrl = apiBase.replace(/\/+$/, "") + "?view=api&" + qs;
+
+  const state = { budget: 0, carryOver: 0, exp, rows: [] };
+  const txBody = document.getElementById("txBody");
+  const searchInput = document.getElementById("searchInput");
+  const typeFilter = document.getElementById("typeFilter");
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+
+  function showToast(msg, isErr){
+    toastEl.textContent = msg;
+    toastEl.style.background = isErr ? "#DC2626" : "#0F172A";
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+  }
+
+  function formatTime(iso, fallback){
+    if (fallback) return fallback;
+    try {
+      const d = new Date(iso);
+      return d.toLocaleString("th-TH", { timeZone: "Asia/Bangkok", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+    } catch { return ""; }
+  }
+
+  function updateSummary(){
+    const rows = state.rows || [];
+    const budget = Number(state.budget || 0);
+    const carryOver = Number(state.carryOver || 0);
+    let inc = 0, expSum = 0;
+    for (const r of rows){
+      if (r.type === "income") inc += Number(r.amount || 0);
+      else expSum += Number(r.amount || 0);
+    }
+    const net = budget + carryOver + inc - expSum;
+    const netEl = document.getElementById("statNet");
+    netEl.textContent = net.toLocaleString() + " ฿";
+    netEl.style.color = net >= 0 ? "#10B981" : "#F87171";
+    document.getElementById("statBudget").textContent = budget.toLocaleString() + " ฿";
+    document.getElementById("statInc").textContent = "+" + inc.toLocaleString() + " ฿";
+    document.getElementById("statExp").textContent = "-" + expSum.toLocaleString() + " ฿";
+    document.getElementById("statCount").textContent = rows.length + " รายการ";
+  }
+
+  function renderTable(){
+    const q = searchInput.value.trim().toLowerCase();
+    const tf = typeFilter.value;
+    const rows = (state.rows || []).filter((r) => {
+      if (tf !== "all" && r.type !== tf) return false;
+      if (q && !String(r.category || "").toLowerCase().includes(q)) return false;
+      return true;
+    });
+    txBody.replaceChildren();
+    if (!rows.length){
+      const tr = document.createElement("tr");
+      const td = document.createElement("td");
+      td.colSpan = 5;
+      td.style.textAlign = "center";
+      td.style.color = "#64748B";
+      td.textContent = "ไม่พบรายการ";
+      tr.appendChild(td);
+      txBody.appendChild(tr);
+      return;
+    }
+    for (const r of rows){
+      const tr = document.createElement("tr");
+      const tdTime = document.createElement("td");
+      tdTime.textContent = formatTime(r.created_at, r.time_label);
+
+      const tdType = document.createElement("td");
+      const badge = document.createElement("span");
+      badge.className = "badge " + (r.type === "income" ? "inc" : "exp");
+      badge.textContent = r.type === "income" ? "รายรับ" : "รายจ่าย";
+      tdType.appendChild(badge);
+
+      const tdCat = document.createElement("td");
+      tdCat.textContent = r.category || "";
+
+      const tdAmt = document.createElement("td");
+      tdAmt.style.textAlign = "right";
+      tdAmt.style.fontWeight = "700";
+      tdAmt.style.color = r.type === "income" ? "#059669" : "#DC2626";
+      tdAmt.textContent = (r.type === "income" ? "+" : "-") + Number(r.amount || 0).toLocaleString() + " ฿";
+
+      const tdAct = document.createElement("td");
+      tdAct.style.textAlign = "right";
+      tdAct.style.whiteSpace = "nowrap";
+
+      const btnEdit = document.createElement("button");
+      btnEdit.type = "button";
+      btnEdit.className = "act-btn edit-btn";
+      btnEdit.textContent = "แก้ไข";
+      btnEdit.onclick = () => openEditModal(r);
+
+      const btnDel = document.createElement("button");
+      btnDel.type = "button";
+      btnDel.className = "act-btn del-btn";
+      btnDel.textContent = "ลบ";
+      btnDel.onclick = () => deleteTx(r);
+
+      tdAct.append(btnEdit, btnDel);
+      tr.append(tdTime, tdType, tdCat, tdAmt, tdAct);
+      txBody.appendChild(tr);
+    }
+  }
+
+  function applyServerState(data){
+    if (data.label) document.getElementById("pageTitle").textContent = "สรุปการเงิน (" + data.label + ")";
+    if (data.csvUrl) document.getElementById("csvBtn").href = data.csvUrl;
+    state.budget = Number(data.budget || 0);
+    if (data.carryOver !== undefined) state.carryOver = Number(data.carryOver || 0);
+    state.rows = (data.rows || []).map((r) => ({
+      id: String(r.id),
+      type: r.type === "income" ? "income" : "expense",
+      category: String(r.category || ""),
+      amount: Number(r.amount || 0),
+      created_at: String(r.created_at || ""),
+      time_label: r.time_label || formatTime(r.created_at, ""),
+    }));
+    updateSummary();
+    renderTable();
+  }
+
+  async function loadInitial(){
+    if (!uid || !sig) {
+      document.getElementById("pageTitle").textContent = "กรุณาเปิดลิงก์จากปุ่มใน LINE";
+      txBody.replaceChildren();
+      return;
+    }
+    try {
+      const res = await fetch(apiUrl);
+      const data = await res.json();
+      if (!res.ok || !data.ok) throw new Error(data.error || "โหลดข้อมูลไม่สำเร็จ");
+      applyServerState(data);
+    } catch (err) {
+      document.getElementById("pageTitle").textContent = "โหลดข้อมูลไม่สำเร็จ";
+      showToast(err.message || "เกิดข้อผิดพลาด", true);
+    }
+  }
+
+  async function callApi(payload){
+    const res = await fetch(apiUrl, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      body: JSON.stringify(payload),
+    });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || "ซิงก์ไม่สำเร็จ");
+    applyServerState(data);
+  }
+
+  document.getElementById("addForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("addSubmit");
+    btn.disabled = true;
+    try {
+      await callApi({
+        action: "add",
+        type: document.getElementById("addType").value,
+        category: document.getElementById("addCategory").value.trim(),
+        amount: Number(document.getElementById("addAmount").value),
+      });
+      document.getElementById("addCategory").value = "";
+      document.getElementById("addAmount").value = "";
+      showToast("เพิ่มรายการและซิงก์แล้ว");
+    } catch (err) {
+      showToast(err.message || "เกิดข้อผิดพลาด", true);
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  document.getElementById("btnUndo").onclick = async () => {
+    const btn = document.getElementById("btnUndo");
+    btn.disabled = true;
+    try {
+      await callApi({ action: "undo" });
+      showToast("ย้อนกลับรายการล่าสุดแล้ว");
+    } catch (err) {
+      showToast(err.message || "ยังไม่มีรายการให้ย้อนกลับ", true);
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  const editModal = document.getElementById("editModal");
+  function openEditModal(r){
+    document.getElementById("editId").value = r.id;
+    document.getElementById("editType").value = r.type;
+    document.getElementById("editCategory").value = r.category;
+    document.getElementById("editAmount").value = r.amount;
+    editModal.classList.add("open");
+  }
+  document.getElementById("editCancel").onclick = () => editModal.classList.remove("open");
+  document.getElementById("editForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("editSave");
+    btn.disabled = true;
+    try {
+      await callApi({
+        action: "edit",
+        id: document.getElementById("editId").value,
+        type: document.getElementById("editType").value,
+        category: document.getElementById("editCategory").value.trim(),
+        amount: Number(document.getElementById("editAmount").value),
+      });
+      editModal.classList.remove("open");
+      showToast("แก้ไขรายการแล้ว");
+    } catch (err) {
+      showToast(err.message || "เกิดข้อผิดพลาด", true);
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  async function deleteTx(r){
+    if (!confirm("ต้องการลบรายการ '" + r.category + "' (" + Number(r.amount).toLocaleString() + " ฿) ใช่ไหม?")) return;
+    try {
+      await callApi({ action: "delete", id: r.id });
+      showToast("ลบรายการแล้ว (กดย้อนกลับได้)");
+    } catch (err) {
+      showToast(err.message || "เกิดข้อผิดพลาด", true);
+    }
+  }
+
+  const budgetModal = document.getElementById("budgetModal");
+  document.getElementById("btnEditBudget").onclick = () => {
+    document.getElementById("budgetInput").value = state.budget || 0;
+    budgetModal.classList.add("open");
+  };
+  document.getElementById("budgetCancel").onclick = () => budgetModal.classList.remove("open");
+  document.getElementById("budgetForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("budgetSave");
+    btn.disabled = true;
+    try {
+      await callApi({ action: "set_budget", budget: Number(document.getElementById("budgetInput").value) });
+      budgetModal.classList.remove("open");
+      showToast("อัปเดตเงินต้นแล้ว");
+    } catch (err) {
+      showToast(err.message || "เกิดข้อผิดพลาด", true);
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  function updateExpiry(){
+    const rem = Math.max(0, Math.floor((Number(state.exp || 0) - Date.now()) / 60000));
+    document.getElementById("expiryPill").textContent = rem > 0 ? "ซิงก์ได้อีก ~" + rem + " นาที" : "ลิงก์หมดอายุ (ขอลิงก์ใหม่ใน LINE)";
+  }
+
+  searchInput.oninput = renderTable;
+  typeFilter.onchange = renderTable;
+  updateExpiry();
+  setInterval(updateExpiry, 30000);
+  loadInitial();
+})();
+</script>
+</body>
+</html>
