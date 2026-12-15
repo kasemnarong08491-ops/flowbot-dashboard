@@ -5,49 +5,93 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
   <title>Flow bot • Interactive Dashboard</title>
   <style>
+    :root{
+      --bg:#F8FAFC;--bg-glow:radial-gradient(circle at 10% 0%,rgba(199,210,254,.45),transparent 45%),radial-gradient(circle at 90% 10%,rgba(167,243,208,.4),transparent 42%),radial-gradient(circle at 50% 100%,rgba(254,205,211,.3),transparent 45%);
+      --panel:rgba(255,255,255,.88);--panel-border:#E2E8F0;--card:#FFFFFF;--card-border:#E2E8F0;
+      --text:#1E293B;--muted:#64748B;--input-bg:#FFFFFF;--input-border:#CBD5E1;
+      --row-border:#F1F5F9;--modal-bg:#FFFFFF;--ghost-bg:#F1F5F9;--ghost-text:#334155;
+      --top-bg:linear-gradient(135deg,#EEF2FF 0%,#ECFDF5 55%,#FFF1F2 100%);
+    }
+    body.dark{
+      --bg:#0B1120;--bg-glow:radial-gradient(circle at 15% 0%,rgba(56,189,248,.12),transparent 42%);
+      --panel:rgba(15,23,42,.82);--panel-border:rgba(148,163,184,.2);--card:#1E293B;--card-border:rgba(148,163,184,.16);
+      --text:#F1F5F9;--muted:#94A3B8;--input-bg:#0F172A;--input-border:#334155;
+      --row-border:rgba(148,163,184,.12);--modal-bg:#0F172A;--ghost-bg:#1E293B;--ghost-text:#E2E8F0;
+      --top-bg:linear-gradient(135deg,#1E1B4B 0%,#0F172A 100%);
+    }
     *{box-sizing:border-box}
-    body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#F1F5F9;color:#0F172A}
-    .top{background:#0F172A;color:#fff;padding:20px 16px}
+    body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);background-image:var(--bg-glow);color:var(--text);min-height:100vh;transition:background .2s,color .2s}
+    .top{background:var(--top-bg);border-bottom:1px solid var(--panel-border);color:var(--text);padding:22px 16px}
+    body.dark .top{color:#F8FAFC}
     .wrap{max-width:960px;margin:0 auto}
     .header-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:14px}
-    .card{background:#1E293B;padding:12px;border-radius:12px}
-    .card small{color:#94A3B8;display:block;font-size:12px}
-    .card b{font-size:20px;margin-top:4px;display:block}
-    .mini-btn{background:#334155;color:#E2E8F0;border:none;border-radius:6px;padding:4px 8px;font-size:11px;cursor:pointer;margin-top:6px}
-    .mini-btn:hover{background:#475569}
-    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#4F46E5;color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:600;border:none;cursor:pointer;font-size:14px}
-    .btn:hover{background:#4338CA}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:16px}
+    .card{background:var(--card);border:1px solid var(--card-border);padding:13px;border-radius:16px;box-shadow:0 4px 16px rgba(15,23,42,.04)}
+    body:not(.dark) .grid .card:nth-child(1){background:#EFF6FF;border-color:#BFDBFE}
+    body:not(.dark) .grid .card:nth-child(2){background:#F5F3FF;border-color:#DDD6FE}
+    body:not(.dark) .grid .card:nth-child(3){background:#ECFDF5;border-color:#A7F3D0}
+    body:not(.dark) .grid .card:nth-child(4){background:#FFF1F2;border-color:#FECDD3}
+    body:not(.dark) .grid .card:nth-child(5){background:#FFFBEB;border-color:#FDE68A}
+    body:not(.dark) .grid .card:nth-child(6){background:#FFFFFF;border-color:#E2E8F0}
+    .card small{color:var(--muted);display:block;font-size:12px;font-weight:600}
+    .card b{font-size:20px;margin-top:4px;display:block;color:var(--text)}
+    .ring-card{display:flex;align-items:center;gap:10px}
+    .ring-svg{width:46px;height:46px;transform:rotate(-90deg);flex-shrink:0}
+    .ring-bg{fill:none;stroke:#E2E8F0;stroke-width:5}
+    body.dark .ring-bg{stroke:rgba(148,163,184,.2)}
+    .ring-fg{fill:none;stroke:#34D399;stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .5s ease,stroke .3s ease}
+    .mini-btn{background:#EDE9FE;color:#5B21B6;border:none;border-radius:7px;padding:4px 9px;font-size:11px;font-weight:600;cursor:pointer;margin-top:6px}
+    .mini-btn:hover{background:#DDD6FE}
+    body.dark .mini-btn{background:rgba(139,92,246,.22);color:#DDD6FE}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:linear-gradient(135deg,#818CF8,#6366F1);color:#fff;text-decoration:none;padding:10px 14px;border-radius:12px;font-weight:600;border:none;cursor:pointer;font-size:14px;box-shadow:0 3px 12px rgba(99,102,241,.2)}
+    .btn:hover{filter:brightness(1.05)}
     .btn:disabled{opacity:.6;cursor:not-allowed}
-    .btn-green{background:#059669}.btn-green:hover{background:#047857}
-    .btn-amber{background:#D97706}.btn-amber:hover{background:#B45309}
-    .btn-ghost{background:#E2E8F0;color:#1E293B}.btn-ghost:hover{background:#CBD5E1}
-    .panel{background:#fff;border-radius:14px;padding:16px;margin:14px auto;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+    .btn-green{background:linear-gradient(135deg,#34D399,#10B981);box-shadow:0 3px 12px rgba(16,185,129,.2)}
+    .btn-amber{background:linear-gradient(135deg,#FBBF24,#F59E0B);color:#fff;box-shadow:0 3px 12px rgba(245,158,11,.2)}
+    .btn-theme{background:var(--card);border:1px solid var(--card-border);color:var(--text);padding:8px 12px;font-size:12px;box-shadow:none}
+    .btn-ghost{background:var(--ghost-bg);color:var(--ghost-text);box-shadow:none}.btn-ghost:hover{opacity:.88}
+    .panel{background:var(--panel);border:1px solid var(--panel-border);border-radius:18px;padding:18px;margin:14px auto;backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(15,23,42,.04)}
     .add-form{display:grid;grid-template-columns:130px 1fr 130px auto;gap:10px;align-items:center}
     .toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px}
     .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-    input,select{padding:10px 12px;border:1px solid #CBD5E1;border-radius:9px;font-size:14px;font-family:inherit;background:#fff}
-    input:focus,select:focus{outline:2px solid #818CF8;border-color:#6366F1}
+    input,select{padding:10px 12px;border:1px solid var(--input-border);border-radius:11px;font-size:14px;font-family:inherit;background:var(--input-bg);color:var(--text)}
+    input:focus,select:focus{outline:2px solid #A5B4FC;border-color:#818CF8}
     .table-wrap{overflow-x:auto}
     table{width:100%;border-collapse:collapse;font-size:14px}
-    th,td{padding:10px 8px;border-bottom:1px solid #E2E8F0;text-align:left;vertical-align:middle}
-    th{color:#64748B;font-size:12px}
-    .badge{padding:3px 9px;border-radius:999px;font-size:12px;font-weight:600;display:inline-block}
-    .inc{background:#ECFDF5;color:#059669}.exp{background:#FEF2F2;color:#DC2626}
-    .act-btn{border:none;border-radius:7px;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer;margin-left:4px}
-    .edit-btn{background:#EEF2FF;color:#4338CA}.edit-btn:hover{background:#E0E7FF}
-    .del-btn{background:#FEF2F2;color:#DC2626}.del-btn:hover{background:#FEE2E2}
-    .pill{font-size:12px;color:#CBD5E1;background:#1E293B;padding:6px 10px;border-radius:8px}
-    .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+    th,td{padding:11px 8px;border-bottom:1px solid var(--row-border);text-align:left;vertical-align:middle}
+    th{color:var(--muted);font-size:12px}
+    .badge{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;display:inline-block}
+    .inc{background:#D1FAE5;color:#065F46}body.dark .inc{background:rgba(16,185,129,.18);color:#34D399}
+    .exp{background:#FFE4E6;color:#9F1239}body.dark .exp{background:rgba(244,63,94,.18);color:#FB7185}
+    .act-btn{border:none;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:600;cursor:pointer;margin-left:4px}
+    .edit-btn{background:#EEF2FF;color:#4F46E5}.edit-btn:hover{background:#E0E7FF}
+    .del-btn{background:#FFE4E6;color:#E11D48}.del-btn:hover{background:#FECDD3}
+    body.dark .edit-btn{background:rgba(99,102,241,.2);color:#A5B4FC}
+    body.dark .del-btn{background:rgba(244,63,94,.2);color:#FDA4AF}
+    .pill{font-size:12px;color:#4F46E5;background:#EEF2FF;border:1px solid #C7D2FE;padding:6px 10px;border-radius:10px;font-weight:600}
+    body.dark .pill{color:#A5B4FC;background:rgba(99,102,241,.15);border-color:rgba(99,102,241,.3)}
+    .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
     .modal-bg.open{display:flex}
-    .modal{background:#fff;border-radius:14px;padding:20px;width:100%;max-width:400px;box-shadow:0 20px 40px rgba(0,0,0,.2)}
+    .modal{background:var(--modal-bg);border:1px solid var(--panel-border);color:var(--text);border-radius:18px;padding:20px;width:100%;max-width:400px;box-shadow:0 20px 50px rgba(15,23,42,.18)}
     .modal h3{margin:0 0 14px;font-size:18px}
-    .field{margin-bottom:12px}.field label{display:block;font-size:12px;color:#475569;margin-bottom:4px;font-weight:600}
+    .field{margin-bottom:12px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:600}
     .field input,.field select{width:100%}
     .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
-    .toast{position:fixed;bottom:20px;right:20px;background:#0F172A;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
+    .toast{position:fixed;bottom:20px;right:20px;background:#1E293B;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
     .toast.show{opacity:1}
     @media(max-width:680px){.add-form{grid-template-columns:1fr 1fr}.add-form input[name=category]{grid-column:span 2}.add-form button{grid-column:span 2}}
+    .trend-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+    .trend-legend{display:flex;gap:12px;font-size:12px;color:var(--muted);align-items:center}
+    .dot-inc{display:inline-block;width:10px;height:10px;border-radius:3px;background:#6EE7B7;margin-right:4px}
+    .dot-exp{display:inline-block;width:10px;height:10px;border-radius:3px;background:#A5B4FC;margin-right:4px}
+    .trend-bars{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;height:150px;padding-top:18px;border-bottom:1px solid var(--row-border)}
+    .trend-col{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:4px}
+    .trend-pair{display:flex;gap:4px;align-items:flex-end;height:110px;width:100%;justify-content:center}
+    .bar{width:15px;border-radius:6px 6px 0 0;min-height:3px;transition:height .25s ease}
+    .bar-inc{background:linear-gradient(180deg,#6EE7B7,#34D399)}
+    .bar-exp{background:linear-gradient(180deg,#A5B4FC,#818CF8)}
+    .trend-lbl{font-size:12px;font-weight:600;color:var(--muted);margin-top:6px}
+    .trend-amt{font-size:10px;color:var(--muted);white-space:nowrap}
   </style>
 </head>
 <body>
@@ -59,6 +103,7 @@
     </div>
     <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
       <span class="pill" id="expiryPill">กำลังเชื่อมต่อ...</span>
+      <button type="button" class="btn btn-theme" id="btnTheme">🌙 โหมดมืด</button>
       <button type="button" class="btn btn-amber" id="btnUndo">↩️ ย้อนกลับ</button>
       <a class="btn btn-green" id="csvBtn" href="#" target="_blank" rel="noopener">📥 Excel</a>
     </div>
@@ -66,13 +111,33 @@
   <div class="grid">
     <div class="card"><small>คงเหลือสุทธิ</small><b id="statNet">0 ฿</b></div>
     <div class="card"><small>เงินต้น</small><b id="statBudget">0 ฿</b><button class="mini-btn" id="btnEditBudget" type="button">แก้เงินต้น</button></div>
-    <div class="card"><small>รายรับเพิ่ม</small><b id="statInc" style="color:#34D399">+0 ฿</b></div>
-    <div class="card"><small>รายจ่ายรวม</small><b id="statExp" style="color:#F87171">-0 ฿</b></div>
+    <div class="card"><small>รายรับเพิ่ม</small><b id="statInc" style="color:#059669">+0 ฿</b></div>
+    <div class="card"><small>รายจ่ายรวม</small><b id="statExp" style="color:#E11D48">-0 ฿</b></div>
     <div class="card"><small>จำนวนรายการ</small><b id="statCount">0 รายการ</b></div>
+    <div class="card ring-card">
+      <svg class="ring-svg" viewBox="0 0 44 44">
+        <circle class="ring-bg" cx="22" cy="22" r="18"></circle>
+        <circle class="ring-fg" id="healthRing" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="113.1"></circle>
+      </svg>
+      <div>
+        <small id="ringLabel">ใช้งบ 0%</small>
+        <b id="safeDaily" style="font-size:16px;color:#4F46E5">0 ฿/วัน</b>
+      </div>
+    </div>
   </div>
 </div></div>
 
 <div class="wrap">
+  <div class="panel" id="trendPanel" style="display:none">
+    <div class="trend-head">
+      <strong style="font-size:15px">แนวโน้มรายรับ–รายจ่าย 6 เดือนล่าสุด</strong>
+      <div class="trend-legend">
+        <span><i class="dot-inc"></i>รายรับ</span>
+        <span><i class="dot-exp"></i>รายจ่าย</span>
+      </div>
+    </div>
+    <div class="trend-bars" id="trendBars"></div>
+  </div>
   <div class="panel">
     <form class="add-form" id="addForm">
       <select id="addType" name="type"><option value="expense">รายจ่าย (-)</option><option value="income">รายรับ (+)</option></select>
@@ -140,11 +205,23 @@
   const qs = "uid=" + encodeURIComponent(uid) + "&y=" + encodeURIComponent(y) + "&m=" + encodeURIComponent(m) + "&exp=" + encodeURIComponent(String(exp)) + "&sig=" + encodeURIComponent(sig);
   const apiUrl = apiBase.replace(/\/+$/, "") + "?view=api&" + qs;
 
-  const state = { budget: 0, carryOver: 0, exp, rows: [] };
+  const state = { budget: 0, carryOver: 0, debtCashAdj: 0, monthlyTrend: [], exp, rows: [] };
   const txBody = document.getElementById("txBody");
   const searchInput = document.getElementById("searchInput");
   const typeFilter = document.getElementById("typeFilter");
   const toastEl = document.getElementById("toast");
+  const btnTheme = document.getElementById("btnTheme");
+  try {
+    if (localStorage.getItem("flowbot_theme") === "dark") {
+      document.body.classList.add("dark");
+      btnTheme.textContent = "🌸 พาสเทล";
+    }
+  } catch {}
+  btnTheme.onclick = () => {
+    const isDark = document.body.classList.toggle("dark");
+    btnTheme.textContent = isDark ? "🌸 พาสเทล" : "🌙 โหมดมืด";
+    try { localStorage.setItem("flowbot_theme", isDark ? "dark" : "pastel"); } catch {}
+  };
   let toastTimer = null;
 
   function showToast(msg, isErr){
@@ -163,6 +240,48 @@
     } catch { return ""; }
   }
 
+  function renderTrend(){
+    const panel = document.getElementById("trendPanel");
+    const box = document.getElementById("trendBars");
+    if (!state.monthlyTrend || state.monthlyTrend.length === 0) {
+      panel.style.display = "none";
+      return;
+    }
+    panel.style.display = "block";
+    box.replaceChildren();
+    const maxVal = Math.max(1, ...state.monthlyTrend.flatMap((t) => [Number(t.income || 0), Number(t.expense || 0)]));
+    for (const item of state.monthlyTrend) {
+      const inc = Number(item.income || 0);
+      const expAmt = Number(item.expense || 0);
+      const col = document.createElement("div");
+      col.className = "trend-col";
+
+      const amtLbl = document.createElement("div");
+      amtLbl.className = "trend-amt";
+      amtLbl.textContent = expAmt > 0 ? "-" + expAmt.toLocaleString("th-TH") : (inc > 0 ? "+" + inc.toLocaleString("th-TH") : "0");
+
+      const pair = document.createElement("div");
+      pair.className = "trend-pair";
+      pair.title = `${item.label}: รายรับ +${inc.toLocaleString("th-TH")} บ. | รายจ่าย -${expAmt.toLocaleString("th-TH")} บ.`;
+
+      const bInc = document.createElement("div");
+      bInc.className = "bar bar-inc";
+      bInc.style.height = Math.max(2, Math.round((inc / maxVal) * 105)) + "px";
+
+      const bExp = document.createElement("div");
+      bExp.className = "bar bar-exp";
+      bExp.style.height = Math.max(2, Math.round((expAmt / maxVal) * 105)) + "px";
+
+      pair.append(bInc, bExp);
+      const lbl = document.createElement("div");
+      lbl.className = "trend-lbl";
+      lbl.textContent = item.label;
+
+      col.append(amtLbl, pair, lbl);
+      box.appendChild(col);
+    }
+  }
+
   function updateSummary(){
     const rows = state.rows || [];
     const budget = Number(state.budget || 0);
@@ -172,14 +291,31 @@
       if (r.type === "income") inc += Number(r.amount || 0);
       else expSum += Number(r.amount || 0);
     }
-    const net = budget + carryOver + inc - expSum;
+    const net = budget + carryOver + inc - expSum + Number(state.debtCashAdj || 0);
     const netEl = document.getElementById("statNet");
     netEl.textContent = net.toLocaleString() + " ฿";
-    netEl.style.color = net >= 0 ? "#10B981" : "#F87171";
+    netEl.style.color = net >= 0 ? "#059669" : "#E11D48";
     document.getElementById("statBudget").textContent = budget.toLocaleString() + " ฿";
     document.getElementById("statInc").textContent = "+" + inc.toLocaleString() + " ฿";
     document.getElementById("statExp").textContent = "-" + expSum.toLocaleString() + " ฿";
     document.getElementById("statCount").textContent = rows.length + " รายการ";
+
+    const totalAvail = budget + carryOver + inc;
+    const usedPct = totalAvail > 0 ? Math.min(100, Math.round((expSum / totalAvail) * 100)) : 0;
+    const ringEl = document.getElementById("healthRing");
+    if (ringEl) {
+      const circ = 113.1;
+      ringEl.style.strokeDashoffset = String(circ - (circ * usedPct) / 100);
+      ringEl.style.stroke = usedPct >= 90 ? "#EF4444" : usedPct >= 70 ? "#F59E0B" : "#10B981";
+    }
+    const bkkNow = new Date(Date.now() + 7 * 3600 * 1000);
+    const daysInMonth = new Date(Date.UTC(bkkNow.getUTCFullYear(), bkkNow.getUTCMonth() + 1, 0)).getUTCDate();
+    const remDays = Math.max(1, daysInMonth - bkkNow.getUTCDate() + 1);
+    const dailySafe = Math.max(0, Math.floor(net / remDays));
+    const ringLbl = document.getElementById("ringLabel");
+    const safeEl = document.getElementById("safeDaily");
+    if (ringLbl) ringLbl.textContent = "ใช้งบ " + usedPct + "% (" + remDays + " วัน)";
+    if (safeEl) safeEl.textContent = dailySafe.toLocaleString() + " ฿/วัน";
   }
 
   function renderTable(){
@@ -249,6 +385,8 @@
     if (data.csvUrl) document.getElementById("csvBtn").href = data.csvUrl;
     state.budget = Number(data.budget || 0);
     if (data.carryOver !== undefined) state.carryOver = Number(data.carryOver || 0);
+    if (data.debtCashAdj !== undefined) state.debtCashAdj = Number(data.debtCashAdj || 0);
+    if (Array.isArray(data.monthlyTrend)) state.monthlyTrend = data.monthlyTrend;
     state.rows = (data.rows || []).map((r) => ({
       id: String(r.id),
       type: r.type === "income" ? "income" : "expense",
@@ -258,6 +396,7 @@
       time_label: r.time_label || formatTime(r.created_at, ""),
     }));
     updateSummary();
+    renderTrend();
     renderTable();
   }
 
