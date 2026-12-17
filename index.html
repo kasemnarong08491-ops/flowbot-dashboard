@@ -254,6 +254,7 @@
     <button type="button" class="tab-btn active" data-tab="tx">💸 รายการ <span class="tab-cnt" id="cntTx">0</span></button>
     <button type="button" class="tab-btn" data-tab="goals">🎯 งบหมวด & กระปุก <span class="tab-cnt" id="cntGoals">0</span></button>
     <button type="button" class="tab-btn" data-tab="bills">🧾 บิล / ซับ / ค้างจ่าย <span class="tab-cnt" id="cntBills">0</span></button>
+    <button type="button" class="tab-btn" data-tab="inst">💳 ตารางผ่อน <span class="tab-cnt" id="cntInst">0</span></button>
     <button type="button" class="tab-btn" data-tab="debts">🤝 หนี้ <span class="tab-cnt" id="cntDebts">0</span></button>
     <button type="button" class="tab-btn" data-tab="notes">📝 งาน & โน้ต <span class="tab-cnt" id="cntNotes">0</span></button>
   </div>
@@ -330,6 +331,20 @@
         </div>
         <div id="billsBox"></div>
       </div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-inst">
+    <div class="panel">
+      <div class="chart-head">
+        <h3 style="margin:0;font-size:15.5px">💳 ตารางผ่อนสินค้า & บิล (Installments)</h3>
+        <button type="button" class="btn btn-sm" id="btnOpenInst">➕ เพิ่มแผนผ่อน</button>
+      </div>
+      <div class="rep-kpis" style="margin:12px 0">
+        <div class="rep-kpi" style="background:#EEF2FF;border-color:#C7D2FE"><small>ยอดหนี้ผ่อนคงเหลือทั้งหมด</small><b id="instTotalRemain" style="color:#4F46E5">0 ฿</b></div>
+        <div class="rep-kpi" style="background:#FFF1F2;border-color:#FECDD3"><small id="instNextLbl">ต้องจ่ายเดือนหน้า</small><b id="instNextTotal" style="color:#E11D48">0 ฿</b></div>
+      </div>
+      <div id="instBox"></div>
     </div>
   </div>
 
@@ -435,7 +450,7 @@
         <div class="chip-row" id="cbCatChips">
           <button type="button" class="q-chip" data-cb="อาหาร">อาหาร</button>
           <button type="button" class="q-chip" data-cb="กาแฟ">กาแฟ</button>
-          <button type="button" class="q-chip" data-cb="เติมเกม">เติมเกม</button>
+          <button type="button" class="q-chip" data-cb="ค่าเติมเกม">เติมเกม</button>
           <button type="button" class="q-chip" data-cb="ซื้อเกม">ซื้อเกม</button>
           <button type="button" class="q-chip" data-cb="ค่ารถ">ค่ารถ</button>
           <button type="button" class="q-chip" data-cb="ของใช้">ของใช้</button>
@@ -510,6 +525,54 @@
   </div>
 </div>
 
+<div class="modal-bg" id="instModal">
+  <div class="modal" style="max-width:440px">
+    <h3>💳 เพิ่มแผนผ่อนใหม่</h3>
+    <form id="instForm">
+      <input type="hidden" id="instMode" value="equal">
+      <div class="seg-full">
+        <button type="button" id="instModeEqual" class="active-inc">เท่ากันทุกงวด</button>
+        <button type="button" id="instModeCustom">ไม่เท่ากันแต่ละงวด</button>
+      </div>
+      <div class="field"><label>ชื่อรายการผ่อน</label><input id="instName" type="text" placeholder="เช่น ไอแพด, SPayLater, LazPayLater" required></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field"><label>เริ่มจ่ายเดือน</label><input id="instStartYM" type="month" required></div>
+        <div class="field"><label>ครบกำหนดทุกวันที่ (1–31)</label><input id="instDueDay" type="number" min="1" max="31" value="5" required></div>
+      </div>
+      <div id="instEqualFields" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="field"><label>ยอดต่องวด (บาท)</label><input id="instMonthlyAmt" type="number" step="any" min="0.01" placeholder="เช่น 1500"></div>
+        <div class="field"><label>จำนวนงวด (เดือน)</label><input id="instMonths" type="number" min="1" max="60" placeholder="เช่น 10"></div>
+      </div>
+      <div id="instCustomFields" style="display:none">
+        <div class="field">
+          <label>ยอดแต่ละงวด (ใส่บรรทัดละ 1 เดือน เรียงตามเดือน)</label>
+          <textarea id="instCustomLines" rows="5" placeholder="1677.29&#10;968.39&#10;823.73&#10;105.67&#10;53.25" style="width:100%;padding:10px;border:1px solid var(--input-border);border-radius:10px;font-family:inherit;font-size:13.5px;background:var(--input-bg);color:var(--text)"></textarea>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="instCancel">ยกเลิก</button>
+        <button type="submit" class="btn" id="instSave">บันทึกตารางผ่อน</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-bg" id="payInstModal">
+  <div class="modal">
+    <h3>✅ ยืนยันจ่ายค่างวดผ่อน</h3>
+    <form id="payInstForm">
+      <input type="hidden" id="payInstId">
+      <input type="hidden" id="payInstIdx">
+      <p id="payInstDesc" style="font-size:13px;color:var(--muted);margin:0 0 12px"></p>
+      <div class="field"><label>ยอดที่จ่ายจริง (แก้ได้กรณีมีดอกเบี้ยหรือจ่ายโปะ)</label><input id="payInstAmount" type="number" step="any" min="0.01" required></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="payInstCancel">ยกเลิก</button>
+        <button type="submit" class="btn btn-green" id="payInstSubmit">ยืนยันจ่าย & ลงรายจ่าย</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -518,7 +581,7 @@
   const mode = (params.get("mode") || "").toLowerCase();
   if (mode !== "report" && mode !== "manual") return;
 
-  document.querySelectorAll(".top, .wrap, #addModal, #editModal, #budgetModal, #catBudgetModal, #goalModal, #payableModal, #billModal").forEach((el) => { el.style.display = "none"; });
+  document.querySelectorAll(".top, .wrap, #addModal, #editModal, #budgetModal, #catBudgetModal, #goalModal, #payableModal, #billModal, #instModal, #payInstModal").forEach((el) => { el.style.display = "none"; });
 
   if (mode === "manual") {
     document.title = "คู่มือใช้งานฉบับเต็ม - Flow bot";
@@ -673,7 +736,7 @@
     budget: 0, carryOver: 0, debtCashAdj: 0, lentTotal: 0, borrowedTotal: 0,
     monthlyTrend: [], prevMonthExpense: 0, prevMonthIncome: 0,
     categoryBudgets: {}, savingsGoals: [], pendingPayables: [], totalSaved: 0, pendingPayablesTotal: 0,
-    bills: [], debts: [], reminders: [], notes: [], promptpayId: "", ownerName: "",
+    bills: [], installments: [], debts: [], reminders: [], notes: [], promptpayId: "", ownerName: "",
     exp, rows: [], donutKind: "expense", dateRange: "all", selectedIds: new Set(),
   };
 
@@ -765,6 +828,7 @@
     if (data.totalSaved !== undefined) state.totalSaved = Number(data.totalSaved || 0);
     if (data.pendingPayablesTotal !== undefined) state.pendingPayablesTotal = Number(data.pendingPayablesTotal || 0);
     if (Array.isArray(data.bills)) state.bills = data.bills;
+    if (Array.isArray(data.installments)) state.installments = data.installments;
     if (Array.isArray(data.debts)) state.debts = data.debts;
     if (Array.isArray(data.reminders)) state.reminders = data.reminders;
     if (Array.isArray(data.notes)) state.notes = data.notes;
@@ -843,6 +907,7 @@
     document.getElementById("cntTx").textContent = String(state.rows.length);
     document.getElementById("cntGoals").textContent = String(Object.keys(state.categoryBudgets).length + state.savingsGoals.length);
     document.getElementById("cntBills").textContent = String(state.pendingPayables.length + state.bills.length);
+    document.getElementById("cntInst").textContent = String((state.installments || []).filter((p) => (p.rounds || []).some((r) => !r.paid)).length);
     document.getElementById("cntDebts").textContent = String(state.debts.length);
     document.getElementById("cntNotes").textContent = String(state.reminders.filter((r) => !r.is_done).length + state.notes.length);
   }
@@ -1178,6 +1243,87 @@
     }
   }
 
+  const TH_MON = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+  function fmtYM(ym){
+    const parts = String(ym || "").split("-").map(Number);
+    if (parts.length !== 2 || !parts[0] || !parts[1]) return ym;
+    return TH_MON[parts[1] - 1] + " " + String(parts[0] + 543).slice(-2);
+  }
+  function getNextYM(){
+    const now = nowBkkInfo();
+    const d = new Date(Date.UTC(now.y, now.m, 1));
+    return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+  }
+
+  function renderInstallments(){
+    const plans = state.installments || [];
+    const nextYM = getNextYM();
+    const totalRemain = plans.reduce((sum, p) => sum + (p.rounds || []).filter((r) => !r.paid).reduce((s, r) => s + Number(r.amount || 0), 0), 0);
+    const nextTotal = plans.reduce((sum, p) => sum + (p.rounds || []).filter((r) => !r.paid && r.ym === nextYM).reduce((s, r) => s + Number(r.amount || 0), 0), 0);
+    document.getElementById("instTotalRemain").textContent = fmt(totalRemain) + " ฿";
+    document.getElementById("instNextLbl").textContent = "ต้องจ่ายเดือน " + fmtYM(nextYM);
+    document.getElementById("instNextTotal").textContent = fmt(nextTotal) + " ฿";
+
+    const box = document.getElementById("instBox");
+    if (!plans.length) {
+      box.innerHTML = `<div class="empty-state">ยังไม่มีแผนผ่อน — กดปุ่ม <b>➕ เพิ่มแผนผ่อน</b> ด้านบนได้เลยครับ</div>`;
+      return;
+    }
+    box.innerHTML = plans.map((p) => {
+      const rounds = p.rounds || [];
+      const total = rounds.length;
+      const paidCnt = rounds.filter((r) => r.paid).length;
+      const nextIdx = rounds.findIndex((r) => !r.paid);
+      const isDone = nextIdx === -1;
+      const remain = rounds.filter((r) => !r.paid).reduce((s, r) => s + Number(r.amount || 0), 0);
+      const pct = total > 0 ? Math.round((paidCnt / total) * 100) : 0;
+      const nextR = isDone ? null : rounds[nextIdx];
+      const historyRows = rounds.map((r, i) => {
+        const paidDate = r.paid_at ? toBkkDayInfo(r.paid_at) : null;
+        return `<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px dashed var(--row-border);font-size:12px">
+          <span>งวด ${i + 1}/${total} • ${fmtYM(r.ym)} (วันที่ ${r.due_day})</span>
+          <span style="font-weight:700;color:${r.paid ? "#059669" : "var(--text)"}">${r.paid ? `✅ จ่ายแล้ว ${fmt(r.paid_amount ?? r.amount)} ฿ (${paidDate ? paidDate.day + "/" + paidDate.m : ""})` : `${fmt(r.amount)} ฿`}</span>
+        </div>`;
+      }).join("");
+      return `<div class="mod-card" style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap">
+          <div>
+            <b style="font-size:15px">${isDone ? "🎉 " : "💳 "}${esc(p.name)}</b>
+            <div style="font-size:12px;color:var(--muted);margin-top:2px">
+              ${isDone ? `จ่ายครบ ${total}/${total} งวดแล้ว (ปิดยอดเรียบร้อย)` : `จ่ายแล้ว ${paidCnt}/${total} งวด • เหลือ <b style="color:#4F46E5">${fmt(remain)} ฿</b>`}
+            </div>
+          </div>
+          <div style="display:flex;gap:4px;align-items:center">
+            ${!isDone && nextR ? `<button type="button" class="act-btn ok-btn" data-pay-inst="${esc(p.id)}" data-idx="${nextIdx}">✅ จ่ายงวด ${fmtYM(nextR.ym)} (${fmt(nextR.amount)} ฿)</button>` : `<span class="badge inc">ปิดยอดแล้ว 🎉</span>`}
+            <button type="button" class="act-btn del-btn" data-del-inst="${esc(p.id)}">🗑️</button>
+          </div>
+        </div>
+        <div class="prog-bg" style="margin:8px 0"><div class="prog-fg ${isDone ? "prog-ok" : ""}" style="width:${pct}%"></div></div>
+        <details style="margin-top:6px">
+          <summary style="cursor:pointer;font-size:12px;color:var(--muted);font-weight:700">ดูตารางงวด & ประวัติการจ่าย (${paidCnt}/${total})</summary>
+          <div style="margin-top:6px;padding:6px 10px;background:var(--ghost-bg);border-radius:10px">${historyRows}</div>
+        </details>
+      </div>`;
+    }).join("");
+
+    box.querySelectorAll("[data-pay-inst]").forEach((b) => {
+      b.onclick = () => {
+        const plan = state.installments.find((x) => String(x.id) === b.dataset.payInst);
+        const idx = Number(b.dataset.idx);
+        if (!plan || !plan.rounds[idx]) return;
+        const r = plan.rounds[idx];
+        document.getElementById("payInstId").value = String(plan.id);
+        document.getElementById("payInstIdx").value = String(idx);
+        document.getElementById("payInstDesc").textContent = `${plan.name} • งวด ${idx + 1}/${plan.rounds.length} (${fmtYM(r.ym)})`;
+        document.getElementById("payInstAmount").value = String(r.amount);
+        document.getElementById("payInstModal").classList.add("open");
+      };
+    });
+    box.querySelectorAll("[data-del-inst]").forEach((b) => {
+      b.onclick = () => confirm("ยืนยันลบแผนผ่อนนี้ทั้งหมด?") && runAction({ action: "delete_installment", id: b.dataset.delInst }, "ลบแผนผ่อนแล้ว");
+    });
+  }
+
   function renderAll(){
     renderStats();
     renderDonut();
@@ -1186,6 +1332,7 @@
     renderTable();
     renderGoals();
     renderBills();
+    renderInstallments();
     renderDebts();
     renderNotes();
   }
@@ -1217,7 +1364,7 @@
   const addTypeExp = document.getElementById("addTypeExp");
   const addTypeInc = document.getElementById("addTypeInc");
   const addCatChips = document.getElementById("addCatChips");
-  const EXP_CHIPS = ["อาหาร","น้ำ","กาแฟ","ขนม","ค่ารถ","ของใช้","เติมเกม","ซื้อเกม"];
+  const EXP_CHIPS = ["อาหาร","น้ำ","กาแฟ","ขนม","ค่ารถ","ของใช้","ค่าเติมเกม","ซื้อเกม"];
   const INC_CHIPS = ["ค่าขนม","เงินเดือน","โบนัส","งานเสริม","คืนเงิน"];
 
   function setAddMode(kind){
@@ -1453,6 +1600,81 @@
       });
       billModal.classList.remove("open");
       showToast("บันทึกบิล / ซับเรียบร้อย");
+    } catch (err) { showToast(err.message || "เกิดข้อผิดพลาด", true); } finally { btn.disabled = false; }
+  };
+
+  // Installment Plan Modal
+  const instModal = document.getElementById("instModal");
+  const instModeInput = document.getElementById("instMode");
+  const instModeEqual = document.getElementById("instModeEqual");
+  const instModeCustom = document.getElementById("instModeCustom");
+  const instEqualFields = document.getElementById("instEqualFields");
+  const instCustomFields = document.getElementById("instCustomFields");
+  function setInstMode(mode){
+    instModeInput.value = mode;
+    instModeEqual.className = mode === "equal" ? "active-inc" : "";
+    instModeCustom.className = mode === "custom" ? "active-exp" : "";
+    instEqualFields.style.display = mode === "equal" ? "grid" : "none";
+    instCustomFields.style.display = mode === "custom" ? "block" : "none";
+  }
+  instModeEqual.onclick = () => setInstMode("equal");
+  instModeCustom.onclick = () => setInstMode("custom");
+  document.getElementById("btnOpenInst").onclick = () => {
+    setInstMode("equal");
+    document.getElementById("instName").value = "";
+    document.getElementById("instStartYM").value = getNextYM();
+    document.getElementById("instDueDay").value = "5";
+    document.getElementById("instMonthlyAmt").value = "";
+    document.getElementById("instMonths").value = "";
+    document.getElementById("instCustomLines").value = "";
+    instModal.classList.add("open");
+  };
+  document.getElementById("instCancel").onclick = () => instModal.classList.remove("open");
+  instModal.onclick = (e) => { if (e.target === instModal) instModal.classList.remove("open"); };
+  document.getElementById("instForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("instSave");
+    const mode = instModeInput.value;
+    const payload = {
+      action: "add_installment",
+      name: document.getElementById("instName").value.trim(),
+      start_ym: document.getElementById("instStartYM").value,
+      due_day: Number(document.getElementById("instDueDay").value),
+      mode,
+    };
+    if (mode === "custom") {
+      payload.amounts = document.getElementById("instCustomLines").value.split(/[\r\n,;]+/).map((s) => Number(s.replace(/,/g, "").trim())).filter((n) => Number.isFinite(n) && n > 0);
+      if (!payload.amounts.length) { showToast("กรุณาใส่ยอดแต่ละงวดอย่างน้อย 1 บรรทัด", true); return; }
+    } else {
+      payload.amount = Number(document.getElementById("instMonthlyAmt").value);
+      payload.months = Number(document.getElementById("instMonths").value);
+      if (!payload.amount || !payload.months) { showToast("กรุณาใส่ยอดต่องวดและจำนวนงวด", true); return; }
+    }
+    btn.disabled = true;
+    try {
+      await callApi(payload);
+      instModal.classList.remove("open");
+      showToast("สร้างตารางผ่อนเรียบร้อย");
+    } catch (err) { showToast(err.message || "เกิดข้อผิดพลาด", true); } finally { btn.disabled = false; }
+  };
+
+  // Pay Installment Modal
+  const payInstModal = document.getElementById("payInstModal");
+  document.getElementById("payInstCancel").onclick = () => payInstModal.classList.remove("open");
+  payInstModal.onclick = (e) => { if (e.target === payInstModal) payInstModal.classList.remove("open"); };
+  document.getElementById("payInstForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("payInstSubmit");
+    btn.disabled = true;
+    try {
+      await callApi({
+        action: "pay_installment",
+        id: document.getElementById("payInstId").value,
+        idx: Number(document.getElementById("payInstIdx").value),
+        amount: Number(document.getElementById("payInstAmount").value),
+      });
+      payInstModal.classList.remove("open");
+      showToast("จ่ายงวดและบันทึกรายจ่ายแล้ว");
     } catch (err) { showToast(err.message || "เกิดข้อผิดพลาด", true); } finally { btn.disabled = false; }
   };
 
