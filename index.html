@@ -298,14 +298,18 @@
   <div class="tab-pane" id="tab-goals">
     <div class="module-grid">
       <div class="panel" style="margin:0;width:100%">
-        <h3 style="margin:0 0 10px;font-size:15px">📊 งบรายหมวดเดือนนี้</h3>
+        <div class="chart-head">
+          <h3 style="margin:0;font-size:15px">📊 งบรายหมวดเดือนนี้</h3>
+          <button type="button" class="btn btn-sm" id="btnOpenCatBudget">➕ ตั้งงบหมวด</button>
+        </div>
         <div id="catBudgetsBox"></div>
-        <p class="sub-note" style="margin-top:10px;font-size:11.5px">ตั้ง/แก้เพิ่มได้ใน LINE เช่น <code>ตั้งงบ กินข้าว 4000</code></p>
       </div>
       <div class="panel" style="margin:0;width:100%">
-        <h3 style="margin:0 0 10px;font-size:15px">🐷 กระปุกออมเงิน & เป้าหมาย</h3>
+        <div class="chart-head">
+          <h3 style="margin:0;font-size:15px">🐷 กระปุกออมเงิน & เป้าหมาย</h3>
+          <button type="button" class="btn btn-sm btn-green" id="btnOpenGoal">➕ ตั้งเป้าออม</button>
+        </div>
         <div id="goalsBox"></div>
-        <p class="sub-note" style="margin-top:10px;font-size:11.5px">ตั้งเป้าเพิ่มใน LINE เช่น <code>ตั้งเป้า ไอแพด 15000</code></p>
       </div>
     </div>
   </div>
@@ -313,14 +317,18 @@
   <div class="tab-pane" id="tab-bills">
     <div class="module-grid">
       <div class="panel" style="margin:0;width:100%">
-        <h3 style="margin:0 0 10px;font-size:15px">⏳ ค้างจ่ายครั้งเดียว (Pending)</h3>
+        <div class="chart-head">
+          <h3 style="margin:0;font-size:15px">⏳ ค้างจ่ายครั้งเดียว (Pending)</h3>
+          <button type="button" class="btn btn-sm btn-amber" id="btnOpenPayable">➕ เพิ่มค้างจ่าย</button>
+        </div>
         <div id="payablesBox"></div>
-        <p class="sub-note" style="margin-top:10px;font-size:11.5px">เพิ่มใน LINE เช่น <code>ต้องจ่าย ค่าซ่อมรถ 1500</code></p>
       </div>
       <div class="panel" style="margin:0;width:100%">
-        <h3 style="margin:0 0 10px;font-size:15px">🧾 บิลประจำ & ซับสคริปชัน</h3>
+        <div class="chart-head">
+          <h3 style="margin:0;font-size:15px">🧾 บิลประจำ & ซับสคริปชัน</h3>
+          <button type="button" class="btn btn-sm" id="btnOpenBill">➕ ตั้งบิล / ซับ</button>
+        </div>
         <div id="billsBox"></div>
-        <p class="sub-note" style="margin-top:10px;font-size:11.5px">เพิ่มใน LINE เช่น <code>ตั้งบิล ค่าไฟ ทุกวันที่ 15 1200</code> หรือ <code>ซับ Netflix 419 ทุกวันที่ 20</code></p>
       </div>
     </div>
   </div>
@@ -417,6 +425,91 @@
   </div>
 </div>
 
+<div class="modal-bg" id="catBudgetModal">
+  <div class="modal">
+    <h3>📊 ตั้งงบรายหมวด</h3>
+    <form id="catBudgetForm">
+      <div class="field">
+        <label>ชื่อหมวด</label>
+        <input id="cbCategory" type="text" placeholder="เช่น อาหาร, เติมเกม, ซื้อเกม" required>
+        <div class="chip-row" id="cbCatChips">
+          <button type="button" class="q-chip" data-cb="อาหาร">อาหาร</button>
+          <button type="button" class="q-chip" data-cb="กาแฟ">กาแฟ</button>
+          <button type="button" class="q-chip" data-cb="เติมเกม">เติมเกม</button>
+          <button type="button" class="q-chip" data-cb="ซื้อเกม">ซื้อเกม</button>
+          <button type="button" class="q-chip" data-cb="ค่ารถ">ค่ารถ</button>
+          <button type="button" class="q-chip" data-cb="ของใช้">ของใช้</button>
+        </div>
+      </div>
+      <div class="field"><label>งบสูงสุดต่อเดือน (บาท)</label><input id="cbLimit" type="number" step="any" min="1" placeholder="เช่น 1500" required></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="cbCancel">ยกเลิก</button>
+        <button type="submit" class="btn" id="cbSave">บันทึกงบหมวด</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-bg" id="goalModal">
+  <div class="modal">
+    <h3>🐷 ตั้งเป้าหมายออมเงิน</h3>
+    <form id="goalForm">
+      <div class="field"><label>ชื่อเป้าหมาย</label><input id="goalName" type="text" placeholder="เช่น ไอแพด, ซื้อเกมใหม่, ทริปเชียงใหม่" required></div>
+      <div class="field"><label>ยอดเป้าหมาย (บาท)</label><input id="goalTarget" type="number" step="any" min="1" placeholder="เช่น 15000" required></div>
+      <div class="field"><label>เงินที่เก็บไว้แล้วตอนนี้ (ไม่บังคับ)</label><input id="goalSaved" type="number" step="any" min="0" value="0"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="goalCancel">ยกเลิก</button>
+        <button type="submit" class="btn btn-green" id="goalSave">สร้างกระปุก</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-bg" id="payableModal">
+  <div class="modal">
+    <h3>⏳ เพิ่มรายการค้างจ่าย</h3>
+    <form id="payableForm">
+      <div class="field"><label>รายการที่ต้องจ่าย</label><input id="payName" type="text" placeholder="เช่น ค่าเน็ต, ค่าซ่อมรถ, ซื้อเกม" required></div>
+      <div class="field"><label>จำนวนเงิน (บาท)</label><input id="payAmount" type="number" step="any" min="1" placeholder="เช่น 599" required></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="payCancel">ยกเลิก</button>
+        <button type="submit" class="btn btn-amber" id="paySave">เพิ่มค้างจ่าย</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-bg" id="billModal">
+  <div class="modal">
+    <h3>🧾 ตั้งบิลประจำ / ซับสคริปชัน</h3>
+    <form id="billForm">
+      <input type="hidden" id="billIsSub" value="0">
+      <div class="seg-full">
+        <button type="button" id="billTypeBill" class="active-inc">🧾 บิลประจำ</button>
+        <button type="button" id="billTypeSub">📺 ซับสคริปชัน</button>
+      </div>
+      <div class="field">
+        <label>ชื่อบิล / บริการ</label>
+        <input id="billName" type="text" placeholder="เช่น ค่าเน็ต, ค่าไฟ, Netflix" required>
+        <div class="chip-row" id="billChips">
+          <button type="button" class="q-chip" data-bill="ค่าเน็ต" data-sub="0">ค่าเน็ต</button>
+          <button type="button" class="q-chip" data-bill="ค่าไฟ" data-sub="0">ค่าไฟ</button>
+          <button type="button" class="q-chip" data-bill="ค่าน้ำ" data-sub="0">ค่าน้ำ</button>
+          <button type="button" class="q-chip" data-bill="Netflix" data-sub="1">Netflix</button>
+          <button type="button" class="q-chip" data-bill="YouTube" data-sub="1">YouTube</button>
+          <button type="button" class="q-chip" data-bill="Discord" data-sub="1">Discord</button>
+        </div>
+      </div>
+      <div class="field"><label>ยอดจ่ายต่อเดือน (บาท)</label><input id="billAmount" type="number" step="any" min="1" placeholder="เช่น 599" required></div>
+      <div class="field"><label>ครบกำหนดทุกวันที่ (1–31)</label><input id="billDay" type="number" min="1" max="31" value="25" required></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="billCancel">ยกเลิก</button>
+        <button type="submit" class="btn" id="billSave">บันทึกบิล</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -425,7 +518,7 @@
   const mode = (params.get("mode") || "").toLowerCase();
   if (mode !== "report" && mode !== "manual") return;
 
-  document.querySelectorAll(".top, .wrap, #addModal, #editModal, #budgetModal").forEach((el) => { el.style.display = "none"; });
+  document.querySelectorAll(".top, .wrap, #addModal, #editModal, #budgetModal, #catBudgetModal, #goalModal, #payableModal, #billModal").forEach((el) => { el.style.display = "none"; });
 
   if (mode === "manual") {
     document.title = "คู่มือใช้งานฉบับเต็ม - Flow bot";
@@ -1124,7 +1217,7 @@
   const addTypeExp = document.getElementById("addTypeExp");
   const addTypeInc = document.getElementById("addTypeInc");
   const addCatChips = document.getElementById("addCatChips");
-  const EXP_CHIPS = ["อาหาร","น้ำ","กาแฟ","ขนม","ค่ารถ","ของใช้"];
+  const EXP_CHIPS = ["อาหาร","น้ำ","กาแฟ","ขนม","ค่ารถ","ของใช้","เติมเกม","ซื้อเกม"];
   const INC_CHIPS = ["ค่าขนม","เงินเดือน","โบนัส","งานเสริม","คืนเงิน"];
 
   function setAddMode(kind){
@@ -1252,6 +1345,115 @@
     } finally {
       btn.disabled = false;
     }
+  };
+
+  // Category Budget Modal
+  const cbModal = document.getElementById("catBudgetModal");
+  document.getElementById("btnOpenCatBudget").onclick = () => {
+    document.getElementById("cbCategory").value = "";
+    document.getElementById("cbLimit").value = "";
+    cbModal.classList.add("open");
+  };
+  document.getElementById("cbCancel").onclick = () => cbModal.classList.remove("open");
+  cbModal.onclick = (e) => { if (e.target === cbModal) cbModal.classList.remove("open"); };
+  document.querySelectorAll("#cbCatChips [data-cb]").forEach((b) => {
+    b.onclick = () => { document.getElementById("cbCategory").value = b.dataset.cb; document.getElementById("cbLimit").focus(); };
+  });
+  document.getElementById("catBudgetForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("cbSave");
+    btn.disabled = true;
+    try {
+      await callApi({ action: "set_cat_budget", category: document.getElementById("cbCategory").value.trim(), limit: Number(document.getElementById("cbLimit").value) });
+      cbModal.classList.remove("open");
+      showToast("ตั้งงบหมวดเรียบร้อย");
+    } catch (err) { showToast(err.message || "เกิดข้อผิดพลาด", true); } finally { btn.disabled = false; }
+  };
+
+  // Savings Goal Modal
+  const goalModal = document.getElementById("goalModal");
+  document.getElementById("btnOpenGoal").onclick = () => {
+    document.getElementById("goalName").value = "";
+    document.getElementById("goalTarget").value = "";
+    document.getElementById("goalSaved").value = "0";
+    goalModal.classList.add("open");
+  };
+  document.getElementById("goalCancel").onclick = () => goalModal.classList.remove("open");
+  goalModal.onclick = (e) => { if (e.target === goalModal) goalModal.classList.remove("open"); };
+  document.getElementById("goalForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("goalSave");
+    btn.disabled = true;
+    try {
+      await callApi({ action: "add_goal", name: document.getElementById("goalName").value.trim(), target: Number(document.getElementById("goalTarget").value), saved: Number(document.getElementById("goalSaved").value || 0) });
+      goalModal.classList.remove("open");
+      showToast("สร้างกระปุกเป้าหมายแล้ว");
+    } catch (err) { showToast(err.message || "เกิดข้อผิดพลาด", true); } finally { btn.disabled = false; }
+  };
+
+  // Pending Payable Modal
+  const payableModal = document.getElementById("payableModal");
+  document.getElementById("btnOpenPayable").onclick = () => {
+    document.getElementById("payName").value = "";
+    document.getElementById("payAmount").value = "";
+    payableModal.classList.add("open");
+  };
+  document.getElementById("payCancel").onclick = () => payableModal.classList.remove("open");
+  payableModal.onclick = (e) => { if (e.target === payableModal) payableModal.classList.remove("open"); };
+  document.getElementById("payableForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("paySave");
+    btn.disabled = true;
+    try {
+      await callApi({ action: "add_payable", name: document.getElementById("payName").value.trim(), amount: Number(document.getElementById("payAmount").value) });
+      payableModal.classList.remove("open");
+      showToast("เพิ่มรายการค้างจ่ายแล้ว");
+    } catch (err) { showToast(err.message || "เกิดข้อผิดพลาด", true); } finally { btn.disabled = false; }
+  };
+
+  // Bill / Subscription Modal
+  const billModal = document.getElementById("billModal");
+  const billIsSub = document.getElementById("billIsSub");
+  const billTypeBill = document.getElementById("billTypeBill");
+  const billTypeSub = document.getElementById("billTypeSub");
+  function setBillMode(isSub){
+    billIsSub.value = isSub ? "1" : "0";
+    billTypeBill.className = !isSub ? "active-inc" : "";
+    billTypeSub.className = isSub ? "active-exp" : "";
+  }
+  billTypeBill.onclick = () => setBillMode(false);
+  billTypeSub.onclick = () => setBillMode(true);
+  document.querySelectorAll("#billChips [data-bill]").forEach((b) => {
+    b.onclick = () => {
+      document.getElementById("billName").value = b.dataset.bill;
+      setBillMode(b.dataset.sub === "1");
+      document.getElementById("billAmount").focus();
+    };
+  });
+  document.getElementById("btnOpenBill").onclick = () => {
+    setBillMode(false);
+    document.getElementById("billName").value = "";
+    document.getElementById("billAmount").value = "";
+    document.getElementById("billDay").value = "25";
+    billModal.classList.add("open");
+  };
+  document.getElementById("billCancel").onclick = () => billModal.classList.remove("open");
+  billModal.onclick = (e) => { if (e.target === billModal) billModal.classList.remove("open"); };
+  document.getElementById("billForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("billSave");
+    btn.disabled = true;
+    try {
+      await callApi({
+        action: "add_bill",
+        name: document.getElementById("billName").value.trim(),
+        amount: Number(document.getElementById("billAmount").value),
+        due_day: Number(document.getElementById("billDay").value),
+        is_sub: billIsSub.value === "1",
+      });
+      billModal.classList.remove("open");
+      showToast("บันทึกบิล / ซับเรียบร้อย");
+    } catch (err) { showToast(err.message || "เกิดข้อผิดพลาด", true); } finally { btn.disabled = false; }
   };
 
   function updateExpiry(){
