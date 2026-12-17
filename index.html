@@ -149,14 +149,34 @@
     .trend-legend{display:flex;gap:12px;font-size:12px;color:var(--muted);align-items:center}
     .dot-inc{display:inline-block;width:10px;height:10px;border-radius:3px;background:#6EE7B7;margin-right:4px}
     .dot-exp{display:inline-block;width:10px;height:10px;border-radius:3px;background:#A5B4FC;margin-right:4px}
-    .trend-bars{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;height:150px;padding-top:18px;border-bottom:1px solid var(--row-border)}
-    .trend-col{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:4px}
-    .trend-pair{display:flex;gap:4px;align-items:flex-end;height:110px;width:100%;justify-content:center}
-    .bar{width:15px;border-radius:6px 6px 0 0;min-height:3px;transition:height .25s ease}
+    .trend-bars{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;padding:10px 4px 12px;border-bottom:1px solid var(--row-border)}
+    .trend-col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
+    .trend-pair{display:flex;gap:5px;align-items:flex-end;height:122px;width:100%;justify-content:center}
+    .tbar-wrap{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;height:100%}
+    .bar{width:18px;border-radius:6px 6px 0 0;min-height:3px;transition:height .25s ease}
     .bar-inc{background:linear-gradient(180deg,#6EE7B7,#34D399)}
     .bar-exp{background:linear-gradient(180deg,#A5B4FC,#818CF8)}
-    .trend-lbl{font-size:12px;font-weight:600;color:var(--muted);margin-top:6px}
-    .trend-amt{font-size:10px;color:var(--muted);white-space:nowrap}
+    .trend-lbl{font-size:12px;font-weight:700;color:var(--muted);margin-top:4px;line-height:1.2}
+    .trend-amt{font-size:10px;font-weight:700;color:var(--muted);white-space:nowrap;line-height:1}
+    .cal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:4px;text-align:center;font-size:10.5px;font-weight:700;color:var(--muted)}
+    .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+    .cal-cell{min-height:44px;border-radius:10px;border:1px solid var(--row-border);background:var(--card);padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;cursor:pointer;position:relative;transition:transform .12s,border-color .12s}
+    .cal-cell:hover{border-color:#818CF8;transform:translateY(-1px)}
+    .cal-cell.empty{background:transparent;border-color:transparent;cursor:default;pointer-events:none}
+    .cal-cell.lv1{background:#EEF2FF;border-color:#C7D2FE}
+    .cal-cell.lv2{background:#FEF3C7;border-color:#FDE68A}
+    .cal-cell.lv3{background:#FFE4E6;border-color:#FDA4AF}
+    body.dark .cal-cell.lv1{background:rgba(99,102,241,.2);border-color:rgba(99,102,241,.35)}
+    body.dark .cal-cell.lv2{background:rgba(245,158,11,.2);border-color:rgba(245,158,11,.35)}
+    body.dark .cal-cell.lv3{background:rgba(244,63,94,.26);border-color:rgba(244,63,94,.45)}
+    .cal-cell.selected{outline:2px solid #4F46E5;border-color:#4F46E5}
+    .cal-cell.today .cal-day{background:#4F46E5;color:#fff;border-radius:99px;padding:0 5px}
+    .cal-day{font-size:10.5px;font-weight:700;color:var(--text);line-height:1.3}
+    .cal-amt{font-size:9.5px;font-weight:800;color:#E11D48;white-space:nowrap;letter-spacing:-.2px}
+    body.dark .cal-amt{color:#FDA4AF}
+    .cal-due-dot{position:absolute;top:3px;right:4px;width:6px;height:6px;border-radius:99px;background:#6366F1}
+    .day-filter-pill{display:none;align-items:center;gap:6px;background:#EEF2FF;color:#3730A3;border:1px solid #C7D2FE;padding:4px 10px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer}
+    .day-filter-pill.show{display:inline-flex}
     .rep-wrap{max-width:780px;margin:20px auto;background:var(--panel);border:1px solid var(--panel-border);border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(99,102,241,.06)}
     .rep-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--row-border);padding-bottom:14px;margin-bottom:18px}
     .rep-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
@@ -231,20 +251,34 @@
       </div>
     </div>
     <div class="panel" style="margin:0">
-      <div class="chart-head">
-        <b style="font-size:14.5px">📅 รายจ่ายรายวัน (เดือนนี้)</b>
+      <div class="chart-head" style="margin-bottom:8px">
+        <b style="font-size:14.5px">📅 ปฏิทินรายจ่าย (จิ้มวันเพื่อดูรายการ)</b>
         <small style="color:var(--muted)" id="dailyPeakNote">-</small>
       </div>
-      <div class="daily-bars" id="dailyBars"></div>
+      <div class="cal-dow"><span>จ</span><span>อ</span><span>พ</span><span>พฤ</span><span>ศ</span><span>ส</span><span>อา</span></div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;font-size:10.5px;color:var(--muted);margin-top:8px;align-items:center">
+        <span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#C7D2FE;margin-right:3px"></i>น้อย</span>
+        <span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#FDE68A;margin-right:3px"></i>กลาง</span>
+        <span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#FDA4AF;margin-right:3px"></i>สูง</span>
+        <span><i style="display:inline-block;width:6px;height:6px;border-radius:99px;background:#6366F1;margin-right:3px"></i>วันครบกำหนดบิล/ผ่อน</span>
+      </div>
     </div>
   </div>
 
   <div class="panel" id="trendPanel" style="display:none">
     <div class="trend-head">
-      <b style="font-size:14.5px">📊 แนวโน้มรายรับ–รายจ่าย (6 เดือนล่าสุด)</b>
+      <div>
+        <b style="font-size:14.5px">📊 แนวโน้มรายรับ–รายจ่าย</b>
+        <div id="trendNetSummary" style="font-size:12px;color:var(--muted);margin-top:2px;font-weight:700"></div>
+      </div>
       <div class="trend-legend">
         <span><i class="dot-inc"></i>รายรับ</span>
         <span><i class="dot-exp"></i>รายจ่าย</span>
+        <div class="seg" id="trendRangeSeg">
+          <button type="button" data-months="3">3 เดือน</button>
+          <button type="button" data-months="6" class="active">6 เดือน</button>
+        </div>
       </div>
     </div>
     <div class="trend-bars" id="trendBars"></div>
@@ -263,7 +297,7 @@
     <div class="panel">
       <div class="toolbar" style="margin-bottom:12px">
         <button type="button" class="btn" id="btnOpenAdd">➕ เพิ่มรายการใหม่</button>
-        <div id="filterSummary" style="font-size:12.5px;color:var(--muted);font-weight:700"></div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" class="day-filter-pill" id="dayFilterPill"></button><div id="filterSummary" style="font-size:12.5px;color:var(--muted);font-weight:700"></div></div>
       </div>
       <div class="toolbar">
         <div class="filters">
@@ -535,9 +569,13 @@
         <button type="button" id="instModeCustom">ไม่เท่ากันแต่ละงวด</button>
       </div>
       <div class="field"><label>ชื่อรายการผ่อน</label><input id="instName" type="text" placeholder="เช่น ไอแพด, SPayLater, LazPayLater" required></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-        <div class="field"><label>เริ่มจ่ายเดือน</label><input id="instStartYM" type="month" required></div>
-        <div class="field"><label>ครบกำหนดทุกวันที่ (1–31)</label><input id="instDueDay" type="number" min="1" max="31" value="5" required></div>
+      <div class="field"><label>ครบกำหนดจ่ายทุกวันที่ (1–31)</label><input id="instDueDay" type="number" min="1" max="31" value="5" required></div>
+      <div class="field" style="margin-top:-4px">
+        <input type="hidden" id="instStartOffset" value="1">
+        <div class="seg-full" style="margin-bottom:0">
+          <button type="button" id="instStartNext" class="active-inc">งวดแรกเดือนหน้า</button>
+          <button type="button" id="instStartThis">งวดแรกเดือนนี้</button>
+        </div>
       </div>
       <div id="instEqualFields" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
         <div class="field"><label>ยอดต่องวด (บาท)</label><input id="instMonthlyAmt" type="number" step="any" min="0.01" placeholder="เช่น 1500"></div>
@@ -737,7 +775,7 @@
     monthlyTrend: [], prevMonthExpense: 0, prevMonthIncome: 0,
     categoryBudgets: {}, savingsGoals: [], pendingPayables: [], totalSaved: 0, pendingPayablesTotal: 0,
     bills: [], installments: [], debts: [], reminders: [], notes: [], promptpayId: "", ownerName: "",
-    exp, rows: [], donutKind: "expense", dateRange: "all", selectedIds: new Set(),
+    exp, rows: [], donutKind: "expense", dateRange: "all", selectedDay: null, trendMonths: 6, selectedIds: new Set(),
   };
 
   const txBody = document.getElementById("txBody");
@@ -808,7 +846,22 @@
       document.querySelectorAll("#dateRangeSeg button").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       state.dateRange = btn.dataset.range;
+      state.selectedDay = null;
+      renderDailyBars();
       renderTable();
+    };
+  });
+  document.getElementById("dayFilterPill").onclick = () => {
+    state.selectedDay = null;
+    renderDailyBars();
+    renderTable();
+  };
+  document.querySelectorAll("#trendRangeSeg button").forEach((btn) => {
+    btn.onclick = () => {
+      document.querySelectorAll("#trendRangeSeg button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      state.trendMonths = Number(btn.dataset.months || 6);
+      renderTrend();
     };
   });
 
@@ -948,6 +1001,13 @@
     }).join("");
   }
 
+  function shortAmt(v){
+    const n = Number(v || 0);
+    if (n >= 10000) return (n / 1000).toFixed(0) + "k";
+    if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, "") + "k";
+    return String(Math.round(n));
+  }
+
   function renderDailyBars(){
     const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
     const daily = new Array(daysInMonth + 1).fill(0);
@@ -958,31 +1018,102 @@
         daily[info.day] += Number(r.amount || 0);
       }
     }
+    const dueMap = {};
+    for (const b of (state.bills || [])) {
+      const dd = Math.min(Number(b.due_day || 1), daysInMonth);
+      if (!dueMap[dd]) dueMap[dd] = [];
+      dueMap[dd].push(String(b.name || "บิล"));
+    }
+    const curYM = `${y}-${String(m).padStart(2, "0")}`;
+    for (const p of (state.installments || [])) {
+      for (const rd of (p.rounds || [])) {
+        if (!rd.paid && rd.ym === curYM) {
+          const dd = Math.min(Number(rd.due_day || 1), daysInMonth);
+          if (!dueMap[dd]) dueMap[dd] = [];
+          dueMap[dd].push(`ผ่อน ${p.name} (${fmt(rd.amount)} ฿)`);
+        }
+      }
+    }
+
     let maxVal = 0, peakDay = 0;
     for (let d = 1; d <= daysInMonth; d++) {
       if (daily[d] > maxVal) { maxVal = daily[d]; peakDay = d; }
     }
-    document.getElementById("dailyPeakNote").textContent = maxVal > 0 ? `สูงสุดวันที่ ${peakDay} (${fmt(maxVal)} ฿)` : "ยังไม่มีรายจ่าย";
-    const el = document.getElementById("dailyBars");
+    document.getElementById("dailyPeakNote").textContent = maxVal > 0 ? `สูงสุดวันที่ ${peakDay} (-${fmt(maxVal)} ฿)` : "ยังไม่มีรายจ่าย";
+
+    // Monday = 0 ... Sunday = 6
+    const firstDow = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
+    const now = nowBkkInfo();
+    const isCurMonth = now.y === y && now.m === m;
     let html = "";
+    for (let i = 0; i < firstDow; i++) html += `<div class="cal-cell empty"></div>`;
     for (let d = 1; d <= daysInMonth; d++) {
       const v = daily[d];
-      const h = maxVal > 0 ? Math.max(v > 0 ? 6 : 2, Math.round((v / maxVal) * 106)) : 2;
-      html += `<div class="dbar-col" title="วันที่ ${d}: ${fmt(v)} ฿"><div class="dbar ${d === peakDay && v > 0 ? "peak" : ""}" style="height:${h}px"></div><span class="dbar-lbl">${d % 5 === 0 || d === 1 || d === daysInMonth ? d : ""}</span></div>`;
+      let lv = "";
+      if (v > 0 && maxVal > 0) {
+        const ratio = v / maxVal;
+        lv = ratio >= 0.7 ? "lv3" : (ratio >= 0.35 ? "lv2" : "lv1");
+      }
+      const selCls = state.selectedDay === d ? "selected" : "";
+      const todayCls = isCurMonth && now.day === d ? "today" : "";
+      const dues = dueMap[d] || [];
+      const tip = `วันที่ ${d}: รายจ่าย ${fmt(v)} ฿` + (dues.length ? ` • ครบกำหนด: ${dues.join(", ")}` : "");
+      html += `<div class="cal-cell ${lv} ${selCls} ${todayCls}" data-cal-day="${d}" title="${esc(tip)}">
+        ${dues.length ? `<span class="cal-due-dot"></span>` : ""}
+        <span class="cal-day">${d}</span>
+        <span class="cal-amt">${v > 0 ? "-" + shortAmt(v) : ""}</span>
+      </div>`;
     }
-    el.innerHTML = html;
+    const grid = document.getElementById("calGrid");
+    grid.innerHTML = html;
+    grid.querySelectorAll("[data-cal-day]").forEach((cell) => {
+      cell.onclick = () => {
+        const d = Number(cell.dataset.calDay);
+        state.selectedDay = state.selectedDay === d ? null : d;
+        if (state.selectedDay !== null) {
+          document.querySelectorAll("#mainTabs .tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === "tx"));
+          document.querySelectorAll(".tab-pane").forEach((p) => p.classList.toggle("active", p.id === "tab-tx"));
+        }
+        renderDailyBars();
+        renderTable();
+      };
+    });
   }
 
   function renderTrend(){
     const panel = document.getElementById("trendPanel");
-    const list = state.monthlyTrend || [];
-    if (!list.length) { panel.style.display = "none"; return; }
+    const fullList = state.monthlyTrend || [];
+    if (!fullList.length) { panel.style.display = "none"; return; }
     panel.style.display = "block";
+    const list = fullList.slice(-state.trendMonths);
+    const barsEl = document.getElementById("trendBars");
+    barsEl.style.gridTemplateColumns = `repeat(${list.length}, 1fr)`;
     const maxVal = Math.max(100, ...list.flatMap((b) => [Number(b.income || 0), Number(b.expense || 0)]));
-    document.getElementById("trendBars").innerHTML = list.map((b) => {
-      const ih = Math.round((Number(b.income || 0) / maxVal) * 102);
-      const eh = Math.round((Number(b.expense || 0) / maxVal) * 102);
-      return `<div class="trend-col"><div class="trend-pair"><div class="bar bar-inc" style="height:${Math.max(3, ih)}px" title="รายรับ ${fmt(b.income)} ฿"></div><div class="bar bar-exp" style="height:${Math.max(3, eh)}px" title="รายจ่าย ${fmt(b.expense)} ฿"></div></div><span class="trend-lbl">${esc(b.label)}</span></div>`;
+    const last = list[list.length - 1];
+    const diff = Number(last?.income || 0) - Number(last?.expense || 0);
+    const sumEl = document.getElementById("trendNetSummary");
+    if (sumEl && last) {
+      sumEl.style.color = diff >= 0 ? "#059669" : "#E11D48";
+      sumEl.textContent = `เดือน ${last.label}: รายรับ–รายจ่ายสุทธิ ${diff >= 0 ? "+" : ""}${fmt(diff)} ฿`;
+    }
+    barsEl.innerHTML = list.map((b) => {
+      const incV = Number(b.income || 0);
+      const expV = Number(b.expense || 0);
+      const ih = incV > 0 ? Math.max(6, Math.round((incV / maxVal) * 96)) : 3;
+      const eh = expV > 0 ? Math.max(6, Math.round((expV / maxVal) * 96)) : 3;
+      return `<div class="trend-col">
+        <div class="trend-pair">
+          <div class="tbar-wrap" title="รายรับ ${fmt(incV)} ฿">
+            <span class="trend-amt" style="color:${incV > 0 ? "#059669" : "transparent"}">${incV > 0 ? shortAmt(incV) : "-"}</span>
+            <div class="bar bar-inc" style="height:${ih}px;opacity:${incV > 0 ? 1 : .28}"></div>
+          </div>
+          <div class="tbar-wrap" title="รายจ่าย ${fmt(expV)} ฿">
+            <span class="trend-amt" style="color:${expV > 0 ? "#4F46E5" : "transparent"}">${expV > 0 ? shortAmt(expV) : "-"}</span>
+            <div class="bar bar-exp" style="height:${eh}px;opacity:${expV > 0 ? 1 : .28}"></div>
+          </div>
+        </div>
+        <span class="trend-lbl">${esc(b.label)}</span>
+      </div>`;
     }).join("");
   }
 
@@ -1015,7 +1146,10 @@
       if (tf !== "all" && r.type !== tf) return false;
       if (tg && !extractTags(r.raw_text).includes(tg)) return false;
       if (q && !(String(r.category || "") + " " + String(r.raw_text || "")).toLowerCase().includes(q)) return false;
-      if (state.dateRange !== "all") {
+      if (state.selectedDay !== null) {
+        const info = toBkkDayInfo(r.created_at);
+        if (info.y !== y || info.m !== m || info.day !== state.selectedDay) return false;
+      } else if (state.dateRange !== "all") {
         const info = toBkkDayInfo(r.created_at);
         if (state.dateRange === "today" && (info.y !== now.y || info.m !== now.m || info.day !== now.day)) return false;
         if (state.dateRange === "7d" && (now.ms - info.ms > 7 * 86400 * 1000)) return false;
@@ -1024,6 +1158,13 @@
     });
     const sumInc = list.filter((r) => r.type === "income").reduce((s, r) => s + Number(r.amount || 0), 0);
     const sumExp = list.filter((r) => r.type === "expense").reduce((s, r) => s + Number(r.amount || 0), 0);
+    const dfp = document.getElementById("dayFilterPill");
+    if (state.selectedDay !== null) {
+      dfp.textContent = `📅 วันที่ ${state.selectedDay}/${m} ✕`;
+      dfp.classList.add("show");
+    } else {
+      dfp.classList.remove("show");
+    }
     document.getElementById("filterSummary").textContent = `แสดง ${list.length} รายการ (รับ +${fmt(sumInc)} / จ่าย -${fmt(sumExp)})`;
 
     if (!list.length) {
@@ -1619,10 +1760,24 @@
   }
   instModeEqual.onclick = () => setInstMode("equal");
   instModeCustom.onclick = () => setInstMode("custom");
+  const instStartOffset = document.getElementById("instStartOffset");
+  const instStartNext = document.getElementById("instStartNext");
+  const instStartThis = document.getElementById("instStartThis");
+  function setInstStart(offset){
+    instStartOffset.value = String(offset);
+    instStartNext.className = offset === 1 ? "active-inc" : "";
+    instStartThis.className = offset === 0 ? "active-inc" : "";
+  }
+  instStartNext.onclick = () => setInstStart(1);
+  instStartThis.onclick = () => setInstStart(0);
+  function getCurYM(){
+    const now = nowBkkInfo();
+    return `${now.y}-${String(now.m).padStart(2, "0")}`;
+  }
   document.getElementById("btnOpenInst").onclick = () => {
     setInstMode("equal");
+    setInstStart(1);
     document.getElementById("instName").value = "";
-    document.getElementById("instStartYM").value = getNextYM();
     document.getElementById("instDueDay").value = "5";
     document.getElementById("instMonthlyAmt").value = "";
     document.getElementById("instMonths").value = "";
@@ -1638,7 +1793,7 @@
     const payload = {
       action: "add_installment",
       name: document.getElementById("instName").value.trim(),
-      start_ym: document.getElementById("instStartYM").value,
+      start_ym: instStartOffset.value === "0" ? getCurYM() : getNextYM(),
       due_day: Number(document.getElementById("instDueDay").value),
       mode,
     };
