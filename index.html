@@ -1,2384 +1,1192 @@
-&lt;!doctype html&gt;
-
-&lt;html lang=&quot;th&quot;&gt;
-
-&lt;head&gt;
-
-  &lt;meta charset=&quot;utf-8&quot;&gt;
-
-  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no&quot;&gt;
-
-  &lt;title&gt;Flow bot • Interactive Dashboard&lt;/title&gt;
-
-  &lt;style&gt;
-
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Flow bot • Interactive Dashboard</title>
+  <style>
     :root{
-
       --bg:#F8FAFC;--bg-glow:radial-gradient(circle at 10% 0%,rgba(199,210,254,.45),transparent 45%),radial-gradient(circle at 90% 10%,rgba(167,243,208,.4),transparent 42%),radial-gradient(circle at 50% 100%,rgba(254,205,211,.3),transparent 45%);
-
       --panel:rgba(255,255,255,.9);--panel-border:#E2E8F0;--card:#FFFFFF;--card-border:#E2E8F0;
-
       --text:#1E293B;--muted:#64748B;--input-bg:#FFFFFF;--input-border:#CBD5E1;
-
       --row-border:#F1F5F9;--modal-bg:#FFFFFF;--ghost-bg:#F1F5F9;--ghost-text:#334155;
-
       --top-bg:linear-gradient(135deg,#EEF2FF 0%,#ECFDF5 55%,#FFF1F2 100%);
-
     }
-
     body.dark{
-
       --bg:#0B1120;--bg-glow:radial-gradient(circle at 15% 0%,rgba(56,189,248,.12),transparent 42%);
-
       --panel:rgba(15,23,42,.86);--panel-border:rgba(148,163,184,.2);--card:#1E293B;--card-border:rgba(148,163,184,.16);
-
       --text:#F1F5F9;--muted:#94A3B8;--input-bg:#0F172A;--input-border:#334155;
-
       --row-border:rgba(148,163,184,.12);--modal-bg:#0F172A;--ghost-bg:#1E293B;--ghost-text:#E2E8F0;
-
       --top-bg:linear-gradient(135deg,#1E1B4B 0%,#0F172A 100%);
-
     }
-
     *{box-sizing:border-box}
-
     body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);background-image:var(--bg-glow);color:var(--text);min-height:100vh;transition:background .2s,color .2s}
-
     .top{background:var(--top-bg);border-bottom:1px solid var(--panel-border);color:var(--text);padding:20px 16px}
-
     .wrap{max-width:1040px;margin:0 auto;padding:0 12px}
-
     .top .wrap{padding:0}
-
     .header-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
-
     .hdr-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-
     .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:16px}
-
     .card{background:var(--card);border:1px solid var(--card-border);padding:13px;border-radius:16px;box-shadow:0 4px 16px rgba(15,23,42,.04);position:relative}
-
     body:not(.dark) .grid .card:nth-child(1){background:linear-gradient(135deg,#EEF2FF,#E0E7FF);border-color:#C7D2FE}
-
     body:not(.dark) .grid .card:nth-child(2){background:#EFF6FF;border-color:#BFDBFE}
-
     body:not(.dark) .grid .card:nth-child(3){background:#F5F3FF;border-color:#DDD6FE}
-
     body:not(.dark) .grid .card:nth-child(4){background:#ECFDF5;border-color:#A7F3D0}
-
     body:not(.dark) .grid .card:nth-child(5){background:#FFF1F2;border-color:#FECDD3}
-
     body:not(.dark) .grid .card:nth-child(6){background:#FFFBEB;border-color:#FDE68A}
-
     body:not(.dark) .grid .card:nth-child(7){background:#FFFFFF;border-color:#E2E8F0}
-
     .card small{color:var(--muted);display:block;font-size:11.5px;font-weight:700}
-
     .card b{font-size:19px;margin-top:4px;display:block;color:var(--text)}
-
     .card .sub-note{font-size:10.5px;color:var(--muted);margin-top:3px;display:block}
-
     .mom-pill{display:inline-block;padding:2px 7px;border-radius:99px;font-size:10.5px;font-weight:700;margin-top:4px}
-
     .mom-up{background:#FFE4E6;color:#9F1239}
-
     .mom-down{background:#D1FAE5;color:#065F46}
-
     .mom-flat{background:#F1F5F9;color:#475569}
-
     .ring-card{display:flex;align-items:center;gap:10px}
-
     .ring-svg{width:46px;height:46px;transform:rotate(-90deg);flex-shrink:0}
-
     .ring-bg{fill:none;stroke:#E2E8F0;stroke-width:5}
-
     body.dark .ring-bg{stroke:rgba(148,163,184,.2)}
-
     .ring-fg{fill:none;stroke:#34D399;stroke-width:5;stroke-linecap:round;transition:stroke-dashoffset .5s ease,stroke .3s ease}
-
     .mini-btn{background:#EDE9FE;color:#5B21B6;border:none;border-radius:7px;padding:4px 9px;font-size:11px;font-weight:700;cursor:pointer;margin-top:6px}
-
     .mini-btn:hover{background:#DDD6FE}
-
     body.dark .mini-btn{background:rgba(139,92,246,.22);color:#DDD6FE}
-
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:linear-gradient(135deg,#818CF8,#6366F1);color:#fff;text-decoration:none;padding:9px 13px;border-radius:11px;font-weight:600;border:none;cursor:pointer;font-size:13px;box-shadow:0 3px 12px rgba(99,102,241,.2)}
-
     .btn:hover{filter:brightness(1.05)}
-
     .btn:disabled{opacity:.6;cursor:not-allowed}
-
     .btn-sm{padding:6px 10px;font-size:12px;border-radius:9px}
-
     .btn-green{background:linear-gradient(135deg,#34D399,#10B981);box-shadow:0 3px 12px rgba(16,185,129,.2)}
-
     .btn-amber{background:linear-gradient(135deg,#FBBF24,#F59E0B);color:#fff;box-shadow:0 3px 12px rgba(245,158,11,.2)}
-
     .btn-danger{background:linear-gradient(135deg,#FB7185,#E11D48);color:#fff}
-
     .btn-theme{background:var(--card);border:1px solid var(--card-border);color:var(--text);padding:7px 11px;font-size:12px;box-shadow:none}
-
     .btn-ghost{background:var(--ghost-bg);color:var(--ghost-text);box-shadow:none}
-
     .panel{background:var(--panel);border:1px solid var(--panel-border);border-radius:18px;padding:16px;margin:14px auto;backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(15,23,42,.04)}
-
     .charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-
     @media(max-width:780px){.charts-grid{grid-template-columns:1fr}}
-
     .chart-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-
     .seg{display:inline-flex;background:var(--ghost-bg);padding:3px;border-radius:10px;gap:2px}
-
     .seg button{border:none;background:transparent;color:var(--muted);padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer}
-
     .seg button.active{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(15,23,42,.1)}
-
     .donut-layout{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-
     .donut-box{position:relative;width:154px;height:154px;flex-shrink:0;margin:0 auto}
-
     .donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;text-align:center}
-
     .donut-center small{font-size:10.5px;color:var(--muted);font-weight:700}
-
     .donut-center b{font-size:16px;color:var(--text)}
-
     .donut-legend{flex:1;min-width:160px;display:flex;flex-direction:column;gap:6px;max-height:170px;overflow-y:auto}
-
     .leg-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;padding:4px 6px;border-radius:8px;background:var(--ghost-bg)}
-
     .leg-left{display:flex;align-items:center;gap:6px;min-width:0}
-
     .leg-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
-
     .leg-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-
     .daily-bars{display:flex;align-items:flex-end;gap:3px;height:140px;padding-top:14px;border-bottom:1px solid var(--row-border);overflow-x:auto}
-
     .dbar-col{flex:1;min-width:10px;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:3px}
-
     .dbar{width:100%;max-width:14px;border-radius:4px 4px 0 0;background:linear-gradient(180deg,#A5B4FC,#818CF8);min-height:2px;transition:height .25s ease}
-
     .dbar.peak{background:linear-gradient(180deg,#FB7185,#E11D48)}
-
     .dbar-lbl{font-size:9px;color:var(--muted)}
-
     .tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 2px;margin-top:14px}
-
     .tab-btn{border:1px solid var(--panel-border);background:var(--card);color:var(--muted);padding:9px 14px;border-radius:12px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
-
     .tab-btn.active{background:linear-gradient(135deg,#818CF8,#6366F1);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(99,102,241,.25)}
-
     .tab-cnt{background:rgba(100,116,139,.14);padding:1px 7px;border-radius:99px;font-size:11px}
-
     .tab-btn.active .tab-cnt{background:rgba(255,255,255,.25);color:#fff}
-
     .tab-pane{display:none}
-
     .tab-pane.active{display:block}
-
     .add-form{display:grid;grid-template-columns:130px 1fr 130px auto;gap:10px;align-items:center;margin-bottom:14px}
-
     .toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}
-
     .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-
     .bulk-bar{display:none;align-items:center;justify-content:space-between;gap:10px;background:#FFF1F2;border:1px solid #FECDD3;color:#9F1239;padding:8px 12px;border-radius:12px;margin-bottom:10px;font-size:13px;font-weight:700}
-
     body.dark .bulk-bar{background:rgba(244,63,94,.16);border-color:rgba(244,63,94,.3);color:#FDA4AF}
-
     .bulk-bar.show{display:flex}
-
     input,select{padding:9px 11px;border:1px solid var(--input-border);border-radius:10px;font-size:13.5px;font-family:inherit;background:var(--input-bg);color:var(--text)}
-
     input:focus,select:focus{outline:2px solid #A5B4FC;border-color:#818CF8}
-
     .table-wrap{overflow-x:auto}
-
     table{width:100%;border-collapse:collapse;font-size:13.5px}
-
     th,td{padding:10px 7px;border-bottom:1px solid var(--row-border);text-align:left;vertical-align:middle}
-
     th{color:var(--muted);font-size:12px}
-
     .badge{padding:3px 9px;border-radius:999px;font-size:11.5px;font-weight:700;display:inline-block}
-
     .inc{background:#D1FAE5;color:#065F46}body.dark .inc{background:rgba(16,185,129,.18);color:#34D399}
-
     .exp{background:#FFE4E6;color:#9F1239}body.dark .exp{background:rgba(244,63,94,.18);color:#FB7185}
-
     .tag-chip{background:#EEF2FF;color:#4F46E5;padding:2px 7px;border-radius:99px;font-size:10.5px;font-weight:700;margin-left:5px}
-
     body.dark .tag-chip{background:rgba(99,102,241,.22);color:#A5B4FC}
-
     .act-btn{border:none;border-radius:8px;padding:6px 10px;font-size:12px;font-weight:700;cursor:pointer;margin-left:4px;white-space:nowrap}
-
     .edit-btn{background:#EEF2FF;color:#4F46E5}.edit-btn:hover{background:#E0E7FF}
-
     .del-btn{background:#FFE4E6;color:#E11D48}.del-btn:hover{background:#FECDD3}
-
     .ok-btn{background:#D1FAE5;color:#065F46}.ok-btn:hover{background:#A7F3D0}
-
     body.dark .edit-btn{background:rgba(99,102,241,.2);color:#A5B4FC}
-
     body.dark .del-btn{background:rgba(244,63,94,.2);color:#FDA4AF}
-
     body.dark .ok-btn{background:rgba(16,185,129,.22);color:#6EE7B7}
-
     .pill{font-size:11.5px;color:#4F46E5;background:#EEF2FF;border:1px solid #C7D2FE;padding:6px 10px;border-radius:10px;font-weight:700}
-
     body.dark .pill{color:#A5B4FC;background:rgba(99,102,241,.15);border-color:rgba(99,102,241,.3)}
-
     .module-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-
     .mod-card{background:var(--card);border:1px solid var(--card-border);border-radius:14px;padding:14px}
-
     .mod-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--row-border)}
-
     .mod-row:last-child{border-bottom:none}
-
     .prog-bg{height:8px;background:var(--row-border);border-radius:99px;overflow:hidden;margin:6px 0}
-
     .prog-fg{height:100%;border-radius:99px;background:#818CF8;transition:width .3s ease}
-
     .prog-warn{background:#F59E0B}
-
     .prog-over{background:#E11D48}
-
     .prog-ok{background:#10B981}
-
     .empty-state{color:var(--muted);font-size:13px;text-align:center;padding:18px 8px}
-
     .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.45);backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
-
     .modal-bg.open{display:flex}
-
     .modal{background:var(--modal-bg);border:1px solid var(--panel-border);color:var(--text);border-radius:18px;padding:20px;width:100%;max-width:400px;box-shadow:0 20px 50px rgba(15,23,42,.18)}
-
     .modal h3{margin:0 0 14px;font-size:18px}
-
     .field{margin-bottom:12px}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px;font-weight:600}
-
     .field input,.field select{width:100%}
-
     .modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
-
     .toast{position:fixed;bottom:20px;right:20px;background:#1E293B;color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60}
-
     .toast.show{opacity:1}
-
     @media(max-width:680px){.add-form{grid-template-columns:1fr 1fr}.add-form input[name=category]{grid-column:span 2}.add-form button{grid-column:span 2}}
-
     .trend-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-
     .trend-legend{display:flex;gap:12px;font-size:12px;color:var(--muted);align-items:center}
-
     .dot-inc{display:inline-block;width:10px;height:10px;border-radius:3px;background:#6EE7B7;margin-right:4px}
-
     .dot-exp{display:inline-block;width:10px;height:10px;border-radius:3px;background:#A5B4FC;margin-right:4px}
-
     .trend-bars{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;height:150px;padding-top:18px;border-bottom:1px solid var(--row-border)}
-
     .trend-col{display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end;gap:4px}
-
     .trend-pair{display:flex;gap:4px;align-items:flex-end;height:110px;width:100%;justify-content:center}
-
     .bar{width:15px;border-radius:6px 6px 0 0;min-height:3px;transition:height .25s ease}
-
     .bar-inc{background:linear-gradient(180deg,#6EE7B7,#34D399)}
-
     .bar-exp{background:linear-gradient(180deg,#A5B4FC,#818CF8)}
-
     .trend-lbl{font-size:12px;font-weight:600;color:var(--muted);margin-top:6px}
-
     .trend-amt{font-size:10px;color:var(--muted);white-space:nowrap}
-
     .rep-wrap{max-width:780px;margin:20px auto;background:var(--panel);border:1px solid var(--panel-border);border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(99,102,241,.06)}
-
     .rep-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--row-border);padding-bottom:14px;margin-bottom:18px}
-
     .rep-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
-
     .rep-kpi{padding:14px;border-radius:14px;border:1px solid var(--row-border)}
-
     .rep-kpi small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}
-
     .rep-kpi b{font-size:20px;font-weight:800}
-
     .rep-cat{margin-bottom:10px}.rep-cat-top{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}
-
     .rep-bar-bg{height:8px;background:var(--row-border);border-radius:99px;overflow:hidden}.rep-bar-fg{height:100%;background:#818CF8;border-radius:99px}
-
     .man-search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--input-border);background:var(--input-bg);color:var(--text);font-size:14px;margin-bottom:14px}
-
     .man-pills{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
-
     .man-pill{padding:6px 12px;border-radius:99px;background:#EEF2FF;color:#3730A3;font-size:12px;font-weight:700;text-decoration:none;border:1px solid #C7D2FE}
-
     .man-card{background:var(--panel);border:1px solid var(--panel-border);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(15,23,42,.03)}
-
     .man-card h3{margin:0 0 12px;font-size:16px;color:var(--text)}
-
     .man-item{background:#F8FAFC;border:1px solid #E2E8F0;border-radius:12px;padding:12px;margin-bottom:10px}
-
     body.dark .man-item{background:#1E293B;border-color:#334155}
-
     .man-item-title{font-size:13px;font-weight:800;color:#4F46E5;margin-bottom:6px}
-
     .man-cmd{display:block;font-family:ui-monospace,Consolas,monospace;font-size:12px;font-weight:700;color:var(--text);padding:3px 8px;background:var(--panel);border-radius:6px;border:1px solid var(--row-border);margin:4px 0}
-
     .man-res{font-size:12px;color:var(--muted);margin-top:6px;line-height:1.5}
-
     @media print{.no-print{display:none!important}body{background:#fff!important}.rep-wrap{box-shadow:none;border:none;margin:0;padding:12px}}
-
-  &lt;/style&gt;
-
-&lt;/head&gt;
-
-&lt;body&gt;
-
-&lt;div class=&quot;top&quot;&gt;&lt;div class=&quot;wrap&quot;&gt;
-
-  &lt;div class=&quot;header-row&quot;&gt;
-
-    &lt;div&gt;
-
-      &lt;span style=&quot;font-size:11.5px;color:#4F46E5;background:#FFFFFF;border:1px solid #C7D2FE;padding:4px 10px;border-radius:99px;font-weight:700;display:inline-block&quot;&gt;✨ Flow bot • Command Center&lt;/span&gt;
-
-      &lt;h1 id=&quot;pageTitle&quot; style=&quot;margin:6px 0 0;font-size:24px&quot;&gt;กำลังโหลดข้อมูล...&lt;/h1&gt;
-
-    &lt;/div&gt;
-
-    &lt;div class=&quot;hdr-actions&quot;&gt;
-
-      &lt;span class=&quot;pill&quot; id=&quot;expiryPill&quot;&gt;กำลังเชื่อมต่อ...&lt;/span&gt;
-
-      &lt;a class=&quot;btn btn-theme&quot; id=&quot;reportBtn&quot; href=&quot;?mode=report&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;📄 รายงาน&lt;/a&gt;
-
-      &lt;a class=&quot;btn btn-theme&quot; id=&quot;manualBtn&quot; href=&quot;?mode=manual&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;📖 คู่มือ&lt;/a&gt;
-
-      &lt;button type=&quot;button&quot; class=&quot;btn btn-theme&quot; id=&quot;btnTheme&quot;&gt;🌙 โหมดมืด&lt;/button&gt;
-
-      &lt;button type=&quot;button&quot; class=&quot;btn btn-amber btn-sm&quot; id=&quot;btnUndo&quot;&gt;↩️ ย้อนกลับ&lt;/button&gt;
-
-      &lt;a class=&quot;btn btn-green btn-sm&quot; id=&quot;csvBtn&quot; href=&quot;#&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;📥 Excel&lt;/a&gt;
-
-    &lt;/div&gt;
-
-  &lt;/div&gt;
-
-  &lt;div class=&quot;grid&quot;&gt;
-
-    &lt;div class=&quot;card&quot;&gt;&lt;small&gt;ใช้ได้จริง (หักออม+ค้างจ่าย)&lt;/small&gt;&lt;b id=&quot;statSpendable&quot; style=&quot;color:#4F46E5&quot;&gt;0 ฿&lt;/b&gt;&lt;span class=&quot;sub-note&quot; id=&quot;statSpendableNote&quot;&gt;-&lt;/span&gt;&lt;/div&gt;
-
-    &lt;div class=&quot;card&quot;&gt;&lt;small&gt;คงเหลือสุทธิ&lt;/small&gt;&lt;b id=&quot;statNet&quot;&gt;0 ฿&lt;/b&gt;&lt;span class=&quot;sub-note&quot; id=&quot;statDebtAdj&quot;&gt;&lt;/span&gt;&lt;/div&gt;
-
-    &lt;div class=&quot;card&quot;&gt;&lt;small&gt;เงินต้น&lt;/small&gt;&lt;b id=&quot;statBudget&quot;&gt;0 ฿&lt;/b&gt;&lt;button class=&quot;mini-btn&quot; id=&quot;btnEditBudget&quot;&gt;✏️ แก้เงินต้น&lt;/button&gt;&lt;/div&gt;
-
-    &lt;div class=&quot;card&quot;&gt;&lt;small&gt;รายรับเพิ่ม&lt;/small&gt;&lt;b id=&quot;statInc&quot; style=&quot;color:#059669&quot;&gt;+0 ฿&lt;/b&gt;&lt;span class=&quot;mom-pill mom-flat&quot; id=&quot;momInc&quot;&gt;-&lt;/span&gt;&lt;/div&gt;
-
-    &lt;div class=&quot;card&quot;&gt;&lt;small&gt;รายจ่ายรวม&lt;/small&gt;&lt;b id=&quot;statExp&quot; style=&quot;color:#E11D48&quot;&gt;-0 ฿&lt;/b&gt;&lt;span class=&quot;mom-pill mom-flat&quot; id=&quot;momExp&quot;&gt;-&lt;/span&gt;&lt;/div&gt;
-
-    &lt;div class=&quot;card&quot;&gt;&lt;small&gt;จำนวนรายการ&lt;/small&gt;&lt;b id=&quot;statCount&quot;&gt;0 รายการ&lt;/b&gt;&lt;span class=&quot;sub-note&quot; id=&quot;statBurnNote&quot;&gt;-&lt;/span&gt;&lt;/div&gt;
-
-    &lt;div class=&quot;card ring-card&quot;&gt;
-
-      &lt;svg class=&quot;ring-svg&quot; viewBox=&quot;0 0 44 44&quot;&gt;
-
-        &lt;circle class=&quot;ring-bg&quot; cx=&quot;22&quot; cy=&quot;22&quot; r=&quot;18&quot;&gt;&lt;/circle&gt;
-
-        &lt;circle class=&quot;ring-fg&quot; id=&quot;healthRing&quot; cx=&quot;22&quot; cy=&quot;22&quot; r=&quot;18&quot; stroke-dasharray=&quot;113.1&quot; stroke-dashoffset=&quot;113.1&quot;&gt;&lt;/circle&gt;
-
-      &lt;/svg&gt;
-
-      &lt;div&gt;
-
-        &lt;small id=&quot;ringLabel&quot;&gt;ใช้งบ 0%&lt;/small&gt;
-
-        &lt;b id=&quot;safeDaily&quot; style=&quot;font-size:15px;color:#4F46E5&quot;&gt;0 ฿/วัน&lt;/b&gt;
-
-        &lt;span class=&quot;sub-note&quot; id=&quot;burnStatus&quot;&gt;ปกติ&lt;/span&gt;
-
-      &lt;/div&gt;
-
-    &lt;/div&gt;
-
-  &lt;/div&gt;
-
-&lt;/div&gt;&lt;/div&gt;
-
-
-
-&lt;div class=&quot;wrap&quot;&gt;
-
-  &lt;div class=&quot;charts-grid&quot;&gt;
-
-    &lt;div class=&quot;panel&quot; style=&quot;margin:0&quot;&gt;
-
-      &lt;div class=&quot;chart-head&quot;&gt;
-
-        &lt;b style=&quot;font-size:14.5px&quot;&gt;🍩 สัดส่วนแยกหมวด&lt;/b&gt;
-
-        &lt;div class=&quot;seg&quot; id=&quot;donutToggle&quot;&gt;
-
-          &lt;button type=&quot;button&quot; data-kind=&quot;expense&quot; class=&quot;active&quot;&gt;รายจ่าย&lt;/button&gt;
-
-          &lt;button type=&quot;button&quot; data-kind=&quot;income&quot;&gt;รายรับ&lt;/button&gt;
-
-        &lt;/div&gt;
-
-      &lt;/div&gt;
-
-      &lt;div class=&quot;donut-layout&quot;&gt;
-
-        &lt;div class=&quot;donut-box&quot; id=&quot;donutBox&quot;&gt;&lt;/div&gt;
-
-        &lt;div class=&quot;donut-legend&quot; id=&quot;donutLegend&quot;&gt;&lt;/div&gt;
-
-      &lt;/div&gt;
-
-    &lt;/div&gt;
-
-    &lt;div class=&quot;panel&quot; style=&quot;margin:0&quot;&gt;
-
-      &lt;div class=&quot;chart-head&quot;&gt;
-
-        &lt;b style=&quot;font-size:14.5px&quot;&gt;📅 รายจ่ายรายวัน (เดือนนี้)&lt;/b&gt;
-
-        &lt;small style=&quot;color:var(--muted)&quot; id=&quot;dailyPeakNote&quot;&gt;-&lt;/small&gt;
-
-      &lt;/div&gt;
-
-      &lt;div class=&quot;daily-bars&quot; id=&quot;dailyBars&quot;&gt;&lt;/div&gt;
-
-    &lt;/div&gt;
-
-  &lt;/div&gt;
-
-
-
-  &lt;div class=&quot;panel&quot; id=&quot;trendPanel&quot; style=&quot;display:none&quot;&gt;
-
-    &lt;div class=&quot;trend-head&quot;&gt;
-
-      &lt;b style=&quot;font-size:14.5px&quot;&gt;📊 แนวโน้มรายรับ–รายจ่าย (6 เดือนล่าสุด)&lt;/b&gt;
-
-      &lt;div class=&quot;trend-legend&quot;&gt;
-
-        &lt;span&gt;&lt;i class=&quot;dot-inc&quot;&gt;&lt;/i&gt;รายรับ&lt;/span&gt;
-
-        &lt;span&gt;&lt;i class=&quot;dot-exp&quot;&gt;&lt;/i&gt;รายจ่าย&lt;/span&gt;
-
-      &lt;/div&gt;
-
-    &lt;/div&gt;
-
-    &lt;div class=&quot;trend-bars&quot; id=&quot;trendBars&quot;&gt;&lt;/div&gt;
-
-  &lt;/div&gt;
-
-
-
-  &lt;div class=&quot;tabs&quot; id=&quot;mainTabs&quot;&gt;
-
-    &lt;button type=&quot;button&quot; class=&quot;tab-btn active&quot; data-tab=&quot;tx&quot;&gt;💸 รายการ &lt;span class=&quot;tab-cnt&quot; id=&quot;cntTx&quot;&gt;0&lt;/span&gt;&lt;/button&gt;
-
-    &lt;button type=&quot;button&quot; class=&quot;tab-btn&quot; data-tab=&quot;goals&quot;&gt;🎯 งบหมวด &amp; กระปุก &lt;span class=&quot;tab-cnt&quot; id=&quot;cntGoals&quot;&gt;0&lt;/span&gt;&lt;/button&gt;
-
-    &lt;button type=&quot;button&quot; class=&quot;tab-btn&quot; data-tab=&quot;bills&quot;&gt;🧾 บิล / ซับ / ค้างจ่าย &lt;span class=&quot;tab-cnt&quot; id=&quot;cntBills&quot;&gt;0&lt;/span&gt;&lt;/button&gt;
-
-    &lt;button type=&quot;button&quot; class=&quot;tab-btn&quot; data-tab=&quot;debts&quot;&gt;🤝 หนี้ &lt;span class=&quot;tab-cnt&quot; id=&quot;cntDebts&quot;&gt;0&lt;/span&gt;&lt;/button&gt;
-
-    &lt;button type=&quot;button&quot; class=&quot;tab-btn&quot; data-tab=&quot;notes&quot;&gt;📝 งาน &amp; โน้ต &lt;span class=&quot;tab-cnt&quot; id=&quot;cntNotes&quot;&gt;0&lt;/span&gt;&lt;/button&gt;
-
-  &lt;/div&gt;
-
-
-
-  &lt;div class=&quot;tab-pane active&quot; id=&quot;tab-tx&quot;&gt;
-
-    &lt;div class=&quot;panel&quot;&gt;
-
-      &lt;form class=&quot;add-form&quot; id=&quot;addForm&quot;&gt;
-
-        &lt;select id=&quot;addType&quot; name=&quot;type&quot;&gt;&lt;option value=&quot;expense&quot;&gt;รายจ่าย (-)&lt;/option&gt;&lt;option value=&quot;income&quot;&gt;รายรับ (+)&lt;/option&gt;&lt;/select&gt;
-
-        &lt;input id=&quot;addCategory&quot; name=&quot;category&quot; type=&quot;text&quot; placeholder=&quot;รายการ เช่น ค่าข้าว, ค่ารถ, เงินเดือน (#ทริป ได้)&quot; required&gt;
-
-        &lt;input id=&quot;addAmount&quot; name=&quot;amount&quot; type=&quot;number&quot; step=&quot;any&quot; min=&quot;0.01&quot; placeholder=&quot;จำนวนเงิน&quot; required&gt;
-
-        &lt;button class=&quot;btn&quot; type=&quot;submit&quot; id=&quot;addSubmit&quot;&gt;+ เพิ่มรายการ&lt;/button&gt;
-
-      &lt;/form&gt;
-
-      &lt;div class=&quot;toolbar&quot;&gt;
-
-        &lt;div class=&quot;filters&quot;&gt;
-
-          &lt;input id=&quot;searchInput&quot; type=&quot;search&quot; placeholder=&quot;ค้นหารายการ...&quot;&gt;
-
-          &lt;select id=&quot;typeFilter&quot;&gt;&lt;option value=&quot;all&quot;&gt;ทั้งหมด&lt;/option&gt;&lt;option value=&quot;expense&quot;&gt;เฉพาะรายจ่าย&lt;/option&gt;&lt;option value=&quot;income&quot;&gt;เฉพาะรายรับ&lt;/option&gt;&lt;/select&gt;
-
-          &lt;select id=&quot;tagFilter&quot;&gt;&lt;option value=&quot;&quot;&gt;ทุก #แท็ก&lt;/option&gt;&lt;/select&gt;
-
-          &lt;div class=&quot;seg&quot; id=&quot;dateRangeSeg&quot;&gt;
-
-            &lt;button type=&quot;button&quot; data-range=&quot;all&quot; class=&quot;active&quot;&gt;ทั้งเดือน&lt;/button&gt;
-
-            &lt;button type=&quot;button&quot; data-range=&quot;today&quot;&gt;วันนี้&lt;/button&gt;
-
-            &lt;button type=&quot;button&quot; data-range=&quot;7d&quot;&gt;7 วัน&lt;/button&gt;
-
-          &lt;/div&gt;
-
-        &lt;/div&gt;
-
-        &lt;div id=&quot;filterSummary&quot; style=&quot;font-size:12.5px;color:var(--muted);font-weight:700&quot;&gt;&lt;/div&gt;
-
-      &lt;/div&gt;
-
-      &lt;div class=&quot;bulk-bar&quot; id=&quot;bulkBar&quot;&gt;
-
-        &lt;span id=&quot;bulkText&quot;&gt;เลือกไว้ 0 รายการ&lt;/span&gt;
-
-        &lt;div style=&quot;display:flex;gap:6px&quot;&gt;
-
-          &lt;button type=&quot;button&quot; class=&quot;btn btn-sm btn-ghost&quot; id=&quot;bulkClear&quot;&gt;ยกเลิก&lt;/button&gt;
-
-          &lt;button type=&quot;button&quot; class=&quot;btn btn-sm btn-danger&quot; id=&quot;bulkDeleteBtn&quot;&gt;🗑️ ลบที่เลือก&lt;/button&gt;
-
-        &lt;/div&gt;
-
-      &lt;/div&gt;
-
-      &lt;div class=&quot;table-wrap&quot;&gt;
-
-        &lt;table&gt;
-
-          &lt;thead&gt;&lt;tr&gt;
-
-            &lt;th style=&quot;width:30px&quot;&gt;&lt;input type=&quot;checkbox&quot; id=&quot;chkAll&quot; title=&quot;เลือกทั้งหมด&quot;&gt;&lt;/th&gt;
-
-            &lt;th&gt;วันเวลา&lt;/th&gt;&lt;th&gt;ประเภท&lt;/th&gt;&lt;th&gt;รายการ&lt;/th&gt;&lt;th style=&quot;text-align:right&quot;&gt;จำนวนเงิน&lt;/th&gt;&lt;th style=&quot;text-align:right;width:130px&quot;&gt;จัดการ&lt;/th&gt;
-
-          &lt;/tr&gt;&lt;/thead&gt;
-
-          &lt;tbody id=&quot;txBody&quot;&gt;&lt;tr&gt;&lt;td colspan=&quot;6&quot; style=&quot;text-align:center;color:#64748B&quot;&gt;กำลังโหลด...&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;
-
-        &lt;/table&gt;
-
-      &lt;/div&gt;
-
-    &lt;/div&gt;
-
-  &lt;/div&gt;
-
-
-
-  &lt;div class=&quot;tab-pane&quot; id=&quot;tab-goals&quot;&gt;
-
-    &lt;div class=&quot;module-grid&quot;&gt;
-
-      &lt;div class=&quot;panel&quot; style=&quot;margin:0;width:100%&quot;&gt;
-
-        &lt;h3 style=&quot;margin:0 0 10px;font-size:15px&quot;&gt;📊 งบรายหมวดเดือนนี้&lt;/h3&gt;
-
-        &lt;div id=&quot;catBudgetsBox&quot;&gt;&lt;/div&gt;
-
-        &lt;p class=&quot;sub-note&quot; style=&quot;margin-top:10px;font-size:11.5px&quot;&gt;ตั้ง/แก้เพิ่มได้ใน LINE เช่น &lt;code&gt;ตั้งงบ กินข้าว 4000&lt;/code&gt;&lt;/p&gt;
-
-      &lt;/div&gt;
-
-      &lt;div class=&quot;panel&quot; style=&quot;margin:0;width:100%&quot;&gt;
-
-        &lt;h3 style=&quot;margin:0 0 10px;font-size:15px&quot;&gt;🐷 กระปุกออมเงิน &amp; เป้าหมาย&lt;/h3&gt;
-
-        &lt;div id=&quot;goalsBox&quot;&gt;&lt;/div&gt;
-
-        &lt;p class=&quot;sub-note&quot; style=&quot;margin-top:10px;font-size:11.5px&quot;&gt;ตั้งเป้าเพิ่มใน LINE เช่น &lt;code&gt;ตั้งเป้า ไอแพด 15000&lt;/code&gt;&lt;/p&gt;
-
-      &lt;/div&gt;
-
-    &lt;/div&gt;
-
-  &lt;/div&gt;
-
-
-
-  &lt;div class=&quot;tab-pane&quot; id=&quot;tab-bills&quot;&gt;
-
-    &lt;div class=&quot;module-grid&quot;&gt;
-
-      &lt;div class=&quot;panel&quot; style=&quot;margin:0;width:100%&quot;&gt;
-
-        &lt;h3 style=&quot;margin:0 0 10px;font-size:15px&quot;&gt;⏳ ค้างจ่ายครั้งเดียว (Pending)&lt;/h3&gt;
-
-        &lt;div id=&quot;payablesBox&quot;&gt;&lt;/div&gt;
-
-        &lt;p class=&quot;sub-note&quot; style=&quot;margin-top:10px;font-size:11.5px&quot;&gt;เพิ่มใน LINE เช่น &lt;code&gt;ต้องจ่าย ค่าซ่อมรถ 1500&lt;/code&gt;&lt;/p&gt;
-
-      &lt;/div&gt;
-
-      &lt;div class=&quot;panel&quot; style=&quot;margin:0;width:100%&quot;&gt;
-
-        &lt;h3 style=&quot;margin:0 0 10px;font-size:15px&quot;&gt;🧾 บิลประจำ &amp; ซับสคริปชัน&lt;/h3&gt;
-
-        &lt;div id=&quot;billsBox&quot;&gt;&lt;/div&gt;
-
-        &lt;p class=&quot;sub-note&quot; style=&quot;margin-top:10px;font-size:11.5px&quot;&gt;เพิ่มใน LINE เช่น &lt;code&gt;ตั้งบิล ค่าไฟ ทุกวันที่ 15 1200&lt;/code&gt; หรือ &lt;code&gt;ซับ Netflix 419 ทุกวันที่ 20&lt;/code&gt;&lt;/p&gt;
-
-      &lt;/div&gt;
-
-    &lt;/div&gt;
-
-  &lt;/div&gt;
-
-
-
-  &lt;div class=&quot;tab-pane&quot; id=&quot;tab-debts&quot;&gt;
-
-    &lt;div class=&quot;panel&quot;&gt;
-
-      &lt;div class=&quot;chart-head&quot;&gt;
-
-        &lt;h3 style=&quot;margin:0;font-size:15px&quot;&gt;🤝 สรุปหนี้สิน (ยืม–คืน)&lt;/h3&gt;
-
-        &lt;div id=&quot;debtHeaderMeta&quot; style=&quot;font-size:12.5px;color:var(--muted);font-weight:700&quot;&gt;&lt;/div&gt;
-
-      &lt;/div&gt;
-
-      &lt;div id=&quot;debtsBox&quot;&gt;&lt;/div&gt;
-
-    &lt;/div&gt;
-
-  &lt;/div&gt;
-
-
-
-  &lt;div class=&quot;tab-pane&quot; id=&quot;tab-notes&quot;&gt;
-
-    &lt;div class=&quot;module-grid&quot;&gt;
-
-      &lt;div class=&quot;panel&quot; style=&quot;margin:0;width:100%&quot;&gt;
-
-        &lt;h3 style=&quot;margin:0 0 10px;font-size:15px&quot;&gt;⏰ แจ้งเตือนนัดหมาย (งาน)&lt;/h3&gt;
-
-        &lt;div id=&quot;remindersBox&quot;&gt;&lt;/div&gt;
-
-      &lt;/div&gt;
-
-      &lt;div class=&quot;panel&quot; style=&quot;margin:0;width:100%&quot;&gt;
-
-        &lt;h3 style=&quot;margin:0 0 10px;font-size:15px&quot;&gt;📝 โน้ตที่บันทึกไว้&lt;/h3&gt;
-
-        &lt;div id=&quot;notesBox&quot;&gt;&lt;/div&gt;
-
-      &lt;/div&gt;
-
-    &lt;/div&gt;
-
-  &lt;/div&gt;
-
-&lt;/div&gt;
-
-
-
-&lt;div class=&quot;modal-bg&quot; id=&quot;editModal&quot;&gt;
-
-  &lt;div class=&quot;modal&quot;&gt;
-
-    &lt;h3&gt;✏️ แก้ไขรายการ&lt;/h3&gt;
-
-    &lt;form id=&quot;editForm&quot;&gt;
-
-      &lt;input type=&quot;hidden&quot; id=&quot;editId&quot;&gt;
-
-      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;ประเภท&lt;/label&gt;&lt;select id=&quot;editType&quot;&gt;&lt;option value=&quot;expense&quot;&gt;รายจ่าย (-)&lt;/option&gt;&lt;option value=&quot;income&quot;&gt;รายรับ (+)&lt;/option&gt;&lt;/select&gt;&lt;/div&gt;
-
-      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;ชื่อรายการ&lt;/label&gt;&lt;input id=&quot;editCategory&quot; type=&quot;text&quot; required&gt;&lt;/div&gt;
-
-      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;จำนวนเงิน (บาท)&lt;/label&gt;&lt;input id=&quot;editAmount&quot; type=&quot;number&quot; step=&quot;any&quot; min=&quot;0.01&quot; required&gt;&lt;/div&gt;
-
-      &lt;div class=&quot;modal-actions&quot;&gt;
-
-        &lt;button type=&quot;button&quot; class=&quot;btn btn-ghost&quot; id=&quot;editCancel&quot;&gt;ยกเลิก&lt;/button&gt;
-
-        &lt;button type=&quot;submit&quot; class=&quot;btn&quot; id=&quot;editSave&quot;&gt;บันทึก&lt;/button&gt;
-
-      &lt;/div&gt;
-
-    &lt;/form&gt;
-
-  &lt;/div&gt;
-
-&lt;/div&gt;
-
-
-
-&lt;div class=&quot;modal-bg&quot; id=&quot;budgetModal&quot;&gt;
-
-  &lt;div class=&quot;modal&quot;&gt;
-
-    &lt;h3&gt;💰 แก้ไขเงินต้น&lt;/h3&gt;
-
-    &lt;form id=&quot;budgetForm&quot;&gt;
-
-      &lt;div class=&quot;field&quot;&gt;&lt;label&gt;เงินต้น (บาท)&lt;/label&gt;&lt;input id=&quot;budgetInput&quot; type=&quot;number&quot; step=&quot;any&quot; min=&quot;0&quot; required&gt;&lt;/div&gt;
-
-      &lt;div class=&quot;modal-actions&quot;&gt;
-
-        &lt;button type=&quot;button&quot; class=&quot;btn btn-ghost&quot; id=&quot;budgetCancel&quot;&gt;ยกเลิก&lt;/button&gt;
-
-        &lt;button type=&quot;submit&quot; class=&quot;btn&quot; id=&quot;budgetSave&quot;&gt;บันทึกเงินต้น&lt;/button&gt;
-
-      &lt;/div&gt;
-
-    &lt;/form&gt;
-
-  &lt;/div&gt;
-
-&lt;/div&gt;
-
-
-
-&lt;div class=&quot;toast&quot; id=&quot;toast&quot;&gt;&lt;/div&gt;
-
-
-
-&lt;script&gt;
-
+  </style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="header-row">
+    <div>
+      <span style="font-size:11.5px;color:#4F46E5;background:#FFFFFF;border:1px solid #C7D2FE;padding:4px 10px;border-radius:99px;font-weight:700;display:inline-block">✨ Flow bot • Command Center</span>
+      <h1 id="pageTitle" style="margin:6px 0 0;font-size:24px">กำลังโหลดข้อมูล...</h1>
+    </div>
+    <div class="hdr-actions">
+      <span class="pill" id="expiryPill">กำลังเชื่อมต่อ...</span>
+      <a class="btn btn-theme" id="reportBtn" href="?mode=report" target="_blank" rel="noopener">📄 รายงาน</a>
+      <a class="btn btn-theme" id="manualBtn" href="?mode=manual" target="_blank" rel="noopener">📖 คู่มือ</a>
+      <button type="button" class="btn btn-theme" id="btnTheme">🌙 โหมดมืด</button>
+      <button type="button" class="btn btn-amber btn-sm" id="btnUndo">↩️ ย้อนกลับ</button>
+      <a class="btn btn-green btn-sm" id="csvBtn" href="#" target="_blank" rel="noopener">📥 Excel</a>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card"><small>ใช้ได้จริง (หักออม+ค้างจ่าย)</small><b id="statSpendable" style="color:#4F46E5">0 ฿</b><span class="sub-note" id="statSpendableNote">-</span></div>
+    <div class="card"><small>คงเหลือสุทธิ</small><b id="statNet">0 ฿</b><span class="sub-note" id="statDebtAdj"></span></div>
+    <div class="card"><small>เงินต้น</small><b id="statBudget">0 ฿</b><button class="mini-btn" id="btnEditBudget">✏️ แก้เงินต้น</button></div>
+    <div class="card"><small>รายรับเพิ่ม</small><b id="statInc" style="color:#059669">+0 ฿</b><span class="mom-pill mom-flat" id="momInc">-</span></div>
+    <div class="card"><small>รายจ่ายรวม</small><b id="statExp" style="color:#E11D48">-0 ฿</b><span class="mom-pill mom-flat" id="momExp">-</span></div>
+    <div class="card"><small>จำนวนรายการ</small><b id="statCount">0 รายการ</b><span class="sub-note" id="statBurnNote">-</span></div>
+    <div class="card ring-card">
+      <svg class="ring-svg" viewBox="0 0 44 44">
+        <circle class="ring-bg" cx="22" cy="22" r="18"></circle>
+        <circle class="ring-fg" id="healthRing" cx="22" cy="22" r="18" stroke-dasharray="113.1" stroke-dashoffset="113.1"></circle>
+      </svg>
+      <div>
+        <small id="ringLabel">ใช้งบ 0%</small>
+        <b id="safeDaily" style="font-size:15px;color:#4F46E5">0 ฿/วัน</b>
+        <span class="sub-note" id="burnStatus">ปกติ</span>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<div class="wrap">
+  <div class="charts-grid">
+    <div class="panel" style="margin:0">
+      <div class="chart-head">
+        <b style="font-size:14.5px">🍩 สัดส่วนแยกหมวด</b>
+        <div class="seg" id="donutToggle">
+          <button type="button" data-kind="expense" class="active">รายจ่าย</button>
+          <button type="button" data-kind="income">รายรับ</button>
+        </div>
+      </div>
+      <div class="donut-layout">
+        <div class="donut-box" id="donutBox"></div>
+        <div class="donut-legend" id="donutLegend"></div>
+      </div>
+    </div>
+    <div class="panel" style="margin:0">
+      <div class="chart-head">
+        <b style="font-size:14.5px">📅 รายจ่ายรายวัน (เดือนนี้)</b>
+        <small style="color:var(--muted)" id="dailyPeakNote">-</small>
+      </div>
+      <div class="daily-bars" id="dailyBars"></div>
+    </div>
+  </div>
+
+  <div class="panel" id="trendPanel" style="display:none">
+    <div class="trend-head">
+      <b style="font-size:14.5px">📊 แนวโน้มรายรับ–รายจ่าย (6 เดือนล่าสุด)</b>
+      <div class="trend-legend">
+        <span><i class="dot-inc"></i>รายรับ</span>
+        <span><i class="dot-exp"></i>รายจ่าย</span>
+      </div>
+    </div>
+    <div class="trend-bars" id="trendBars"></div>
+  </div>
+
+  <div class="tabs" id="mainTabs">
+    <button type="button" class="tab-btn active" data-tab="tx">💸 รายการ <span class="tab-cnt" id="cntTx">0</span></button>
+    <button type="button" class="tab-btn" data-tab="goals">🎯 งบหมวด & กระปุก <span class="tab-cnt" id="cntGoals">0</span></button>
+    <button type="button" class="tab-btn" data-tab="bills">🧾 บิล / ซับ / ค้างจ่าย <span class="tab-cnt" id="cntBills">0</span></button>
+    <button type="button" class="tab-btn" data-tab="debts">🤝 หนี้ <span class="tab-cnt" id="cntDebts">0</span></button>
+    <button type="button" class="tab-btn" data-tab="notes">📝 งาน & โน้ต <span class="tab-cnt" id="cntNotes">0</span></button>
+  </div>
+
+  <div class="tab-pane active" id="tab-tx">
+    <div class="panel">
+      <form class="add-form" id="addForm">
+        <select id="addType" name="type"><option value="expense">รายจ่าย (-)</option><option value="income">รายรับ (+)</option></select>
+        <input id="addCategory" name="category" type="text" placeholder="รายการ เช่น ค่าข้าว, ค่ารถ, เงินเดือน (#ทริป ได้)" required>
+        <input id="addAmount" name="amount" type="number" step="any" min="0.01" placeholder="จำนวนเงิน" required>
+        <button class="btn" type="submit" id="addSubmit">+ เพิ่มรายการ</button>
+      </form>
+      <div class="toolbar">
+        <div class="filters">
+          <input id="searchInput" type="search" placeholder="ค้นหารายการ...">
+          <select id="typeFilter"><option value="all">ทั้งหมด</option><option value="expense">เฉพาะรายจ่าย</option><option value="income">เฉพาะรายรับ</option></select>
+          <select id="tagFilter"><option value="">ทุก #แท็ก</option></select>
+          <div class="seg" id="dateRangeSeg">
+            <button type="button" data-range="all" class="active">ทั้งเดือน</button>
+            <button type="button" data-range="today">วันนี้</button>
+            <button type="button" data-range="7d">7 วัน</button>
+          </div>
+        </div>
+        <div id="filterSummary" style="font-size:12.5px;color:var(--muted);font-weight:700"></div>
+      </div>
+      <div class="bulk-bar" id="bulkBar">
+        <span id="bulkText">เลือกไว้ 0 รายการ</span>
+        <div style="display:flex;gap:6px">
+          <button type="button" class="btn btn-sm btn-ghost" id="bulkClear">ยกเลิก</button>
+          <button type="button" class="btn btn-sm btn-danger" id="bulkDeleteBtn">🗑️ ลบที่เลือก</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th style="width:30px"><input type="checkbox" id="chkAll" title="เลือกทั้งหมด"></th>
+            <th>วันเวลา</th><th>ประเภท</th><th>รายการ</th><th style="text-align:right">จำนวนเงิน</th><th style="text-align:right;width:130px">จัดการ</th>
+          </tr></thead>
+          <tbody id="txBody"><tr><td colspan="6" style="text-align:center;color:#64748B">กำลังโหลด...</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-goals">
+    <div class="module-grid">
+      <div class="panel" style="margin:0;width:100%">
+        <h3 style="margin:0 0 10px;font-size:15px">📊 งบรายหมวดเดือนนี้</h3>
+        <div id="catBudgetsBox"></div>
+        <p class="sub-note" style="margin-top:10px;font-size:11.5px">ตั้ง/แก้เพิ่มได้ใน LINE เช่น <code>ตั้งงบ กินข้าว 4000</code></p>
+      </div>
+      <div class="panel" style="margin:0;width:100%">
+        <h3 style="margin:0 0 10px;font-size:15px">🐷 กระปุกออมเงิน & เป้าหมาย</h3>
+        <div id="goalsBox"></div>
+        <p class="sub-note" style="margin-top:10px;font-size:11.5px">ตั้งเป้าเพิ่มใน LINE เช่น <code>ตั้งเป้า ไอแพด 15000</code></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-bills">
+    <div class="module-grid">
+      <div class="panel" style="margin:0;width:100%">
+        <h3 style="margin:0 0 10px;font-size:15px">⏳ ค้างจ่ายครั้งเดียว (Pending)</h3>
+        <div id="payablesBox"></div>
+        <p class="sub-note" style="margin-top:10px;font-size:11.5px">เพิ่มใน LINE เช่น <code>ต้องจ่าย ค่าซ่อมรถ 1500</code></p>
+      </div>
+      <div class="panel" style="margin:0;width:100%">
+        <h3 style="margin:0 0 10px;font-size:15px">🧾 บิลประจำ & ซับสคริปชัน</h3>
+        <div id="billsBox"></div>
+        <p class="sub-note" style="margin-top:10px;font-size:11.5px">เพิ่มใน LINE เช่น <code>ตั้งบิล ค่าไฟ ทุกวันที่ 15 1200</code> หรือ <code>ซับ Netflix 419 ทุกวันที่ 20</code></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-debts">
+    <div class="panel">
+      <div class="chart-head">
+        <h3 style="margin:0;font-size:15px">🤝 สรุปหนี้สิน (ยืม–คืน)</h3>
+        <div id="debtHeaderMeta" style="font-size:12.5px;color:var(--muted);font-weight:700"></div>
+      </div>
+      <div id="debtsBox"></div>
+    </div>
+  </div>
+
+  <div class="tab-pane" id="tab-notes">
+    <div class="module-grid">
+      <div class="panel" style="margin:0;width:100%">
+        <h3 style="margin:0 0 10px;font-size:15px">⏰ แจ้งเตือนนัดหมาย (งาน)</h3>
+        <div id="remindersBox"></div>
+      </div>
+      <div class="panel" style="margin:0;width:100%">
+        <h3 style="margin:0 0 10px;font-size:15px">📝 โน้ตที่บันทึกไว้</h3>
+        <div id="notesBox"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg" id="editModal">
+  <div class="modal">
+    <h3>✏️ แก้ไขรายการ</h3>
+    <form id="editForm">
+      <input type="hidden" id="editId">
+      <div class="field"><label>ประเภท</label><select id="editType"><option value="expense">รายจ่าย (-)</option><option value="income">รายรับ (+)</option></select></div>
+      <div class="field"><label>ชื่อรายการ</label><input id="editCategory" type="text" required></div>
+      <div class="field"><label>จำนวนเงิน (บาท)</label><input id="editAmount" type="number" step="any" min="0.01" required></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="editCancel">ยกเลิก</button>
+        <button type="submit" class="btn" id="editSave">บันทึก</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-bg" id="budgetModal">
+  <div class="modal">
+    <h3>💰 แก้ไขเงินต้น</h3>
+    <form id="budgetForm">
+      <div class="field"><label>เงินต้น (บาท)</label><input id="budgetInput" type="number" step="any" min="0" required></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="budgetCancel">ยกเลิก</button>
+        <button type="submit" class="btn" id="budgetSave">บันทึกเงินต้น</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
 (function(){
-
   const params = new URLSearchParams(location.search);
+  const mode = (params.get("mode") || "").toLowerCase();
+  if (mode !== "report" && mode !== "manual") return;
 
-  const mode = (params.get(&quot;mode&quot;) || &quot;&quot;).toLowerCase();
+  document.querySelectorAll(".top, .wrap, #editModal, #budgetModal").forEach((el) => { el.style.display = "none"; });
 
-  if (mode !== &quot;report&quot; &amp;&amp; mode !== &quot;manual&quot;) return;
-
-
-
-  document.querySelectorAll(&quot;.top, .wrap, #editModal, #budgetModal&quot;).forEach((el) =&gt; { el.style.display = &quot;none&quot;; });
-
-
-
-  if (mode === &quot;manual&quot;) {
-
-    document.title = &quot;คู่มือใช้งานฉบับเต็ม - Flow bot&quot;;
-
+  if (mode === "manual") {
+    document.title = "คู่มือใช้งานฉบับเต็ม - Flow bot";
     const cats = [
-
-      { id:&quot;c1&quot;, title:&quot;1. จดรับ-จ่าย, สลิป &amp; #แท็ก&quot;, bg:&quot;#EEF2FF&quot;, items:[
-
-        { title:&quot;จดรายจ่ายทั่วไป&quot;, cmds:[&quot;ข้าว 50&quot;,&quot;50 ข้าว&quot;,&quot;กาแฟ 60 น้ำ 15&quot;,&quot;ข้าว 45+15&quot;], res:&quot;บันทึกครบทุกรายการพร้อมบวกเลขให้ (ข้าว 60 บ.) และส่งมินิรีซีทพร้อมปุ่มแก้/สลับ/ลบ&quot; },
-
-        { title:&quot;จดติด #แท็กทริป/งาน&quot;, cmds:[&quot;ข้าว 120 #เชียงใหม่&quot;,&quot;ค่ารถ 300 #เชียงใหม่&quot;], res:&quot;ลงหมวด ข้าว ปกติ แต่ติดแท็กไว้รวมยอดเฉพาะทริปได้โดยไม่ทำให้หมวดรก&quot; },
-
-        { title:&quot;จดย้อนวัน &amp; รายรับ&quot;, cmds:[&quot;เมื่อวาน ค่ารถ 40&quot;,&quot;ย้อนหลัง 12/12/69 ค่าไฟ 900&quot;,&quot;+500&quot;,&quot;ค่าขนม 200&quot;], res:&quot;ลงย้อนวันตรงวันที่ หรือบวกรายรับเข้าเงินคงเหลือและกราฟสีเขียว&quot; },
-
-        { title:&quot;สแกนสลิปโอนเงิน&quot;, cmds:[&quot;ส่งรูปสลิปธนาคารเข้าแชท&quot;], res:&quot;อ่านยอด+ชื่อร้านอัตโนมัติ กันสลิปซ้ำ และข้ามสลิปโอนเข้าบัญชีตัวเอง&quot; },
-
-        { title:&quot;แก้ไข / ลบ / กู้คืน&quot;, cmds:[&quot;กดปุ่ม ✏️ แก้ / 🔄 สลับ / 🗑️ ลบ ในมินิรีซีท&quot;,&quot;แก้เป็น 60&quot;,&quot;เปลี่ยนเป็น กาแฟ&quot;,&quot;ลบ 3 รายการ&quot;,&quot;กู้คืน&quot;], res:&quot;แก้หรือลบรายการล่าสุด/ยกชุดได้ทันที และดึงที่ลบผิดกลับมาได้ด้วย กู้คืน&quot; },
-
+      { id:"c1", title:"1. จดรับ-จ่าย, สลิป & #แท็ก", bg:"#EEF2FF", items:[
+        { title:"จดรายจ่ายทั่วไป", cmds:["ข้าว 50","50 ข้าว","กาแฟ 60 น้ำ 15","ข้าว 45+15"], res:"บันทึกครบทุกรายการพร้อมบวกเลขให้ (ข้าว 60 บ.) และส่งมินิรีซีทพร้อมปุ่มแก้/สลับ/ลบ" },
+        { title:"จดติด #แท็กทริป/งาน", cmds:["ข้าว 120 #เชียงใหม่","ค่ารถ 300 #เชียงใหม่"], res:"ลงหมวด ข้าว ปกติ แต่ติดแท็กไว้รวมยอดเฉพาะทริปได้โดยไม่ทำให้หมวดรก" },
+        { title:"จดย้อนวัน & รายรับ", cmds:["เมื่อวาน ค่ารถ 40","ย้อนหลัง 12/12/69 ค่าไฟ 900","+500","ค่าขนม 200"], res:"ลงย้อนวันตรงวันที่ หรือบวกรายรับเข้าเงินคงเหลือและกราฟสีเขียว" },
+        { title:"สแกนสลิปโอนเงิน", cmds:["ส่งรูปสลิปธนาคารเข้าแชท"], res:"อ่านยอด+ชื่อร้านอัตโนมัติ กันสลิปซ้ำ และข้ามสลิปโอนเข้าบัญชีตัวเอง" },
+        { title:"แก้ไข / ลบ / กู้คืน", cmds:["กดปุ่ม ✏️ แก้ / 🔄 สลับ / 🗑️ ลบ ในมินิรีซีท","แก้เป็น 60","เปลี่ยนเป็น กาแฟ","ลบ 3 รายการ","กู้คืน"], res:"แก้หรือลบรายการล่าสุด/ยกชุดได้ทันที และดึงที่ลบผิดกลับมาได้ด้วย กู้คืน" },
       ]},
-
-      { id:&quot;c2&quot;, title:&quot;2. หารบิลเพื่อน &amp; QR พร้อมเพย์ทวงเงิน&quot;, bg:&quot;#ECFDF5&quot;, items:[
-
-        { title:&quot;หารบิลกับเพื่อน&quot;, cmds:[&quot;หมูกระทะ 800 หาร 4&quot;,&quot;หมูกระทะ 800 หาร 3 กับ บอส มายด์&quot;], res:&quot;ลงรายจ่ายเฉพาะส่วนของเรา (200 บ.) และจดหนี้เพื่อนให้อัตโนมัติ&quot; },
-
-        { title:&quot;รวมยอดทริปจาก #แท็ก&quot;, cmds:[&quot;สรุป #เชียงใหม่&quot;,&quot;สรุป #เชียงใหม่ หาร 4&quot;], res:&quot;รวมรายจ่ายทั้งหมดที่ติด #เชียงใหม่ พร้อมหารเฉลี่ยต่อคนให้ทันที&quot; },
-
-        { title:&quot;QR พร้อมเพย์ทวงเงิน&quot;, cmds:[&quot;ตั้งพร้อมเพย์ 0812345678&quot;,&quot;ทวง บอส&quot;,&quot;พร้อมเพย์ 200&quot;], res:&quot;ดึงยอดหนี้ค้างหรือยอดที่ระบุมาสร้างรูป QR พร้อมเพย์ให้เพื่อนสแกนคืน&quot; },
-
+      { id:"c2", title:"2. หารบิลเพื่อน & QR พร้อมเพย์ทวงเงิน", bg:"#ECFDF5", items:[
+        { title:"หารบิลกับเพื่อน", cmds:["หมูกระทะ 800 หาร 4","หมูกระทะ 800 หาร 3 กับ บอส มายด์"], res:"ลงรายจ่ายเฉพาะส่วนของเรา (200 บ.) และจดหนี้เพื่อนให้อัตโนมัติ" },
+        { title:"รวมยอดทริปจาก #แท็ก", cmds:["สรุป #เชียงใหม่","สรุป #เชียงใหม่ หาร 4"], res:"รวมรายจ่ายทั้งหมดที่ติด #เชียงใหม่ พร้อมหารเฉลี่ยต่อคนให้ทันที" },
+        { title:"QR พร้อมเพย์ทวงเงิน", cmds:["ตั้งพร้อมเพย์ 0812345678","ทวง บอส","พร้อมเพย์ 200"], res:"ดึงยอดหนี้ค้างหรือยอดที่ระบุมาสร้างรูป QR พร้อมเพย์ให้เพื่อนสแกนคืน" },
       ]},
-
-      { id:&quot;c3&quot;, title:&quot;3. เช็กยอด, กราฟ, รายงาน &amp; ย้อนหลัง&quot;, bg:&quot;#EFF6FF&quot;, items:[
-
-        { title:&quot;เช็กยอดไว&quot;, cmds:[&quot;เหลือเท่าไหร่&quot;,&quot;มีตังค์กี่บาท&quot;,&quot;วันนี้ใช้ไปกี่บาท&quot;], res:&quot;แสดงเงินเหลือใช้จริง (หักกระปุก+ค้างจ่าย) และ Safe-to-Spend รายวัน&quot; },
-
-        { title:&quot;สรุป &amp; กราฟโดนัท&quot;, cmds:[&quot;สรุป&quot;,&quot;หมวด&quot;,&quot;กราฟ&quot;], res:&quot;สรุปภาพรวมเดือนนี้ หรือส่งกราฟโดนัท 2 การ์ด (ปัดดูรายจ่าย &amp; รายรับ)&quot; },
-
-        { title:&quot;เทียบสัปดาห์ &amp; เทียบเดือน&quot;, cmds:[&quot;สัปดาห์นี้&quot;,&quot;สัปดาห์ที่แล้ว&quot;,&quot;เทียบเดือนที่แล้ว&quot;], res:&quot;เทียบยอดใช้จ่ายว่าเพิ่มหรือลดกี่ % พร้อมหมวดที่เปลี่ยนมากสุด&quot; },
-
-        { title:&quot;รายงาน &amp; ดูย้อนหลัง&quot;, cmds:[&quot;รายงานเดือนนี้&quot;,&quot;รายงานเดือนที่แล้ว&quot;,&quot;ดูประวัติย้อนหลังวันที่ 12/12/69&quot;,&quot;3 วันที่แล้ว&quot;,&quot;ตั้งแต่แรก&quot;], res:&quot;ออกรายงานแชร์ผู้ปกครอง (Save PDF ได้) หรือดึงรายการเฉพาะวัน/เดือนที่ต้องการ&quot; },
-
-        { title:&quot;ค้นหา, แดชบอร์ด &amp; Excel&quot;, cmds:[&quot;ค้นหา ชานม&quot;,&quot;แดชบอร์ด&quot;,&quot;Excel&quot;], res:&quot;รวมยอดคำที่ค้นหา หรือเปิดเว็บแดชบอร์ด (กราฟ 6 เดือน) และโหลด CSV&quot; },
-
+      { id:"c3", title:"3. เช็กยอด, กราฟ, รายงาน & ย้อนหลัง", bg:"#EFF6FF", items:[
+        { title:"เช็กยอดไว", cmds:["เหลือเท่าไหร่","มีตังค์กี่บาท","วันนี้ใช้ไปกี่บาท"], res:"แสดงเงินเหลือใช้จริง (หักกระปุก+ค้างจ่าย) และ Safe-to-Spend รายวัน" },
+        { title:"สรุป & กราฟโดนัท", cmds:["สรุป","หมวด","กราฟ"], res:"สรุปภาพรวมเดือนนี้ หรือส่งกราฟโดนัท 2 การ์ด (ปัดดูรายจ่าย & รายรับ)" },
+        { title:"เทียบสัปดาห์ & เทียบเดือน", cmds:["สัปดาห์นี้","สัปดาห์ที่แล้ว","เทียบเดือนที่แล้ว"], res:"เทียบยอดใช้จ่ายว่าเพิ่มหรือลดกี่ % พร้อมหมวดที่เปลี่ยนมากสุด" },
+        { title:"รายงาน & ดูย้อนหลัง", cmds:["รายงานเดือนนี้","รายงานเดือนที่แล้ว","ดูประวัติย้อนหลังวันที่ 12/12/69","3 วันที่แล้ว","ตั้งแต่แรก"], res:"ออกรายงานแชร์ผู้ปกครอง (Save PDF ได้) หรือดึงรายการเฉพาะวัน/เดือนที่ต้องการ" },
+        { title:"ค้นหา, แดชบอร์ด & Excel", cmds:["ค้นหา ชานม","แดชบอร์ด","Excel"], res:"รวมยอดคำที่ค้นหา หรือเปิดเว็บแดชบอร์ด (กราฟ 6 เดือน) และโหลด CSV" },
       ]},
-
-      { id:&quot;c4&quot;, title:&quot;4. เงินต้น, งบรายหมวด &amp; AI ช่วยคิด&quot;, bg:&quot;#FFFBEB&quot;, items:[
-
-        { title:&quot;ตั้งเงินต้น &amp; งบหมวด&quot;, cmds:[&quot;เงินต้น 5000&quot;,&quot;ตั้งงบ กินข้าว 4000&quot;,&quot;งบหมวด&quot;,&quot;ลบงบ กินข้าว&quot;], res:&quot;สร้างแถบวัดงบหมวดนั้น พร้อมป้ายเตือนในมินิรีซีทเมื่อใช้ถึง 80% / 100%&quot; },
-
-        { title:&quot;AI ซื้อดีไหม? (เช็กก่อนเปย์)&quot;, cmds:[&quot;ซื้อ หูฟัง 3500 ไหวไหม&quot;,&quot;ซื้อดีไหม ไอแพด 15000&quot;], res:&quot;เช็กเงินเหลือใช้จริงหลังหักกระปุก+บิลค้าง แล้วบอกว่าซื้อได้หรือควรรอ&quot; },
-
-        { title:&quot;AI ทำนายวันเงินหมด&quot;, cmds:[&quot;เดือนนี้รอดไหม&quot;,&quot;วิเคราะห์การเงิน&quot;], res:&quot;คำนวณ Burn Rate รายวัน พยากรณ์วันเงินหมด พร้อมชี้จุดรั่วไหลหลัก&quot; },
-
+      { id:"c4", title:"4. เงินต้น, งบรายหมวด & AI ช่วยคิด", bg:"#FFFBEB", items:[
+        { title:"ตั้งเงินต้น & งบหมวด", cmds:["เงินต้น 5000","ตั้งงบ กินข้าว 4000","งบหมวด","ลบงบ กินข้าว"], res:"สร้างแถบวัดงบหมวดนั้น พร้อมป้ายเตือนในมินิรีซีทเมื่อใช้ถึง 80% / 100%" },
+        { title:"AI ซื้อดีไหม? (เช็กก่อนเปย์)", cmds:["ซื้อ หูฟัง 3500 ไหวไหม","ซื้อดีไหม ไอแพด 15000"], res:"เช็กเงินเหลือใช้จริงหลังหักกระปุก+บิลค้าง แล้วบอกว่าซื้อได้หรือควรรอ" },
+        { title:"AI ทำนายวันเงินหมด", cmds:["เดือนนี้รอดไหม","วิเคราะห์การเงิน"], res:"คำนวณ Burn Rate รายวัน พยากรณ์วันเงินหมด พร้อมชี้จุดรั่วไหลหลัก" },
       ]},
-
-      { id:&quot;c5&quot;, title:&quot;5. กระปุกออมเงิน &amp; เป้าหมาย&quot;, bg:&quot;#F0FDF4&quot;, items:[
-
-        { title:&quot;สร้างเป้าหมายออมเงิน&quot;, cmds:[&quot;ตั้งเป้า ไอแพด 15000&quot;], res:&quot;สร้างกระปุกเป้าหมายใหม่พร้อมแถบ % ความคืบหน้า&quot; },
-
-        { title:&quot;หยอดเงินเข้ากระปุก&quot;, cmds:[&quot;ออม 500&quot;,&quot;ออม ไอแพด 500&quot;,&quot;กดปุ่ม +100 / +500 ในการ์ด&quot;], res:&quot;บวกยอดสะสมเข้าเป้าหมาย และกันเงินก้อนนี้ออกจากยอดเหลือใช้จริง&quot; },
-
-        { title:&quot;ดู &amp; ลบเป้าหมาย&quot;, cmds:[&quot;กระปุก&quot;,&quot;ลบเป้า ไอแพด&quot;], res:&quot;เปิดการ์ดรวมกระปุกทุกเป้าหมายพร้อมปุ่มหยอดเพิ่มไว หรือลบเป้าหมาย&quot; },
-
+      { id:"c5", title:"5. กระปุกออมเงิน & เป้าหมาย", bg:"#F0FDF4", items:[
+        { title:"สร้างเป้าหมายออมเงิน", cmds:["ตั้งเป้า ไอแพด 15000"], res:"สร้างกระปุกเป้าหมายใหม่พร้อมแถบ % ความคืบหน้า" },
+        { title:"หยอดเงินเข้ากระปุก", cmds:["ออม 500","ออม ไอแพด 500","กดปุ่ม +100 / +500 ในการ์ด"], res:"บวกยอดสะสมเข้าเป้าหมาย และกันเงินก้อนนี้ออกจากยอดเหลือใช้จริง" },
+        { title:"ดู & ลบเป้าหมาย", cmds:["กระปุก","ลบเป้า ไอแพด"], res:"เปิดการ์ดรวมกระปุกทุกเป้าหมายพร้อมปุ่มหยอดเพิ่มไว หรือลบเป้าหมาย" },
       ]},
-
-      { id:&quot;c6&quot;, title:&quot;6. บิลรายเดือน, ซับสคริปชัน &amp; หนี้&quot;, bg:&quot;#FDF2F8&quot;, items:[
-
-        { title:&quot;บิลประจำเดือน&quot;, cmds:[&quot;ตั้งบิล ค่าไฟ ทุกวันที่ 15 1200&quot;,&quot;บิล ค่าไฟ 1350&quot;,&quot;ส่งภาพหน้าจอบิล Shopee / Lazada&quot;,&quot;บิล&quot;], res:&quot;เตือนเมื่อถึงวันครบกำหนด (09:00 น.) หักบิลค้างในสรุป และกดจ่ายแล้วได้&quot; },
-
-        { title:&quot;ศูนย์รวม Subscription&quot;, cmds:[&quot;ซับ Netflix 419 ทุกวันที่ 20&quot;,&quot;ดูซับ&quot;,&quot;ลบซับ Netflix&quot;], res:&quot;รวมยอดค่าสมาชิกรายเดือนและรายปีทั้งหมด พร้อมเตือนและปุ่มกดจ่ายแล้ว&quot; },
-
-        { title:&quot;ค้างจ่ายครั้งเดียว&quot;, cmds:[&quot;ต้องจ่าย ค่าซ่อมรถ 1500&quot;,&quot;ค้างจ่าย&quot;,&quot;ลบค้างจ่าย ค่าซ่อมรถ&quot;], res:&quot;กันยอดที่รู้ล่วงหน้าว่าต้องจ่ายเอาไว้ก่อน และกดจ่ายแล้วเพื่อลงรายจ่ายจริง&quot; },
-
-        { title:&quot;หนี้สิน (ยืม-คืน)&quot;, cmds:[&quot;บอส ยืม 500&quot;,&quot;ติดหนี้ แม่ 1000&quot;,&quot;บอส คืน 500&quot;,&quot;หนี้&quot;], res:&quot;แยกยอดลูกหนี้/เจ้าหนี้ไม่ปนกราฟรายจ่าย แต่ปรับเงินสดสุทธิให้ตรงความจริง&quot; },
-
+      { id:"c6", title:"6. บิลรายเดือน, ซับสคริปชัน & หนี้", bg:"#FDF2F8", items:[
+        { title:"บิลประจำเดือน", cmds:["ตั้งบิล ค่าไฟ ทุกวันที่ 15 1200","บิล ค่าไฟ 1350","ส่งภาพหน้าจอบิล Shopee / Lazada","บิล"], res:"เตือนเมื่อถึงวันครบกำหนด (09:00 น.) หักบิลค้างในสรุป และกดจ่ายแล้วได้" },
+        { title:"ศูนย์รวม Subscription", cmds:["ซับ Netflix 419 ทุกวันที่ 20","ดูซับ","ลบซับ Netflix"], res:"รวมยอดค่าสมาชิกรายเดือนและรายปีทั้งหมด พร้อมเตือนและปุ่มกดจ่ายแล้ว" },
+        { title:"ค้างจ่ายครั้งเดียว", cmds:["ต้องจ่าย ค่าซ่อมรถ 1500","ค้างจ่าย","ลบค้างจ่าย ค่าซ่อมรถ"], res:"กันยอดที่รู้ล่วงหน้าว่าต้องจ่ายเอาไว้ก่อน และกดจ่ายแล้วเพื่อลงรายจ่ายจริง" },
+        { title:"หนี้สิน (ยืม-คืน)", cmds:["บอส ยืม 500","ติดหนี้ แม่ 1000","บอส คืน 500","หนี้"], res:"แยกยอดลูกหนี้/เจ้าหนี้ไม่ปนกราฟรายจ่าย แต่ปรับเงินสดสุทธิให้ตรงความจริง" },
       ]},
-
-      { id:&quot;c7&quot;, title:&quot;7. เตือนงาน, โน้ต, แปลงเงิน, ผ่อน &amp; AI&quot;, bg:&quot;#F5F3FF&quot;, items:[
-
-        { title:&quot;แปลง 5 สกุลเงิน (เรตล่าสุด)&quot;, cmds:[&quot;เรตเงิน&quot;,&quot;100 ดอลล่า&quot;,&quot;5000 เยน&quot;,&quot;200 หยวน&quot;,&quot;50 ยูโร&quot;,&quot;30 ปอนด์&quot;], res:&quot;ดึงอัตราแลกเปลี่ยนล่าสุด ณ เวลานั้นแล้วแปลงเป็นเงินบาทให้ทันที&quot; },
-
-        { title:&quot;คำนวณผ่อนสินค้า&quot;, cmds:[&quot;ผ่อน 30000 10 เดือน 0.8%&quot;], res:&quot;คำนวณค่างวดต่อเดือน ดอกเบี้ยรวม และยอดจ่ายสุทธิ&quot; },
-
-        { title:&quot;ตั้งเตือนนัดหมาย&quot;, cmds:[&quot;เตือน จ่ายค่าสอบ 20/12 09:00&quot;,&quot;งาน&quot;], res:&quot;บอททักเตือนตรงเวลา พร้อมปุ่มกดเสร็จหรือเลื่อนเวลาได้&quot; },
-
-        { title:&quot;จดโน้ต &amp; ดูโน้ต&quot;, cmds:[&quot;จด รหัสไวไฟหอ 123456&quot;,&quot;ดูโน้ต&quot;,&quot;โน้ตทั้งหมด&quot;,&quot;จดอะไรไว้บ้าง&quot;,&quot;ลบโน้ต 1&quot;], res:&quot;บันทึกโน้ตแยกไม่ปนเงิน ดูรายการทั้งหมดได้จากคำว่า ดูโน้ต&quot; },
-
-        { title:&quot;ตั้งค่า &amp; คุย AI ภาษาพูด&quot;, cmds:[&quot;ชื่อฉัน ดิว&quot;,&quot;เปิดสรุป&quot;,&quot;ปิดสรุป&quot;,&quot;เดือนนี้กินข้าวไปกี่บาทแล้ว&quot;], res:&quot;ชื่อฉันช่วยแยกสลิปแม่นขึ้น เปิดสรุปส่ง 21:00 น. และ AI เข้าใจประโยคยาวๆ&quot; },
-
+      { id:"c7", title:"7. เตือนงาน, โน้ต, แปลงเงิน, ผ่อน & AI", bg:"#F5F3FF", items:[
+        { title:"แปลง 5 สกุลเงิน (เรตล่าสุด)", cmds:["เรตเงิน","100 ดอลล่า","5000 เยน","200 หยวน","50 ยูโร","30 ปอนด์"], res:"ดึงอัตราแลกเปลี่ยนล่าสุด ณ เวลานั้นแล้วแปลงเป็นเงินบาทให้ทันที" },
+        { title:"คำนวณผ่อนสินค้า", cmds:["ผ่อน 30000 10 เดือน 0.8%"], res:"คำนวณค่างวดต่อเดือน ดอกเบี้ยรวม และยอดจ่ายสุทธิ" },
+        { title:"ตั้งเตือนนัดหมาย", cmds:["เตือน จ่ายค่าสอบ 20/12 09:00","งาน"], res:"บอททักเตือนตรงเวลา พร้อมปุ่มกดเสร็จหรือเลื่อนเวลาได้" },
+        { title:"จดโน้ต & ดูโน้ต", cmds:["จด รหัสไวไฟหอ 123456","ดูโน้ต","โน้ตทั้งหมด","จดอะไรไว้บ้าง","ลบโน้ต 1"], res:"บันทึกโน้ตแยกไม่ปนเงิน ดูรายการทั้งหมดได้จากคำว่า ดูโน้ต" },
+        { title:"ตั้งค่า & คุย AI ภาษาพูด", cmds:["ชื่อฉัน ดิว","เปิดสรุป","ปิดสรุป","เดือนนี้กินข้าวไปกี่บาทแล้ว"], res:"ชื่อฉันช่วยแยกสลิปแม่นขึ้น เปิดสรุปส่ง 21:00 น. และ AI เข้าใจประโยคยาวๆ" },
       ]},
-
     ];
-
-    const box = document.createElement(&quot;div&quot;);
-
-    box.className = &quot;rep-wrap&quot;;
-
-    box.innerHTML = `&lt;div class=&quot;rep-head&quot;&gt;&lt;div&gt;&lt;small style=&quot;color:#6366F1;font-weight:800&quot;&gt;FLOW BOT • FULL MANUAL&lt;/small&gt;&lt;h1 style=&quot;margin:4px 0 0;font-size:22px&quot;&gt;คู่มือใช้งานฉบับเต็ม (7 หมวด)&lt;/h1&gt;&lt;p style=&quot;margin:4px 0 0;color:#64748B;font-size:13px&quot;&gt;อ่านครบทุกคำสั่งในหน้าเดียว ไม่ต้องกดวนในแชท&lt;/p&gt;&lt;/div&gt;&lt;/div&gt;
-
-      &lt;input class=&quot;man-search&quot; id=&quot;manSearch&quot; placeholder=&quot;🔍 ค้นหาคำสั่ง เช่น พร้อมเพย์, ย้อนหลัง, เยน, โน้ต...&quot;/&gt;
-
-      &lt;div class=&quot;man-pills&quot;&gt;${cats.map((c) =&gt; `&lt;a class=&quot;man-pill&quot; style=&quot;background:${c.bg}&quot; href=&quot;#${c.id}&quot;&gt;${c.title.split(&quot; &quot;)[0]} ${c.title.split(&quot; &quot;)[1]}&lt;/a&gt;`).join(&quot;&quot;)}&lt;/div&gt;
-
-      &lt;div id=&quot;manList&quot;&gt;&lt;/div&gt;`;
-
+    const box = document.createElement("div");
+    box.className = "rep-wrap";
+    box.innerHTML = `<div class="rep-head"><div><small style="color:#6366F1;font-weight:800">FLOW BOT • FULL MANUAL</small><h1 style="margin:4px 0 0;font-size:22px">คู่มือใช้งานฉบับเต็ม (7 หมวด)</h1><p style="margin:4px 0 0;color:#64748B;font-size:13px">อ่านครบทุกคำสั่งในหน้าเดียว ไม่ต้องกดวนในแชท</p></div></div>
+      <input class="man-search" id="manSearch" placeholder="🔍 ค้นหาคำสั่ง เช่น พร้อมเพย์, ย้อนหลัง, เยน, โน้ต..."/>
+      <div class="man-pills">${cats.map((c) => `<a class="man-pill" style="background:${c.bg}" href="#${c.id}">${c.title.split(" ")[0]} ${c.title.split(" ")[1]}</a>`).join("")}</div>
+      <div id="manList"></div>`;
     document.body.prepend(box);
-
-    const listEl = document.getElementById(&quot;manList&quot;);
-
-    const renderMan = (q) =&gt; {
-
-      const ql = (q || &quot;&quot;).trim().toLowerCase();
-
-      listEl.innerHTML = cats.map((c) =&gt; {
-
-        const matched = c.items.filter((it) =&gt; !ql || (it.title + &quot; &quot; + it.cmds.join(&quot; &quot;) + &quot; &quot; + it.res).toLowerCase().includes(ql));
-
-        if (!matched.length) return &quot;&quot;;
-
-        return `&lt;div class=&quot;man-card&quot; id=&quot;${c.id}&quot; style=&quot;border-top:4px solid ${c.bg}&quot;&gt;&lt;h3&gt;${c.title}&lt;/h3&gt;${matched.map((it) =&gt; `&lt;div class=&quot;man-item&quot;&gt;&lt;div class=&quot;man-item-title&quot;&gt;📌 ${it.title}&lt;/div&gt;${it.cmds.map((cm) =&gt; `&lt;code class=&quot;man-cmd&quot;&gt;• ${cm}&lt;/code&gt;`).join(&quot;&quot;)}&lt;div class=&quot;man-res&quot;&gt;&lt;b&gt;ผลลัพธ์:&lt;/b&gt; ${it.res}&lt;/div&gt;&lt;/div&gt;`).join(&quot;&quot;)}&lt;/div&gt;`;
-
-      }).join(&quot;&quot;) || `&lt;p style=&quot;text-align:center;color:#64748B&quot;&gt;ไม่พบคำสั่งที่ตรงกับ &quot;${q}&quot;&lt;/p&gt;`;
-
+    const listEl = document.getElementById("manList");
+    const renderMan = (q) => {
+      const ql = (q || "").trim().toLowerCase();
+      listEl.innerHTML = cats.map((c) => {
+        const matched = c.items.filter((it) => !ql || (it.title + " " + it.cmds.join(" ") + " " + it.res).toLowerCase().includes(ql));
+        if (!matched.length) return "";
+        return `<div class="man-card" id="${c.id}" style="border-top:4px solid ${c.bg}"><h3>${c.title}</h3>${matched.map((it) => `<div class="man-item"><div class="man-item-title">📌 ${it.title}</div>${it.cmds.map((cm) => `<code class="man-cmd">• ${cm}</code>`).join("")}<div class="man-res"><b>ผลลัพธ์:</b> ${it.res}</div></div>`).join("")}</div>`;
+      }).join("") || `<p style="text-align:center;color:#64748B">ไม่พบคำสั่งที่ตรงกับ "${q}"</p>`;
     };
-
-    renderMan(&quot;&quot;);
-
-    document.getElementById(&quot;manSearch&quot;).oninput = (e) =&gt; renderMan(e.target.value);
-
+    renderMan("");
+    document.getElementById("manSearch").oninput = (e) => renderMan(e.target.value);
     window.__FLOWBOT_ALT_MODE__ = true;
-
     return;
-
   }
 
+  // mode === "report" (Read-Only Shareable Monthly Report for Parents)
+  document.title = "รายงานสรุปการเงิน - Flow bot";
+  const uid = params.get("uid") || "";
+  const y = params.get("y") || "";
+  const m = params.get("m") || "";
+  const exp = params.get("exp") || "0";
+  const sig = params.get("sig") || "";
+  const apiBase = params.get("api") || "https://bbsqhblknssrswwfwpoi.supabase.co/functions/v1/line-webhook";
+  const apiUrl = apiBase.replace(/\/+$/, "") + "?view=api&uid=" + encodeURIComponent(uid) + "&y=" + encodeURIComponent(y) + "&m=" + encodeURIComponent(m) + "&exp=" + encodeURIComponent(exp) + "&sig=" + encodeURIComponent(sig);
 
-
-  // mode === &quot;report&quot; (Read-Only Shareable Monthly Report for Parents)
-
-  document.title = &quot;รายงานสรุปการเงิน - Flow bot&quot;;
-
-  const uid = params.get(&quot;uid&quot;) || &quot;&quot;;
-
-  const y = params.get(&quot;y&quot;) || &quot;&quot;;
-
-  const m = params.get(&quot;m&quot;) || &quot;&quot;;
-
-  const exp = params.get(&quot;exp&quot;) || &quot;0&quot;;
-
-  const sig = params.get(&quot;sig&quot;) || &quot;&quot;;
-
-  const apiBase = params.get(&quot;api&quot;) || &quot;https://bbsqhblknssrswwfwpoi.supabase.co/functions/v1/line-webhook&quot;;
-
-  const apiUrl = apiBase.replace(/\/+$/, &quot;&quot;) + &quot;?view=api&amp;uid=&quot; + encodeURIComponent(uid) + &quot;&amp;y=&quot; + encodeURIComponent(y) + &quot;&amp;m=&quot; + encodeURIComponent(m) + &quot;&amp;exp=&quot; + encodeURIComponent(exp) + &quot;&amp;sig=&quot; + encodeURIComponent(sig);
-
-
-
-  const box = document.createElement(&quot;div&quot;);
-
-  box.className = &quot;rep-wrap&quot;;
-
-  box.innerHTML = `&lt;p style=&quot;text-align:center;color:#64748B&quot;&gt;กำลังโหลดรายงานสรุปการเงิน...&lt;/p&gt;`;
-
+  const box = document.createElement("div");
+  box.className = "rep-wrap";
+  box.innerHTML = `<p style="text-align:center;color:#64748B">กำลังโหลดรายงานสรุปการเงิน...</p>`;
   document.body.prepend(box);
-
   window.__FLOWBOT_ALT_MODE__ = true;
 
-
-
-  const esc = (s) =&gt; String(s ?? &quot;&quot;).replace(/&amp;/g,&quot;&amp;amp;&quot;).replace(/&lt;/g,&quot;&amp;lt;&quot;).replace(/&gt;/g,&quot;&amp;gt;&quot;).replace(/&quot;/g,&quot;&amp;quot;&quot;);
-
-  fetch(apiUrl).then((r) =&gt; r.json()).then((data) =&gt; {
-
-    if (!data || !data.ok) throw new Error((data &amp;&amp; data.error) || &quot;ลิงก์หมดอายุหรือไม่ถูกต้อง&quot;);
-
+  const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  fetch(apiUrl).then((r) => r.json()).then((data) => {
+    if (!data || !data.ok) throw new Error((data && data.error) || "ลิงก์หมดอายุหรือไม่ถูกต้อง");
     const rows = data.rows || [];
-
     const startBal = Number(data.budget || 0) + Number(data.carryOver || 0);
-
-    const inc = rows.filter((r) =&gt; r.type === &quot;income&quot;).reduce((s, r) =&gt; s + Number(r.amount || 0), 0);
-
-    const expAmt = rows.filter((r) =&gt; r.type === &quot;expense&quot;).reduce((s, r) =&gt; s + Number(r.amount || 0), 0);
-
+    const inc = rows.filter((r) => r.type === "income").reduce((s, r) => s + Number(r.amount || 0), 0);
+    const expAmt = rows.filter((r) => r.type === "expense").reduce((s, r) => s + Number(r.amount || 0), 0);
     const net = startBal + inc - expAmt + Number(data.debtCashAdj || 0);
-
     const totalSaved = Number(data.totalSaved || 0);
-
     const totalIn = Math.max(1, startBal + inc);
-
     const savingRate = Math.max(0, Math.round(((totalIn - expAmt) / totalIn) * 100));
-
     const byCat = {};
-
     for (const r of rows) {
-
-      if (r.type === &quot;expense&quot;) byCat[r.category || &quot;อื่นๆ&quot;] = (byCat[r.category || &quot;อื่นๆ&quot;] || 0) + Number(r.amount || 0);
-
+      if (r.type === "expense") byCat[r.category || "อื่นๆ"] = (byCat[r.category || "อื่นๆ"] || 0) + Number(r.amount || 0);
     }
-
-    const topCats = Object.entries(byCat).sort((a, b) =&gt; b[1] - a[1]).slice(0, 8);
-
+    const topCats = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 8);
     const catHtml = topCats.length
-
-      ? topCats.map(([c, amt]) =&gt; {
-
-        const pct = expAmt &gt; 0 ? Math.round((amt / expAmt) * 100) : 0;
-
-        return `&lt;div class=&quot;rep-cat&quot;&gt;&lt;div class=&quot;rep-cat-top&quot;&gt;&lt;span&gt;${esc(c)}&lt;/span&gt;&lt;b&gt;-${amt.toLocaleString()} ฿ (${pct}%)&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;rep-bar-bg&quot;&gt;&lt;div class=&quot;rep-bar-fg&quot; style=&quot;width:${Math.min(100,pct)}%&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;/div&gt;`;
-
-      }).join(&quot;&quot;)
-
-      : `&lt;p style=&quot;color:#64748B;font-size:13px&quot;&gt;ยังไม่มีรายจ่ายในเดือนนี้&lt;/p&gt;`;
-
-    const txHtml = rows.slice(0, 80).map((r) =&gt; {
-
-      const isInc = r.type === &quot;income&quot;;
-
-      return `&lt;tr&gt;&lt;td&gt;${esc(r.time_label || &quot;&quot;)}&lt;/td&gt;&lt;td&gt;&lt;span class=&quot;badge ${isInc ? &quot;inc&quot; : &quot;exp&quot;}&quot;&gt;${isInc ? &quot;รายรับ&quot; : &quot;รายจ่าย&quot;}&lt;/span&gt;&lt;/td&gt;&lt;td&gt;${esc(r.category)}&lt;/td&gt;&lt;td style=&quot;text-align:right;font-weight:700;color:${isInc ? &quot;#059669&quot; : &quot;#E11D48&quot;}&quot;&gt;${isInc ? &quot;+&quot; : &quot;-&quot;}${Number(r.amount || 0).toLocaleString()} ฿&lt;/td&gt;&lt;/tr&gt;`;
-
-    }).join(&quot;&quot;);
-
-    box.innerHTML = `&lt;div class=&quot;rep-head&quot;&gt;
-
-        &lt;div&gt;
-
-          &lt;small style=&quot;color:#6366F1;font-weight:800&quot;&gt;FLOW BOT • MONTHLY REPORT (READ-ONLY)&lt;/small&gt;
-
-          &lt;h1 style=&quot;margin:4px 0 2px;font-size:22px&quot;&gt;รายงานสรุปการเงิน (${esc(data.label || &quot;&quot;)})&lt;/h1&gt;
-
-          &lt;p style=&quot;margin:0;color:#64748B;font-size:13px&quot;&gt;${data.ownerName ? `บัญชีของ: &lt;b&gt;${esc(data.ownerName)}&lt;/b&gt; • ` : &quot;&quot;}อัตราเงินเหลือออม ${savingRate}%&lt;/p&gt;
-
-        &lt;/div&gt;
-
-        &lt;button class=&quot;btn no-print&quot; onclick=&quot;window.print()&quot;&gt;🖨️ พิมพ์ / Save PDF&lt;/button&gt;
-
-      &lt;/div&gt;
-
-      &lt;div class=&quot;rep-kpis&quot;&gt;
-
-        &lt;div class=&quot;rep-kpi&quot; style=&quot;background:#ECFDF5&quot;&gt;&lt;small&gt;เงินตั้งต้น + รายรับ&lt;/small&gt;&lt;b style=&quot;color:#059669&quot;&gt;+${(startBal + inc).toLocaleString()} ฿&lt;/b&gt;&lt;/div&gt;
-
-        &lt;div class=&quot;rep-kpi&quot; style=&quot;background:#FFF1F2&quot;&gt;&lt;small&gt;รายจ่ายรวม&lt;/small&gt;&lt;b style=&quot;color:#E11D48&quot;&gt;-${expAmt.toLocaleString()} ฿&lt;/b&gt;&lt;/div&gt;
-
-        &lt;div class=&quot;rep-kpi&quot; style=&quot;background:#EEF2FF&quot;&gt;&lt;small&gt;ออมสะสมกระปุก&lt;/small&gt;&lt;b style=&quot;color:#4F46E5&quot;&gt;${totalSaved.toLocaleString()} ฿&lt;/b&gt;&lt;/div&gt;
-
-        &lt;div class=&quot;rep-kpi&quot; style=&quot;background:#F8FAFC&quot;&gt;&lt;small&gt;คงเหลือสุทธิ&lt;/small&gt;&lt;b style=&quot;color:${net &gt;= 0 ? &quot;#059669&quot; : &quot;#E11D48&quot;}&quot;&gt;${net.toLocaleString()} ฿&lt;/b&gt;&lt;/div&gt;
-
-      &lt;/div&gt;
-
-      &lt;h3 style=&quot;font-size:15px;margin:16px 0 10px&quot;&gt;สัดส่วนค่าใช้จ่ายตามหมวด&lt;/h3&gt;
-
+      ? topCats.map(([c, amt]) => {
+        const pct = expAmt > 0 ? Math.round((amt / expAmt) * 100) : 0;
+        return `<div class="rep-cat"><div class="rep-cat-top"><span>${esc(c)}</span><b>-${amt.toLocaleString()} ฿ (${pct}%)</b></div><div class="rep-bar-bg"><div class="rep-bar-fg" style="width:${Math.min(100,pct)}%"></div></div></div>`;
+      }).join("")
+      : `<p style="color:#64748B;font-size:13px">ยังไม่มีรายจ่ายในเดือนนี้</p>`;
+    const txHtml = rows.slice(0, 80).map((r) => {
+      const isInc = r.type === "income";
+      return `<tr><td>${esc(r.time_label || "")}</td><td><span class="badge ${isInc ? "inc" : "exp"}">${isInc ? "รายรับ" : "รายจ่าย"}</span></td><td>${esc(r.category)}</td><td style="text-align:right;font-weight:700;color:${isInc ? "#059669" : "#E11D48"}">${isInc ? "+" : "-"}${Number(r.amount || 0).toLocaleString()} ฿</td></tr>`;
+    }).join("");
+    box.innerHTML = `<div class="rep-head">
+        <div>
+          <small style="color:#6366F1;font-weight:800">FLOW BOT • MONTHLY REPORT (READ-ONLY)</small>
+          <h1 style="margin:4px 0 2px;font-size:22px">รายงานสรุปการเงิน (${esc(data.label || "")})</h1>
+          <p style="margin:0;color:#64748B;font-size:13px">${data.ownerName ? `บัญชีของ: <b>${esc(data.ownerName)}</b> • ` : ""}อัตราเงินเหลือออม ${savingRate}%</p>
+        </div>
+        <button class="btn no-print" onclick="window.print()">🖨️ พิมพ์ / Save PDF</button>
+      </div>
+      <div class="rep-kpis">
+        <div class="rep-kpi" style="background:#ECFDF5"><small>เงินตั้งต้น + รายรับ</small><b style="color:#059669">+${(startBal + inc).toLocaleString()} ฿</b></div>
+        <div class="rep-kpi" style="background:#FFF1F2"><small>รายจ่ายรวม</small><b style="color:#E11D48">-${expAmt.toLocaleString()} ฿</b></div>
+        <div class="rep-kpi" style="background:#EEF2FF"><small>ออมสะสมกระปุก</small><b style="color:#4F46E5">${totalSaved.toLocaleString()} ฿</b></div>
+        <div class="rep-kpi" style="background:#F8FAFC"><small>คงเหลือสุทธิ</small><b style="color:${net >= 0 ? "#059669" : "#E11D48"}">${net.toLocaleString()} ฿</b></div>
+      </div>
+      <h3 style="font-size:15px;margin:16px 0 10px">สัดส่วนค่าใช้จ่ายตามหมวด</h3>
       ${catHtml}
-
-      &lt;h3 style=&quot;font-size:15px;margin:18px 0 8px&quot;&gt;รายการเคลื่อนไหว (อ่านอย่างเดียว)&lt;/h3&gt;
-
-      &lt;div style=&quot;overflow-x:auto&quot;&gt;&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;วันเวลา&lt;/th&gt;&lt;th&gt;ประเภท&lt;/th&gt;&lt;th&gt;รายการ&lt;/th&gt;&lt;th style=&quot;text-align:right&quot;&gt;จำนวน&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;${txHtml || &#39;&lt;tr&gt;&lt;td colspan=&quot;4&quot; style=&quot;text-align:center;color:#94A3B8&quot;&gt;ยังไม่มีรายการ&lt;/td&gt;&lt;/tr&gt;&#39;}&lt;/tbody&gt;&lt;/table&gt;&lt;/div&gt;
-
-      &lt;p style=&quot;text-align:center;font-size:11px;color:#94A3B8;margin-top:16px&quot;&gt;สร้างโดย Flow bot • หน้านี้สำหรับอ่านอย่างเดียว (ไม่สามารถแก้ไขข้อมูลได้)&lt;/p&gt;`;
-
-  }).catch((err) =&gt; {
-
-    box.innerHTML = `&lt;h2 style=&quot;color:#E11D48;margin-top:0&quot;&gt;โหลดรายงานไม่สำเร็จ&lt;/h2&gt;&lt;p style=&quot;color:#64748B&quot;&gt;${esc(err.message || &quot;เกิดข้อผิดพลาด&quot;)}&lt;/p&gt;`;
-
+      <h3 style="font-size:15px;margin:18px 0 8px">รายการเคลื่อนไหว (อ่านอย่างเดียว)</h3>
+      <div style="overflow-x:auto"><table><thead><tr><th>วันเวลา</th><th>ประเภท</th><th>รายการ</th><th style="text-align:right">จำนวน</th></tr></thead><tbody>${txHtml || '<tr><td colspan="4" style="text-align:center;color:#94A3B8">ยังไม่มีรายการ</td></tr>'}</tbody></table></div>
+      <p style="text-align:center;font-size:11px;color:#94A3B8;margin-top:16px">สร้างโดย Flow bot • หน้านี้สำหรับอ่านอย่างเดียว (ไม่สามารถแก้ไขข้อมูลได้)</p>`;
+  }).catch((err) => {
+    box.innerHTML = `<h2 style="color:#E11D48;margin-top:0">โหลดรายงานไม่สำเร็จ</h2><p style="color:#64748B">${esc(err.message || "เกิดข้อผิดพลาด")}</p>`;
   });
-
 })();
+</script>
 
-&lt;/script&gt;
-
-
-
-&lt;script&gt;
-
+<script>
 (function(){
-
   if (window.__FLOWBOT_ALT_MODE__) return;
-
   const params = new URLSearchParams(location.search);
+  const uid = params.get("uid") || "";
+  const y = Number(params.get("y") || new Date().getFullYear());
+  const m = Number(params.get("m") || (new Date().getMonth() + 1));
+  const exp = Number(params.get("exp") || "0");
+  const sig = params.get("sig") || "";
+  const apiBase = params.get("api") || "https://bbsqhblknssrswwfwpoi.supabase.co/functions/v1/line-webhook";
+  const qs = "uid=" + encodeURIComponent(uid) + "&y=" + encodeURIComponent(String(y)) + "&m=" + encodeURIComponent(String(m)) + "&exp=" + encodeURIComponent(String(exp)) + "&sig=" + encodeURIComponent(sig);
+  const apiUrl = apiBase.replace(/\/+$/, "") + "?view=api&" + qs;
 
-  const uid = params.get(&quot;uid&quot;) || &quot;&quot;;
-
-  const y = Number(params.get(&quot;y&quot;) || new Date().getFullYear());
-
-  const m = Number(params.get(&quot;m&quot;) || (new Date().getMonth() + 1));
-
-  const exp = Number(params.get(&quot;exp&quot;) || &quot;0&quot;);
-
-  const sig = params.get(&quot;sig&quot;) || &quot;&quot;;
-
-  const apiBase = params.get(&quot;api&quot;) || &quot;https://bbsqhblknssrswwfwpoi.supabase.co/functions/v1/line-webhook&quot;;
-
-  const qs = &quot;uid=&quot; + encodeURIComponent(uid) + &quot;&amp;y=&quot; + encodeURIComponent(String(y)) + &quot;&amp;m=&quot; + encodeURIComponent(String(m)) + &quot;&amp;exp=&quot; + encodeURIComponent(String(exp)) + &quot;&amp;sig=&quot; + encodeURIComponent(sig);
-
-  const apiUrl = apiBase.replace(/\/+$/, &quot;&quot;) + &quot;?view=api&amp;&quot; + qs;
-
-
-
-  const COLORS = [&quot;#818CF8&quot;,&quot;#34D399&quot;,&quot;#FB7185&quot;,&quot;#FBBF24&quot;,&quot;#38BDF8&quot;,&quot;#A78BFA&quot;,&quot;#FB923C&quot;,&quot;#F472B6&quot;,&quot;#4ADE80&quot;,&quot;#94A3B8&quot;];
-
+  const COLORS = ["#818CF8","#34D399","#FB7185","#FBBF24","#38BDF8","#A78BFA","#FB923C","#F472B6","#4ADE80","#94A3B8"];
   const state = {
-
     budget: 0, carryOver: 0, debtCashAdj: 0, lentTotal: 0, borrowedTotal: 0,
-
     monthlyTrend: [], prevMonthExpense: 0, prevMonthIncome: 0,
-
     categoryBudgets: {}, savingsGoals: [], pendingPayables: [], totalSaved: 0, pendingPayablesTotal: 0,
-
-    bills: [], debts: [], reminders: [], notes: [], promptpayId: &quot;&quot;, ownerName: &quot;&quot;,
-
-    exp, rows: [], donutKind: &quot;expense&quot;, dateRange: &quot;all&quot;, selectedIds: new Set(),
-
+    bills: [], debts: [], reminders: [], notes: [], promptpayId: "", ownerName: "",
+    exp, rows: [], donutKind: "expense", dateRange: "all", selectedIds: new Set(),
   };
 
+  const txBody = document.getElementById("txBody");
+  const searchInput = document.getElementById("searchInput");
+  const typeFilter = document.getElementById("typeFilter");
+  const tagFilter = document.getElementById("tagFilter");
+  const chkAll = document.getElementById("chkAll");
+  const btnTheme = document.getElementById("btnTheme");
 
-
-  const txBody = document.getElementById(&quot;txBody&quot;);
-
-  const searchInput = document.getElementById(&quot;searchInput&quot;);
-
-  const typeFilter = document.getElementById(&quot;typeFilter&quot;);
-
-  const tagFilter = document.getElementById(&quot;tagFilter&quot;);
-
-  const chkAll = document.getElementById(&quot;chkAll&quot;);
-
-  const btnTheme = document.getElementById(&quot;btnTheme&quot;);
-
-
-
-  const esc = (s) =&gt; String(s ?? &quot;&quot;).replace(/&amp;/g,&quot;&amp;amp;&quot;).replace(/&lt;/g,&quot;&amp;lt;&quot;).replace(/&gt;/g,&quot;&amp;gt;&quot;).replace(/&quot;/g,&quot;&amp;quot;&quot;);
-
-  const fmt = (n) =&gt; Number(n || 0).toLocaleString(&quot;th-TH&quot;, { maximumFractionDigits: 2 });
-
+  const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const fmt = (n) => Number(n || 0).toLocaleString("th-TH", { maximumFractionDigits: 2 });
   function showToast(msg, isErr){
-
-    const t = document.getElementById(&quot;toast&quot;);
-
+    const t = document.getElementById("toast");
     t.textContent = msg;
-
-    t.style.background = isErr ? &quot;#E11D48&quot; : &quot;#1E293B&quot;;
-
-    t.classList.add(&quot;show&quot;);
-
+    t.style.background = isErr ? "#E11D48" : "#1E293B";
+    t.classList.add("show");
     clearTimeout(window.__toastTimer);
-
-    window.__toastTimer = setTimeout(() =&gt; t.classList.remove(&quot;show&quot;), 2600);
-
+    window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
   }
-
   function extractTags(raw){
-
-    const matches = String(raw || &quot;&quot;).match(/#[^\s#]+/g);
-
+    const matches = String(raw || "").match(/#[^\s#]+/g);
     return matches ? Array.from(new Set(matches)) : [];
-
   }
-
   function toBkkDayInfo(iso){
-
     const d = new Date(iso);
-
     const bkk = new Date(d.getTime() + 7 * 3600 * 1000);
-
     return { y: bkk.getUTCFullYear(), m: bkk.getUTCMonth() + 1, day: bkk.getUTCDate(), ms: bkk.getTime() };
-
   }
-
   function nowBkkInfo(){
-
     const bkk = new Date(Date.now() + 7 * 3600 * 1000);
-
     return { y: bkk.getUTCFullYear(), m: bkk.getUTCMonth() + 1, day: bkk.getUTCDate(), ms: bkk.getTime() };
-
   }
-
-
 
   // Dark mode
-
-  if (localStorage.getItem(&quot;flowbot_dark&quot;) === &quot;1&quot;) {
-
-    document.body.classList.add(&quot;dark&quot;);
-
-    btnTheme.textContent = &quot;☀️ โหมดสว่าง&quot;;
-
+  if (localStorage.getItem("flowbot_dark") === "1") {
+    document.body.classList.add("dark");
+    btnTheme.textContent = "☀️ โหมดสว่าง";
   }
-
-  btnTheme.onclick = () =&gt; {
-
-    const dark = document.body.classList.toggle(&quot;dark&quot;);
-
-    localStorage.setItem(&quot;flowbot_dark&quot;, dark ? &quot;1&quot; : &quot;0&quot;);
-
-    btnTheme.textContent = dark ? &quot;☀️ โหมดสว่าง&quot; : &quot;🌙 โหมดมืด&quot;;
-
+  btnTheme.onclick = () => {
+    const dark = document.body.classList.toggle("dark");
+    localStorage.setItem("flowbot_dark", dark ? "1" : "0");
+    btnTheme.textContent = dark ? "☀️ โหมดสว่าง" : "🌙 โหมดมืด";
   };
-
-
 
   // Tabs
-
-  document.querySelectorAll(&quot;#mainTabs .tab-btn&quot;).forEach((btn) =&gt; {
-
-    btn.onclick = () =&gt; {
-
-      document.querySelectorAll(&quot;#mainTabs .tab-btn&quot;).forEach((b) =&gt; b.classList.remove(&quot;active&quot;));
-
-      document.querySelectorAll(&quot;.tab-pane&quot;).forEach((p) =&gt; p.classList.remove(&quot;active&quot;));
-
-      btn.classList.add(&quot;active&quot;);
-
-      document.getElementById(&quot;tab-&quot; + btn.dataset.tab).classList.add(&quot;active&quot;);
-
+  document.querySelectorAll("#mainTabs .tab-btn").forEach((btn) => {
+    btn.onclick = () => {
+      document.querySelectorAll("#mainTabs .tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".tab-pane").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
     };
-
   });
-
-
 
   // Donut toggle
-
-  document.querySelectorAll(&quot;#donutToggle button&quot;).forEach((btn) =&gt; {
-
-    btn.onclick = () =&gt; {
-
-      document.querySelectorAll(&quot;#donutToggle button&quot;).forEach((b) =&gt; b.classList.remove(&quot;active&quot;));
-
-      btn.classList.add(&quot;active&quot;);
-
+  document.querySelectorAll("#donutToggle button").forEach((btn) => {
+    btn.onclick = () => {
+      document.querySelectorAll("#donutToggle button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
       state.donutKind = btn.dataset.kind;
-
       renderDonut();
-
     };
-
   });
-
-
 
   // Date range filter
-
-  document.querySelectorAll(&quot;#dateRangeSeg button&quot;).forEach((btn) =&gt; {
-
-    btn.onclick = () =&gt; {
-
-      document.querySelectorAll(&quot;#dateRangeSeg button&quot;).forEach((b) =&gt; b.classList.remove(&quot;active&quot;));
-
-      btn.classList.add(&quot;active&quot;);
-
+  document.querySelectorAll("#dateRangeSeg button").forEach((btn) => {
+    btn.onclick = () => {
+      document.querySelectorAll("#dateRangeSeg button").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
       state.dateRange = btn.dataset.range;
-
       renderTable();
-
     };
-
   });
 
-
-
   function applyPayload(data){
-
     if (!data) return;
-
     if (data.budget !== undefined) state.budget = Number(data.budget || 0);
-
     if (data.carryOver !== undefined) state.carryOver = Number(data.carryOver || 0);
-
     if (data.debtCashAdj !== undefined) state.debtCashAdj = Number(data.debtCashAdj || 0);
-
     if (data.lentTotal !== undefined) state.lentTotal = Number(data.lentTotal || 0);
-
     if (data.borrowedTotal !== undefined) state.borrowedTotal = Number(data.borrowedTotal || 0);
-
     if (Array.isArray(data.monthlyTrend)) state.monthlyTrend = data.monthlyTrend;
-
     if (data.prevMonthExpense !== undefined) state.prevMonthExpense = Number(data.prevMonthExpense || 0);
-
     if (data.prevMonthIncome !== undefined) state.prevMonthIncome = Number(data.prevMonthIncome || 0);
-
-    if (data.categoryBudgets &amp;&amp; typeof data.categoryBudgets === &quot;object&quot;) state.categoryBudgets = data.categoryBudgets;
-
+    if (data.categoryBudgets && typeof data.categoryBudgets === "object") state.categoryBudgets = data.categoryBudgets;
     if (Array.isArray(data.savingsGoals)) state.savingsGoals = data.savingsGoals;
-
     if (Array.isArray(data.pendingPayables)) state.pendingPayables = data.pendingPayables;
-
     if (data.totalSaved !== undefined) state.totalSaved = Number(data.totalSaved || 0);
-
     if (data.pendingPayablesTotal !== undefined) state.pendingPayablesTotal = Number(data.pendingPayablesTotal || 0);
-
     if (Array.isArray(data.bills)) state.bills = data.bills;
-
     if (Array.isArray(data.debts)) state.debts = data.debts;
-
     if (Array.isArray(data.reminders)) state.reminders = data.reminders;
-
     if (Array.isArray(data.notes)) state.notes = data.notes;
-
-    if (data.promptpayId !== undefined) state.promptpayId = String(data.promptpayId || &quot;&quot;);
-
-    if (data.ownerName !== undefined) state.ownerName = String(data.ownerName || &quot;&quot;);
-
+    if (data.promptpayId !== undefined) state.promptpayId = String(data.promptpayId || "");
+    if (data.ownerName !== undefined) state.ownerName = String(data.ownerName || "");
     if (Array.isArray(data.rows)) state.rows = data.rows;
-
-    if (data.label) document.getElementById(&quot;pageTitle&quot;).textContent = &quot;ภาพรวม &quot; + data.label + (state.ownerName ? &quot; • &quot; + state.ownerName : &quot;&quot;);
-
-    if (data.csvUrl) document.getElementById(&quot;csvBtn&quot;).href = data.csvUrl;
-
-    if (data.reportUrl) document.getElementById(&quot;reportBtn&quot;).href = data.reportUrl;
-
-    if (data.manualUrl) document.getElementById(&quot;manualBtn&quot;).href = data.manualUrl;
-
+    if (data.label) document.getElementById("pageTitle").textContent = "ภาพรวม " + data.label + (state.ownerName ? " • " + state.ownerName : "");
+    if (data.csvUrl) document.getElementById("csvBtn").href = data.csvUrl;
+    if (data.reportUrl) document.getElementById("reportBtn").href = data.reportUrl;
+    if (data.manualUrl) document.getElementById("manualBtn").href = data.manualUrl;
     renderAll();
-
   }
-
-
 
   function renderStats(){
-
     const effectiveStart = state.budget + state.carryOver;
-
-    const inc = state.rows.filter((r) =&gt; r.type === &quot;income&quot;).reduce((s, r) =&gt; s + Number(r.amount || 0), 0);
-
-    const expAmt = state.rows.filter((r) =&gt; r.type === &quot;expense&quot;).reduce((s, r) =&gt; s + Number(r.amount || 0), 0);
-
+    const inc = state.rows.filter((r) => r.type === "income").reduce((s, r) => s + Number(r.amount || 0), 0);
+    const expAmt = state.rows.filter((r) => r.type === "expense").reduce((s, r) => s + Number(r.amount || 0), 0);
     const net = effectiveStart + inc - expAmt + state.debtCashAdj;
-
     const spendable = net - state.totalSaved - state.pendingPayablesTotal;
 
-
-
-    document.getElementById(&quot;statSpendable&quot;).textContent = fmt(spendable) + &quot; ฿&quot;;
-
-    document.getElementById(&quot;statSpendable&quot;).style.color = spendable &gt;= 0 ? &quot;#4F46E5&quot; : &quot;#E11D48&quot;;
-
-    document.getElementById(&quot;statSpendableNote&quot;).textContent = `กันออม ${fmt(state.totalSaved)} • ค้างจ่าย ${fmt(state.pendingPayablesTotal)}`;
-
-    document.getElementById(&quot;statNet&quot;).textContent = fmt(net) + &quot; ฿&quot;;
-
-    document.getElementById(&quot;statNet&quot;).style.color = net &gt;= 0 ? &quot;#059669&quot; : &quot;#E11D48&quot;;
-
-    document.getElementById(&quot;statDebtAdj&quot;).textContent = state.debtCashAdj !== 0 ? `ปรับยอดหนี้ ${state.debtCashAdj &gt; 0 ? &quot;+&quot; : &quot;&quot;}${fmt(state.debtCashAdj)} ฿` : &quot;ไม่มียอดปรับหนี้&quot;;
-
-    document.getElementById(&quot;statBudget&quot;).textContent = fmt(effectiveStart) + &quot; ฿&quot;;
-
-    document.getElementById(&quot;statInc&quot;).textContent = &quot;+&quot; + fmt(inc) + &quot; ฿&quot;;
-
-    document.getElementById(&quot;statExp&quot;).textContent = &quot;-&quot; + fmt(expAmt) + &quot; ฿&quot;;
-
-    document.getElementById(&quot;statCount&quot;).textContent = state.rows.length + &quot; รายการ&quot;;
-
-
+    document.getElementById("statSpendable").textContent = fmt(spendable) + " ฿";
+    document.getElementById("statSpendable").style.color = spendable >= 0 ? "#4F46E5" : "#E11D48";
+    document.getElementById("statSpendableNote").textContent = `กันออม ${fmt(state.totalSaved)} • ค้างจ่าย ${fmt(state.pendingPayablesTotal)}`;
+    document.getElementById("statNet").textContent = fmt(net) + " ฿";
+    document.getElementById("statNet").style.color = net >= 0 ? "#059669" : "#E11D48";
+    document.getElementById("statDebtAdj").textContent = state.debtCashAdj !== 0 ? `ปรับยอดหนี้ ${state.debtCashAdj > 0 ? "+" : ""}${fmt(state.debtCashAdj)} ฿` : "ไม่มียอดปรับหนี้";
+    document.getElementById("statBudget").textContent = fmt(effectiveStart) + " ฿";
+    document.getElementById("statInc").textContent = "+" + fmt(inc) + " ฿";
+    document.getElementById("statExp").textContent = "-" + fmt(expAmt) + " ฿";
+    document.getElementById("statCount").textContent = state.rows.length + " รายการ";
 
     // MoM pills
-
-    const setMom = (elId, cur, prev, lowerIsBetter) =&gt; {
-
+    const setMom = (elId, cur, prev, lowerIsBetter) => {
       const el = document.getElementById(elId);
-
-      if (prev &lt;= 0) { el.className = &quot;mom-pill mom-flat&quot;; el.textContent = &quot;เดือนแรกที่มีข้อมูล&quot;; return; }
-
+      if (prev <= 0) { el.className = "mom-pill mom-flat"; el.textContent = "เดือนแรกที่มีข้อมูล"; return; }
       const diffPct = Math.round(((cur - prev) / prev) * 100);
-
-      const isGood = lowerIsBetter ? diffPct &lt;= 0 : diffPct &gt;= 0;
-
-      el.className = &quot;mom-pill &quot; + (diffPct === 0 ? &quot;mom-flat&quot; : (isGood ? &quot;mom-down&quot; : &quot;mom-up&quot;));
-
-      el.textContent = `${diffPct &gt; 0 ? &quot;↑ +&quot; : diffPct &lt; 0 ? &quot;↓ &quot; : &quot;&quot;}${diffPct}% เทียบเดือนก่อน`;
-
+      const isGood = lowerIsBetter ? diffPct <= 0 : diffPct >= 0;
+      el.className = "mom-pill " + (diffPct === 0 ? "mom-flat" : (isGood ? "mom-down" : "mom-up"));
+      el.textContent = `${diffPct > 0 ? "↑ +" : diffPct < 0 ? "↓ " : ""}${diffPct}% เทียบเดือนก่อน`;
     };
+    setMom("momInc", inc, state.prevMonthIncome, false);
+    setMom("momExp", expAmt, state.prevMonthExpense, true);
 
-    setMom(&quot;momInc&quot;, inc, state.prevMonthIncome, false);
-
-    setMom(&quot;momExp&quot;, expAmt, state.prevMonthExpense, true);
-
-
-
-    // Health ring &amp; burn rate
-
+    // Health ring & burn rate
     const denom = Math.max(1, effectiveStart + inc);
-
     const pct = Math.min(100, Math.round((expAmt / denom) * 100));
-
     const circ = 113.1;
-
-    const ring = document.getElementById(&quot;healthRing&quot;);
-
+    const ring = document.getElementById("healthRing");
     ring.style.strokeDashoffset = String(circ - (circ * pct / 100));
-
-    ring.style.stroke = pct &gt;= 90 ? &quot;#E11D48&quot; : (pct &gt;= 70 ? &quot;#F59E0B&quot; : &quot;#34D399&quot;);
-
-    document.getElementById(&quot;ringLabel&quot;).textContent = `ใช้งบ ${pct}%`;
-
-
+    ring.style.stroke = pct >= 90 ? "#E11D48" : (pct >= 70 ? "#F59E0B" : "#34D399");
+    document.getElementById("ringLabel").textContent = `ใช้งบ ${pct}%`;
 
     const now = nowBkkInfo();
-
-    const isCurMonth = now.y === y &amp;&amp; now.m === m;
-
+    const isCurMonth = now.y === y && now.m === m;
     const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
-
     const elapsedDays = isCurMonth ? Math.max(1, now.day) : daysInMonth;
-
     const remainDays = isCurMonth ? Math.max(1, daysInMonth - now.day + 1) : 1;
-
     const burnRate = expAmt / elapsedDays;
-
     const safeDaily = Math.max(0, spendable / remainDays);
-
-    document.getElementById(&quot;safeDaily&quot;).textContent = fmt(Math.floor(safeDaily)) + &quot; ฿/วัน&quot;;
-
-    document.getElementById(&quot;statBurnNote&quot;).textContent = `ใช้เฉลี่ย ${fmt(Math.round(burnRate))} ฿/วัน`;
-
-    const statusEl = document.getElementById(&quot;burnStatus&quot;);
-
-    if (spendable &lt;= 0) {
-
-      statusEl.textContent = &quot;เกินงบแล้ว!&quot;;
-
-      statusEl.style.color = &quot;#E11D48&quot;;
-
-    } else if (burnRate &gt; safeDaily * 1.15 &amp;&amp; isCurMonth) {
-
+    document.getElementById("safeDaily").textContent = fmt(Math.floor(safeDaily)) + " ฿/วัน";
+    document.getElementById("statBurnNote").textContent = `ใช้เฉลี่ย ${fmt(Math.round(burnRate))} ฿/วัน`;
+    const statusEl = document.getElementById("burnStatus");
+    if (spendable <= 0) {
+      statusEl.textContent = "เกินงบแล้ว!";
+      statusEl.style.color = "#E11D48";
+    } else if (burnRate > safeDaily * 1.15 && isCurMonth) {
       const daysLeft = Math.floor(spendable / Math.max(1, burnRate));
-
       statusEl.textContent = `ใช้ไว (~พออีก ${daysLeft} วัน)`;
-
-      statusEl.style.color = &quot;#D97706&quot;;
-
+      statusEl.style.color = "#D97706";
     } else {
-
-      statusEl.textContent = &quot;จังหวะกำลังดี&quot;;
-
-      statusEl.style.color = &quot;#059669&quot;;
-
+      statusEl.textContent = "จังหวะกำลังดี";
+      statusEl.style.color = "#059669";
     }
-
-
 
     // Tab counts
-
-    document.getElementById(&quot;cntTx&quot;).textContent = String(state.rows.length);
-
-    document.getElementById(&quot;cntGoals&quot;).textContent = String(Object.keys(state.categoryBudgets).length + state.savingsGoals.length);
-
-    document.getElementById(&quot;cntBills&quot;).textContent = String(state.pendingPayables.length + state.bills.length);
-
-    document.getElementById(&quot;cntDebts&quot;).textContent = String(state.debts.length);
-
-    document.getElementById(&quot;cntNotes&quot;).textContent = String(state.reminders.filter((r) =&gt; !r.is_done).length + state.notes.length);
-
+    document.getElementById("cntTx").textContent = String(state.rows.length);
+    document.getElementById("cntGoals").textContent = String(Object.keys(state.categoryBudgets).length + state.savingsGoals.length);
+    document.getElementById("cntBills").textContent = String(state.pendingPayables.length + state.bills.length);
+    document.getElementById("cntDebts").textContent = String(state.debts.length);
+    document.getElementById("cntNotes").textContent = String(state.reminders.filter((r) => !r.is_done).length + state.notes.length);
   }
-
-
 
   function renderDonut(){
-
     const kind = state.donutKind;
-
-    const filtered = state.rows.filter((r) =&gt; r.type === kind);
-
+    const filtered = state.rows.filter((r) => r.type === kind);
     const byCat = {};
-
     for (const r of filtered) {
-
-      const k = String(r.category || &quot;อื่นๆ&quot;).trim() || &quot;อื่นๆ&quot;;
-
+      const k = String(r.category || "อื่นๆ").trim() || "อื่นๆ";
       byCat[k] = (byCat[k] || 0) + Number(r.amount || 0);
-
     }
-
-    const entries = Object.entries(byCat).sort((a, b) =&gt; b[1] - a[1]);
-
-    const total = entries.reduce((s, [, v]) =&gt; s + v, 0);
-
-    const box = document.getElementById(&quot;donutBox&quot;);
-
-    const leg = document.getElementById(&quot;donutLegend&quot;);
-
-    if (entries.length === 0 || total &lt;= 0) {
-
-      box.innerHTML = `&lt;svg viewBox=&quot;0 0 42 42&quot; width=&quot;154&quot; height=&quot;154&quot;&gt;&lt;circle cx=&quot;21&quot; cy=&quot;21&quot; r=&quot;15.915&quot; fill=&quot;none&quot; stroke=&quot;var(--row-border)&quot; stroke-width=&quot;6&quot;/&gt;&lt;/svg&gt;&lt;div class=&quot;donut-center&quot;&gt;&lt;small&gt;${kind === &quot;expense&quot; ? &quot;รายจ่าย&quot; : &quot;รายรับ&quot;}&lt;/small&gt;&lt;b&gt;0 ฿&lt;/b&gt;&lt;/div&gt;`;
-
-      leg.innerHTML = `&lt;div class=&quot;empty-state&quot;&gt;ยังไม่มีข้อมูลในเดือนนี้&lt;/div&gt;`;
-
+    const entries = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+    const total = entries.reduce((s, [, v]) => s + v, 0);
+    const box = document.getElementById("donutBox");
+    const leg = document.getElementById("donutLegend");
+    if (entries.length === 0 || total <= 0) {
+      box.innerHTML = `<svg viewBox="0 0 42 42" width="154" height="154"><circle cx="21" cy="21" r="15.915" fill="none" stroke="var(--row-border)" stroke-width="6"/></svg><div class="donut-center"><small>${kind === "expense" ? "รายจ่าย" : "รายรับ"}</small><b>0 ฿</b></div>`;
+      leg.innerHTML = `<div class="empty-state">ยังไม่มีข้อมูลในเดือนนี้</div>`;
       return;
-
     }
-
     const top = entries.slice(0, 7);
-
-    const rest = entries.slice(7).reduce((s, [, v]) =&gt; s + v, 0);
-
-    if (rest &gt; 0) top.push([&quot;อื่นๆ&quot;, rest]);
-
+    const rest = entries.slice(7).reduce((s, [, v]) => s + v, 0);
+    if (rest > 0) top.push(["อื่นๆ", rest]);
     let offset = 25;
-
-    const circles = top.map(([name, val], idx) =&gt; {
-
+    const circles = top.map(([name, val], idx) => {
       const pct = (val / total) * 100;
-
       const color = COLORS[idx % COLORS.length];
-
-      const seg = `&lt;circle cx=&quot;21&quot; cy=&quot;21&quot; r=&quot;15.915&quot; fill=&quot;none&quot; stroke=&quot;${color}&quot; stroke-width=&quot;6.2&quot; stroke-dasharray=&quot;${pct.toFixed(2)} ${(100 - pct).toFixed(2)}&quot; stroke-dashoffset=&quot;${offset.toFixed(2)}&quot;&gt;&lt;title&gt;${esc(name)}: ${fmt(val)} ฿ (${Math.round(pct)}%)&lt;/title&gt;&lt;/circle&gt;`;
-
+      const seg = `<circle cx="21" cy="21" r="15.915" fill="none" stroke="${color}" stroke-width="6.2" stroke-dasharray="${pct.toFixed(2)} ${(100 - pct).toFixed(2)}" stroke-dashoffset="${offset.toFixed(2)}"><title>${esc(name)}: ${fmt(val)} ฿ (${Math.round(pct)}%)</title></circle>`;
       offset -= pct;
-
       return seg;
-
-    }).join(&quot;&quot;);
-
-    box.innerHTML = `&lt;svg viewBox=&quot;0 0 42 42&quot; width=&quot;154&quot; height=&quot;154&quot;&gt;${circles}&lt;/svg&gt;&lt;div class=&quot;donut-center&quot;&gt;&lt;small&gt;${kind === &quot;expense&quot; ? &quot;รายจ่ายรวม&quot; : &quot;รายรับรวม&quot;}&lt;/small&gt;&lt;b&gt;${fmt(total)} ฿&lt;/b&gt;&lt;/div&gt;`;
-
-    leg.innerHTML = top.map(([name, val], idx) =&gt; {
-
+    }).join("");
+    box.innerHTML = `<svg viewBox="0 0 42 42" width="154" height="154">${circles}</svg><div class="donut-center"><small>${kind === "expense" ? "รายจ่ายรวม" : "รายรับรวม"}</small><b>${fmt(total)} ฿</b></div>`;
+    leg.innerHTML = top.map(([name, val], idx) => {
       const pct = Math.round((val / total) * 100);
-
       const color = COLORS[idx % COLORS.length];
-
-      return `&lt;div class=&quot;leg-row&quot;&gt;&lt;span class=&quot;leg-left&quot;&gt;&lt;i class=&quot;leg-dot&quot; style=&quot;background:${color}&quot;&gt;&lt;/i&gt;&lt;span class=&quot;leg-name&quot;&gt;${esc(name)}&lt;/span&gt;&lt;/span&gt;&lt;b&gt;${fmt(val)} ฿ (${pct}%)&lt;/b&gt;&lt;/div&gt;`;
-
-    }).join(&quot;&quot;);
-
+      return `<div class="leg-row"><span class="leg-left"><i class="leg-dot" style="background:${color}"></i><span class="leg-name">${esc(name)}</span></span><b>${fmt(val)} ฿ (${pct}%)</b></div>`;
+    }).join("");
   }
-
-
 
   function renderDailyBars(){
-
     const daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
-
     const daily = new Array(daysInMonth + 1).fill(0);
-
     for (const r of state.rows) {
-
-      if (r.type !== &quot;expense&quot;) continue;
-
+      if (r.type !== "expense") continue;
       const info = toBkkDayInfo(r.created_at);
-
-      if (info.y === y &amp;&amp; info.m === m &amp;&amp; info.day &gt;= 1 &amp;&amp; info.day &lt;= daysInMonth) {
-
+      if (info.y === y && info.m === m && info.day >= 1 && info.day <= daysInMonth) {
         daily[info.day] += Number(r.amount || 0);
-
       }
-
     }
-
     let maxVal = 0, peakDay = 0;
-
-    for (let d = 1; d &lt;= daysInMonth; d++) {
-
-      if (daily[d] &gt; maxVal) { maxVal = daily[d]; peakDay = d; }
-
+    for (let d = 1; d <= daysInMonth; d++) {
+      if (daily[d] > maxVal) { maxVal = daily[d]; peakDay = d; }
     }
-
-    document.getElementById(&quot;dailyPeakNote&quot;).textContent = maxVal &gt; 0 ? `สูงสุดวันที่ ${peakDay} (${fmt(maxVal)} ฿)` : &quot;ยังไม่มีรายจ่าย&quot;;
-
-    const el = document.getElementById(&quot;dailyBars&quot;);
-
-    let html = &quot;&quot;;
-
-    for (let d = 1; d &lt;= daysInMonth; d++) {
-
+    document.getElementById("dailyPeakNote").textContent = maxVal > 0 ? `สูงสุดวันที่ ${peakDay} (${fmt(maxVal)} ฿)` : "ยังไม่มีรายจ่าย";
+    const el = document.getElementById("dailyBars");
+    let html = "";
+    for (let d = 1; d <= daysInMonth; d++) {
       const v = daily[d];
-
-      const h = maxVal &gt; 0 ? Math.max(v &gt; 0 ? 6 : 2, Math.round((v / maxVal) * 106)) : 2;
-
-      html += `&lt;div class=&quot;dbar-col&quot; title=&quot;วันที่ ${d}: ${fmt(v)} ฿&quot;&gt;&lt;div class=&quot;dbar ${d === peakDay &amp;&amp; v &gt; 0 ? &quot;peak&quot; : &quot;&quot;}&quot; style=&quot;height:${h}px&quot;&gt;&lt;/div&gt;&lt;span class=&quot;dbar-lbl&quot;&gt;${d % 5 === 0 || d === 1 || d === daysInMonth ? d : &quot;&quot;}&lt;/span&gt;&lt;/div&gt;`;
-
+      const h = maxVal > 0 ? Math.max(v > 0 ? 6 : 2, Math.round((v / maxVal) * 106)) : 2;
+      html += `<div class="dbar-col" title="วันที่ ${d}: ${fmt(v)} ฿"><div class="dbar ${d === peakDay && v > 0 ? "peak" : ""}" style="height:${h}px"></div><span class="dbar-lbl">${d % 5 === 0 || d === 1 || d === daysInMonth ? d : ""}</span></div>`;
     }
-
     el.innerHTML = html;
-
   }
-
-
 
   function renderTrend(){
-
-    const panel = document.getElementById(&quot;trendPanel&quot;);
-
+    const panel = document.getElementById("trendPanel");
     const list = state.monthlyTrend || [];
-
-    if (!list.length) { panel.style.display = &quot;none&quot;; return; }
-
-    panel.style.display = &quot;block&quot;;
-
-    const maxVal = Math.max(100, ...list.flatMap((b) =&gt; [Number(b.income || 0), Number(b.expense || 0)]));
-
-    document.getElementById(&quot;trendBars&quot;).innerHTML = list.map((b) =&gt; {
-
+    if (!list.length) { panel.style.display = "none"; return; }
+    panel.style.display = "block";
+    const maxVal = Math.max(100, ...list.flatMap((b) => [Number(b.income || 0), Number(b.expense || 0)]));
+    document.getElementById("trendBars").innerHTML = list.map((b) => {
       const ih = Math.round((Number(b.income || 0) / maxVal) * 102);
-
       const eh = Math.round((Number(b.expense || 0) / maxVal) * 102);
-
-      return `&lt;div class=&quot;trend-col&quot;&gt;&lt;div class=&quot;trend-pair&quot;&gt;&lt;div class=&quot;bar bar-inc&quot; style=&quot;height:${Math.max(3, ih)}px&quot; title=&quot;รายรับ ${fmt(b.income)} ฿&quot;&gt;&lt;/div&gt;&lt;div class=&quot;bar bar-exp&quot; style=&quot;height:${Math.max(3, eh)}px&quot; title=&quot;รายจ่าย ${fmt(b.expense)} ฿&quot;&gt;&lt;/div&gt;&lt;/div&gt;&lt;span class=&quot;trend-lbl&quot;&gt;${esc(b.label)}&lt;/span&gt;&lt;/div&gt;`;
-
-    }).join(&quot;&quot;);
-
+      return `<div class="trend-col"><div class="trend-pair"><div class="bar bar-inc" style="height:${Math.max(3, ih)}px" title="รายรับ ${fmt(b.income)} ฿"></div><div class="bar bar-exp" style="height:${Math.max(3, eh)}px" title="รายจ่าย ${fmt(b.expense)} ฿"></div></div><span class="trend-lbl">${esc(b.label)}</span></div>`;
+    }).join("");
   }
-
-
 
   function populateTagFilter(){
-
     const prev = tagFilter.value;
-
     const allTags = new Set();
-
     for (const r of state.rows) {
-
       for (const tg of extractTags(r.raw_text)) allTags.add(tg);
-
     }
-
-    const opts = [`&lt;option value=&quot;&quot;&gt;ทุก #แท็ก&lt;/option&gt;`];
-
-    Array.from(allTags).sort().forEach((tg) =&gt; {
-
-      opts.push(`&lt;option value=&quot;${esc(tg)}&quot; ${tg === prev ? &quot;selected&quot; : &quot;&quot;}&gt;${esc(tg)}&lt;/option&gt;`);
-
+    const opts = [`<option value="">ทุก #แท็ก</option>`];
+    Array.from(allTags).sort().forEach((tg) => {
+      opts.push(`<option value="${esc(tg)}" ${tg === prev ? "selected" : ""}>${esc(tg)}</option>`);
     });
-
-    tagFilter.innerHTML = opts.join(&quot;&quot;);
-
+    tagFilter.innerHTML = opts.join("");
   }
-
-
 
   function updateBulkBar(){
-
     const n = state.selectedIds.size;
-
-    document.getElementById(&quot;bulkBar&quot;).classList.toggle(&quot;show&quot;, n &gt; 0);
-
-    document.getElementById(&quot;bulkText&quot;).textContent = `เลือกไว้ ${n} รายการ`;
-
+    document.getElementById("bulkBar").classList.toggle("show", n > 0);
+    document.getElementById("bulkText").textContent = `เลือกไว้ ${n} รายการ`;
   }
-
-
 
   function renderTable(){
-
     populateTagFilter();
-
-    const q = (searchInput.value || &quot;&quot;).trim().toLowerCase();
-
+    const q = (searchInput.value || "").trim().toLowerCase();
     const tf = typeFilter.value;
-
     const tg = tagFilter.value;
-
     const now = nowBkkInfo();
-
-    const list = state.rows.filter((r) =&gt; {
-
-      if (tf !== &quot;all&quot; &amp;&amp; r.type !== tf) return false;
-
-      if (tg &amp;&amp; !extractTags(r.raw_text).includes(tg)) return false;
-
-      if (q &amp;&amp; !(String(r.category || &quot;&quot;) + &quot; &quot; + String(r.raw_text || &quot;&quot;)).toLowerCase().includes(q)) return false;
-
-      if (state.dateRange !== &quot;all&quot;) {
-
+    const list = state.rows.filter((r) => {
+      if (tf !== "all" && r.type !== tf) return false;
+      if (tg && !extractTags(r.raw_text).includes(tg)) return false;
+      if (q && !(String(r.category || "") + " " + String(r.raw_text || "")).toLowerCase().includes(q)) return false;
+      if (state.dateRange !== "all") {
         const info = toBkkDayInfo(r.created_at);
-
-        if (state.dateRange === &quot;today&quot; &amp;&amp; (info.y !== now.y || info.m !== now.m || info.day !== now.day)) return false;
-
-        if (state.dateRange === &quot;7d&quot; &amp;&amp; (now.ms - info.ms &gt; 7 * 86400 * 1000)) return false;
-
+        if (state.dateRange === "today" && (info.y !== now.y || info.m !== now.m || info.day !== now.day)) return false;
+        if (state.dateRange === "7d" && (now.ms - info.ms > 7 * 86400 * 1000)) return false;
       }
-
       return true;
-
     });
-
-    const sumInc = list.filter((r) =&gt; r.type === &quot;income&quot;).reduce((s, r) =&gt; s + Number(r.amount || 0), 0);
-
-    const sumExp = list.filter((r) =&gt; r.type === &quot;expense&quot;).reduce((s, r) =&gt; s + Number(r.amount || 0), 0);
-
-    document.getElementById(&quot;filterSummary&quot;).textContent = `แสดง ${list.length} รายการ (รับ +${fmt(sumInc)} / จ่าย -${fmt(sumExp)})`;
-
-
+    const sumInc = list.filter((r) => r.type === "income").reduce((s, r) => s + Number(r.amount || 0), 0);
+    const sumExp = list.filter((r) => r.type === "expense").reduce((s, r) => s + Number(r.amount || 0), 0);
+    document.getElementById("filterSummary").textContent = `แสดง ${list.length} รายการ (รับ +${fmt(sumInc)} / จ่าย -${fmt(sumExp)})`;
 
     if (!list.length) {
-
-      txBody.innerHTML = `&lt;tr&gt;&lt;td colspan=&quot;6&quot; class=&quot;empty-state&quot;&gt;ไม่พบรายการที่ตรงเงื่อนไข&lt;/td&gt;&lt;/tr&gt;`;
-
+      txBody.innerHTML = `<tr><td colspan="6" class="empty-state">ไม่พบรายการที่ตรงเงื่อนไข</td></tr>`;
       chkAll.checked = false;
-
       updateBulkBar();
-
       return;
-
     }
+    txBody.innerHTML = list.map((r) => {
+      const isInc = r.type === "income";
+      const checked = state.selectedIds.has(String(r.id)) ? "checked" : "";
+      const tagsHtml = extractTags(r.raw_text).map((t) => `<span class="tag-chip">${esc(t)}</span>`).join("");
+      return `<tr>
+        <td><input type="checkbox" class="row-chk" data-id="${esc(r.id)}" ${checked}></td>
+        <td style="white-space:nowrap;font-size:12.5px;color:var(--muted)">${esc(r.time_label || "")}</td>
+        <td><span class="badge ${isInc ? "inc" : "exp"}">${isInc ? "รายรับ" : "รายจ่าย"}</span></td>
+        <td><b>${esc(r.category)}</b>${tagsHtml}</td>
+        <td style="text-align:right;font-weight:800;white-space:nowrap;color:${isInc ? "#059669" : "#E11D48"}">${isInc ? "+" : "-"}${fmt(r.amount)} ฿</td>
+        <td style="text-align:right;white-space:nowrap">
+          <button type="button" class="act-btn edit-btn" data-edit="${esc(r.id)}">✏️ แก้</button>
+          <button type="button" class="act-btn del-btn" data-del="${esc(r.id)}">🗑️</button>
+        </td>
+      </tr>`;
+    }).join("");
 
-    txBody.innerHTML = list.map((r) =&gt; {
-
-      const isInc = r.type === &quot;income&quot;;
-
-      const checked = state.selectedIds.has(String(r.id)) ? &quot;checked&quot; : &quot;&quot;;
-
-      const tagsHtml = extractTags(r.raw_text).map((t) =&gt; `&lt;span class=&quot;tag-chip&quot;&gt;${esc(t)}&lt;/span&gt;`).join(&quot;&quot;);
-
-      return `&lt;tr&gt;
-
-        &lt;td&gt;&lt;input type=&quot;checkbox&quot; class=&quot;row-chk&quot; data-id=&quot;${esc(r.id)}&quot; ${checked}&gt;&lt;/td&gt;
-
-        &lt;td style=&quot;white-space:nowrap;font-size:12.5px;color:var(--muted)&quot;&gt;${esc(r.time_label || &quot;&quot;)}&lt;/td&gt;
-
-        &lt;td&gt;&lt;span class=&quot;badge ${isInc ? &quot;inc&quot; : &quot;exp&quot;}&quot;&gt;${isInc ? &quot;รายรับ&quot; : &quot;รายจ่าย&quot;}&lt;/span&gt;&lt;/td&gt;
-
-        &lt;td&gt;&lt;b&gt;${esc(r.category)}&lt;/b&gt;${tagsHtml}&lt;/td&gt;
-
-        &lt;td style=&quot;text-align:right;font-weight:800;white-space:nowrap;color:${isInc ? &quot;#059669&quot; : &quot;#E11D48&quot;}&quot;&gt;${isInc ? &quot;+&quot; : &quot;-&quot;}${fmt(r.amount)} ฿&lt;/td&gt;
-
-        &lt;td style=&quot;text-align:right;white-space:nowrap&quot;&gt;
-
-          &lt;button type=&quot;button&quot; class=&quot;act-btn edit-btn&quot; data-edit=&quot;${esc(r.id)}&quot;&gt;✏️ แก้&lt;/button&gt;
-
-          &lt;button type=&quot;button&quot; class=&quot;act-btn del-btn&quot; data-del=&quot;${esc(r.id)}&quot;&gt;🗑️&lt;/button&gt;
-
-        &lt;/td&gt;
-
-      &lt;/tr&gt;`;
-
-    }).join(&quot;&quot;);
-
-
-
-    txBody.querySelectorAll(&quot;.row-chk&quot;).forEach((ch) =&gt; {
-
-      ch.onchange = () =&gt; {
-
+    txBody.querySelectorAll(".row-chk").forEach((ch) => {
+      ch.onchange = () => {
         if (ch.checked) state.selectedIds.add(ch.dataset.id);
-
         else state.selectedIds.delete(ch.dataset.id);
-
         updateBulkBar();
-
       };
-
     });
-
-    txBody.querySelectorAll(&quot;[data-edit]&quot;).forEach((btn) =&gt; {
-
-      btn.onclick = () =&gt; {
-
-        const row = state.rows.find((x) =&gt; String(x.id) === btn.dataset.edit);
-
+    txBody.querySelectorAll("[data-edit]").forEach((btn) => {
+      btn.onclick = () => {
+        const row = state.rows.find((x) => String(x.id) === btn.dataset.edit);
         if (!row) return;
-
-        document.getElementById(&quot;editId&quot;).value = String(row.id);
-
-        document.getElementById(&quot;editType&quot;).value = row.type;
-
-        document.getElementById(&quot;editCategory&quot;).value = row.category;
-
-        document.getElementById(&quot;editAmount&quot;).value = String(row.amount);
-
-        document.getElementById(&quot;editModal&quot;).classList.add(&quot;open&quot;);
-
+        document.getElementById("editId").value = String(row.id);
+        document.getElementById("editType").value = row.type;
+        document.getElementById("editCategory").value = row.category;
+        document.getElementById("editAmount").value = String(row.amount);
+        document.getElementById("editModal").classList.add("open");
       };
-
     });
-
-    txBody.querySelectorAll(&quot;[data-del]&quot;).forEach((btn) =&gt; {
-
-      btn.onclick = async () =&gt; {
-
-        if (!confirm(&quot;ต้องการลบรายการนี้ใช่ไหม?&quot;)) return;
-
-        await runAction({ action: &quot;delete&quot;, id: btn.dataset.del }, &quot;ลบรายการแล้ว (กด ↩️ ย้อนกลับ ได้)&quot;);
-
+    txBody.querySelectorAll("[data-del]").forEach((btn) => {
+      btn.onclick = async () => {
+        if (!confirm("ต้องการลบรายการนี้ใช่ไหม?")) return;
+        await runAction({ action: "delete", id: btn.dataset.del }, "ลบรายการแล้ว (กด ↩️ ย้อนกลับ ได้)");
       };
-
     });
-
     updateBulkBar();
-
   }
-
-
 
   function renderGoals(){
-
-    const cbBox = document.getElementById(&quot;catBudgetsBox&quot;);
-
+    const cbBox = document.getElementById("catBudgetsBox");
     const entries = Object.entries(state.categoryBudgets || {});
-
     if (!entries.length) {
-
-      cbBox.innerHTML = `&lt;div class=&quot;empty-state&quot;&gt;ยังไม่ได้ตั้งงบรายหมวด&lt;/div&gt;`;
-
+      cbBox.innerHTML = `<div class="empty-state">ยังไม่ได้ตั้งงบรายหมวด</div>`;
     } else {
-
-      cbBox.innerHTML = entries.map(([cat, limit]) =&gt; {
-
+      cbBox.innerHTML = entries.map(([cat, limit]) => {
         const lim = Number(limit || 0);
-
         const low = cat.toLowerCase();
-
-        const spent = state.rows.filter((r) =&gt; r.type === &quot;expense&quot; &amp;&amp; (String(r.category || &quot;&quot;).toLowerCase().includes(low) || low.includes(String(r.category || &quot;&quot;).toLowerCase()))).reduce((s, r) =&gt; s + Number(r.amount || 0), 0);
-
-        const pct = lim &gt; 0 ? Math.round((spent / lim) * 100) : 0;
-
-        const cls = pct &gt;= 100 ? &quot;prog-over&quot; : (pct &gt;= 80 ? &quot;prog-warn&quot; : &quot;prog-ok&quot;);
-
-        return `&lt;div class=&quot;mod-row&quot; style=&quot;display:block&quot;&gt;
-
-          &lt;div style=&quot;display:flex;justify-content:space-between;align-items:center;gap:8px&quot;&gt;
-
-            &lt;b&gt;${esc(cat)}&lt;/b&gt;
-
-            &lt;span&gt;&lt;small&gt;${fmt(spent)} / ${fmt(lim)} ฿ (${pct}%)&lt;/small&gt;&lt;button type=&quot;button&quot; class=&quot;act-btn del-btn&quot; data-del-cb=&quot;${esc(cat)}&quot;&gt;🗑️&lt;/button&gt;&lt;/span&gt;
-
-          &lt;/div&gt;
-
-          &lt;div class=&quot;prog-bg&quot;&gt;&lt;div class=&quot;prog-fg ${cls}&quot; style=&quot;width:${Math.min(100, pct)}%&quot;&gt;&lt;/div&gt;&lt;/div&gt;
-
-        &lt;/div&gt;`;
-
-      }).join(&quot;&quot;);
-
-      cbBox.querySelectorAll(&quot;[data-del-cb]&quot;).forEach((b) =&gt; {
-
-        b.onclick = () =&gt; confirm(&quot;ลบงบหมวด &quot; + b.dataset.delCb + &quot;?&quot;) &amp;&amp; runAction({ action: &quot;delete_cat_budget&quot;, category: b.dataset.delCb }, &quot;ลบงบหมวดแล้ว&quot;);
-
+        const spent = state.rows.filter((r) => r.type === "expense" && (String(r.category || "").toLowerCase().includes(low) || low.includes(String(r.category || "").toLowerCase()))).reduce((s, r) => s + Number(r.amount || 0), 0);
+        const pct = lim > 0 ? Math.round((spent / lim) * 100) : 0;
+        const cls = pct >= 100 ? "prog-over" : (pct >= 80 ? "prog-warn" : "prog-ok");
+        return `<div class="mod-row" style="display:block">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <b>${esc(cat)}</b>
+            <span><small>${fmt(spent)} / ${fmt(lim)} ฿ (${pct}%)</small><button type="button" class="act-btn del-btn" data-del-cb="${esc(cat)}">🗑️</button></span>
+          </div>
+          <div class="prog-bg"><div class="prog-fg ${cls}" style="width:${Math.min(100, pct)}%"></div></div>
+        </div>`;
+      }).join("");
+      cbBox.querySelectorAll("[data-del-cb]").forEach((b) => {
+        b.onclick = () => confirm("ลบงบหมวด " + b.dataset.delCb + "?") && runAction({ action: "delete_cat_budget", category: b.dataset.delCb }, "ลบงบหมวดแล้ว");
       });
-
     }
 
-
-
-    const gBox = document.getElementById(&quot;goalsBox&quot;);
-
+    const gBox = document.getElementById("goalsBox");
     const goals = state.savingsGoals || [];
-
     if (!goals.length) {
-
-      gBox.innerHTML = `&lt;div class=&quot;empty-state&quot;&gt;ยังไม่มีกระปุกเป้าหมาย&lt;/div&gt;`;
-
+      gBox.innerHTML = `<div class="empty-state">ยังไม่มีกระปุกเป้าหมาย</div>`;
     } else {
-
-      gBox.innerHTML = goals.map((g) =&gt; {
-
+      gBox.innerHTML = goals.map((g) => {
         const target = Math.max(1, Number(g.target || 0));
-
         const saved = Number(g.saved || 0);
-
         const pct = Math.min(100, Math.round((saved / target) * 100));
-
-        return `&lt;div class=&quot;mod-row&quot; style=&quot;display:block&quot;&gt;
-
-          &lt;div style=&quot;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap&quot;&gt;
-
-            &lt;b&gt;🐷 ${esc(g.name)}&lt;/b&gt;
-
-            &lt;small&gt;${fmt(saved)} / ${fmt(target)} ฿ (${pct}%)&lt;/small&gt;
-
-          &lt;/div&gt;
-
-          &lt;div class=&quot;prog-bg&quot;&gt;&lt;div class=&quot;prog-fg prog-ok&quot; style=&quot;width:${pct}%&quot;&gt;&lt;/div&gt;&lt;/div&gt;
-
-          &lt;div style=&quot;display:flex;justify-content:flex-end;gap:4px;margin-top:6px&quot;&gt;
-
-            &lt;button type=&quot;button&quot; class=&quot;act-btn ok-btn&quot; data-save-id=&quot;${esc(g.id)}&quot; data-amt=&quot;100&quot;&gt;+100&lt;/button&gt;
-
-            &lt;button type=&quot;button&quot; class=&quot;act-btn ok-btn&quot; data-save-id=&quot;${esc(g.id)}&quot; data-amt=&quot;500&quot;&gt;+500&lt;/button&gt;
-
-            &lt;button type=&quot;button&quot; class=&quot;act-btn del-btn&quot; data-del-goal=&quot;${esc(g.id)}&quot;&gt;🗑️&lt;/button&gt;
-
-          &lt;/div&gt;
-
-        &lt;/div&gt;`;
-
-      }).join(&quot;&quot;);
-
-      gBox.querySelectorAll(&quot;[data-save-id]&quot;).forEach((b) =&gt; {
-
-        b.onclick = () =&gt; runAction({ action: &quot;add_saving&quot;, id: b.dataset.saveId, amount: Number(b.dataset.amt) }, `หยอดกระปุก +${b.dataset.amt} ฿ แล้ว`);
-
+        return `<div class="mod-row" style="display:block">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+            <b>🐷 ${esc(g.name)}</b>
+            <small>${fmt(saved)} / ${fmt(target)} ฿ (${pct}%)</small>
+          </div>
+          <div class="prog-bg"><div class="prog-fg prog-ok" style="width:${pct}%"></div></div>
+          <div style="display:flex;justify-content:flex-end;gap:4px;margin-top:6px">
+            <button type="button" class="act-btn ok-btn" data-save-id="${esc(g.id)}" data-amt="100">+100</button>
+            <button type="button" class="act-btn ok-btn" data-save-id="${esc(g.id)}" data-amt="500">+500</button>
+            <button type="button" class="act-btn del-btn" data-del-goal="${esc(g.id)}">🗑️</button>
+          </div>
+        </div>`;
+      }).join("");
+      gBox.querySelectorAll("[data-save-id]").forEach((b) => {
+        b.onclick = () => runAction({ action: "add_saving", id: b.dataset.saveId, amount: Number(b.dataset.amt) }, `หยอดกระปุก +${b.dataset.amt} ฿ แล้ว`);
       });
-
-      gBox.querySelectorAll(&quot;[data-del-goal]&quot;).forEach((b) =&gt; {
-
-        b.onclick = () =&gt; confirm(&quot;ลบเป้าหมายออมเงินนี้?&quot;) &amp;&amp; runAction({ action: &quot;delete_goal&quot;, id: b.dataset.delGoal }, &quot;ลบเป้าหมายแล้ว&quot;);
-
+      gBox.querySelectorAll("[data-del-goal]").forEach((b) => {
+        b.onclick = () => confirm("ลบเป้าหมายออมเงินนี้?") && runAction({ action: "delete_goal", id: b.dataset.delGoal }, "ลบเป้าหมายแล้ว");
       });
-
     }
-
   }
-
-
 
   function renderBills(){
-
-    const pBox = document.getElementById(&quot;payablesBox&quot;);
-
+    const pBox = document.getElementById("payablesBox");
     const pays = state.pendingPayables || [];
-
     if (!pays.length) {
-
-      pBox.innerHTML = `&lt;div class=&quot;empty-state&quot;&gt;ไม่มีรายการค้างจ่าย 🎉&lt;/div&gt;`;
-
+      pBox.innerHTML = `<div class="empty-state">ไม่มีรายการค้างจ่าย 🎉</div>`;
     } else {
-
-      pBox.innerHTML = pays.map((p) =&gt; `&lt;div class=&quot;mod-row&quot;&gt;
-
-        &lt;div&gt;&lt;b&gt;${esc(p.name)}&lt;/b&gt;&lt;div style=&quot;font-size:12px;color:#E11D48;font-weight:700&quot;&gt;${fmt(p.amount)} ฿&lt;/div&gt;&lt;/div&gt;
-
-        &lt;div style=&quot;white-space:nowrap&quot;&gt;
-
-          &lt;button type=&quot;button&quot; class=&quot;act-btn ok-btn&quot; data-pay-pid=&quot;${esc(p.id)}&quot;&gt;✅ จ่ายแล้ว&lt;/button&gt;
-
-          &lt;button type=&quot;button&quot; class=&quot;act-btn del-btn&quot; data-del-pid=&quot;${esc(p.id)}&quot;&gt;🗑️&lt;/button&gt;
-
-        &lt;/div&gt;
-
-      &lt;/div&gt;`).join(&quot;&quot;);
-
-      pBox.querySelectorAll(&quot;[data-pay-pid]&quot;).forEach((b) =&gt; {
-
-        b.onclick = () =&gt; runAction({ action: &quot;pay_payable&quot;, pid: b.dataset.payPid }, &quot;จ่ายและบันทึกรายจ่ายแล้ว&quot;);
-
+      pBox.innerHTML = pays.map((p) => `<div class="mod-row">
+        <div><b>${esc(p.name)}</b><div style="font-size:12px;color:#E11D48;font-weight:700">${fmt(p.amount)} ฿</div></div>
+        <div style="white-space:nowrap">
+          <button type="button" class="act-btn ok-btn" data-pay-pid="${esc(p.id)}">✅ จ่ายแล้ว</button>
+          <button type="button" class="act-btn del-btn" data-del-pid="${esc(p.id)}">🗑️</button>
+        </div>
+      </div>`).join("");
+      pBox.querySelectorAll("[data-pay-pid]").forEach((b) => {
+        b.onclick = () => runAction({ action: "pay_payable", pid: b.dataset.payPid }, "จ่ายและบันทึกรายจ่ายแล้ว");
       });
-
-      pBox.querySelectorAll(&quot;[data-del-pid]&quot;).forEach((b) =&gt; {
-
-        b.onclick = () =&gt; confirm(&quot;ลบรายการค้างจ่ายนี้?&quot;) &amp;&amp; runAction({ action: &quot;delete_payable&quot;, pid: b.dataset.delPid }, &quot;ลบค้างจ่ายแล้ว&quot;);
-
+      pBox.querySelectorAll("[data-del-pid]").forEach((b) => {
+        b.onclick = () => confirm("ลบรายการค้างจ่ายนี้?") && runAction({ action: "delete_payable", pid: b.dataset.delPid }, "ลบค้างจ่ายแล้ว");
       });
-
     }
 
-
-
-    const bBox = document.getElementById(&quot;billsBox&quot;);
-
-    const curYm = `${y}-${String(m).padStart(2, &quot;0&quot;)}`;
-
+    const bBox = document.getElementById("billsBox");
+    const curYm = `${y}-${String(m).padStart(2, "0")}`;
     const bills = state.bills || [];
-
     if (!bills.length) {
-
-      bBox.innerHTML = `&lt;div class=&quot;empty-state&quot;&gt;ยังไม่มีบิลประจำหรือซับสคริปชัน&lt;/div&gt;`;
-
+      bBox.innerHTML = `<div class="empty-state">ยังไม่มีบิลประจำหรือซับสคริปชัน</div>`;
     } else {
-
-      bBox.innerHTML = bills.map((b) =&gt; {
-
-        const isSub = String(b.name || &quot;&quot;).startsWith(&quot;ซับ:&quot;);
-
+      bBox.innerHTML = bills.map((b) => {
+        const isSub = String(b.name || "").startsWith("ซับ:");
         const paid = b.last_paid_ym === curYm;
-
-        return `&lt;div class=&quot;mod-row&quot;&gt;
-
-          &lt;div&gt;
-
-            &lt;b&gt;${isSub ? &quot;📺 &quot; : &quot;🧾 &quot;}${esc(b.name)}&lt;/b&gt;
-
-            &lt;div style=&quot;font-size:12px;color:var(--muted)&quot;&gt;ทุกวันที่ ${esc(b.due_day)} • &lt;b&gt;${fmt(b.amount)} ฿&lt;/b&gt; ${paid ? `&lt;span class=&quot;badge inc&quot;&gt;จ่ายแล้ว&lt;/span&gt;` : `&lt;span class=&quot;badge exp&quot;&gt;ยังไม่จ่าย&lt;/span&gt;`}&lt;/div&gt;
-
-          &lt;/div&gt;
-
-          &lt;button type=&quot;button&quot; class=&quot;act-btn del-btn&quot; data-del-bill=&quot;${esc(b.id)}&quot;&gt;🗑️&lt;/button&gt;
-
-        &lt;/div&gt;`;
-
-      }).join(&quot;&quot;);
-
-      bBox.querySelectorAll(&quot;[data-del-bill]&quot;).forEach((b) =&gt; {
-
-        b.onclick = () =&gt; confirm(&quot;ลบบิล/ซับนี้?&quot;) &amp;&amp; runAction({ action: &quot;delete_bill&quot;, id: b.dataset.delBill }, &quot;ลบบิลแล้ว&quot;);
-
+        return `<div class="mod-row">
+          <div>
+            <b>${isSub ? "📺 " : "🧾 "}${esc(b.name)}</b>
+            <div style="font-size:12px;color:var(--muted)">ทุกวันที่ ${esc(b.due_day)} • <b>${fmt(b.amount)} ฿</b> ${paid ? `<span class="badge inc">จ่ายแล้ว</span>` : `<span class="badge exp">ยังไม่จ่าย</span>`}</div>
+          </div>
+          <button type="button" class="act-btn del-btn" data-del-bill="${esc(b.id)}">🗑️</button>
+        </div>`;
+      }).join("");
+      bBox.querySelectorAll("[data-del-bill]").forEach((b) => {
+        b.onclick = () => confirm("ลบบิล/ซับนี้?") && runAction({ action: "delete_bill", id: b.dataset.delBill }, "ลบบิลแล้ว");
       });
-
     }
-
   }
-
-
 
   function renderDebts(){
-
-    document.getElementById(&quot;debtHeaderMeta&quot;).textContent = `ลูกหนี้ค้างเรา ${fmt(state.lentTotal)} ฿ • เราค้างเขา ${fmt(state.borrowedTotal)} ฿` + (state.promptpayId ? ` • PromptPay: ${state.promptpayId}` : &quot;&quot;);
-
-    const box = document.getElementById(&quot;debtsBox&quot;);
-
+    document.getElementById("debtHeaderMeta").textContent = `ลูกหนี้ค้างเรา ${fmt(state.lentTotal)} ฿ • เราค้างเขา ${fmt(state.borrowedTotal)} ฿` + (state.promptpayId ? ` • PromptPay: ${state.promptpayId}` : "");
+    const box = document.getElementById("debtsBox");
     const debts = state.debts || [];
-
     if (!debts.length) {
-
-      box.innerHTML = `&lt;div class=&quot;empty-state&quot;&gt;ไม่มีหนี้ค้างชำระ 🎉&lt;/div&gt;`;
-
+      box.innerHTML = `<div class="empty-state">ไม่มีหนี้ค้างชำระ 🎉</div>`;
       return;
-
     }
-
-    box.innerHTML = debts.map((d) =&gt; {
-
+    box.innerHTML = debts.map((d) => {
       const rem = Math.max(0, Number(d.amount || 0) - Number(d.paid_amount || 0));
-
-      const isLent = d.direction === &quot;lent&quot;;
-
-      return `&lt;div class=&quot;mod-row&quot;&gt;
-
-        &lt;div&gt;
-
-          &lt;span class=&quot;badge ${isLent ? &quot;inc&quot; : &quot;exp&quot;}&quot;&gt;${isLent ? &quot;ให้ยืม&quot; : &quot;เรายืม&quot;}&lt;/span&gt;
-
-          &lt;b style=&quot;margin-left:6px&quot;&gt;${esc(d.person)}&lt;/b&gt;
-
-          &lt;div style=&quot;font-size:12px;color:var(--muted);margin-top:2px&quot;&gt;ค้าง &lt;b&gt;${fmt(rem)} ฿&lt;/b&gt; (ยอดเต็ม ${fmt(d.amount)} ฿)&lt;/div&gt;
-
-        &lt;/div&gt;
-
-        &lt;div style=&quot;white-space:nowrap&quot;&gt;
-
-          &lt;button type=&quot;button&quot; class=&quot;act-btn ok-btn&quot; data-settle-debt=&quot;${esc(d.id)}&quot;&gt;✅ เคลียร์แล้ว&lt;/button&gt;
-
-          &lt;button type=&quot;button&quot; class=&quot;act-btn del-btn&quot; data-del-debt=&quot;${esc(d.id)}&quot;&gt;🗑️&lt;/button&gt;
-
-        &lt;/div&gt;
-
-      &lt;/div&gt;`;
-
-    }).join(&quot;&quot;);
-
-    box.querySelectorAll(&quot;[data-settle-debt]&quot;).forEach((b) =&gt; {
-
-      b.onclick = () =&gt; runAction({ action: &quot;settle_debt&quot;, id: b.dataset.settleDebt }, &quot;เคลียร์หนี้เรียบร้อย&quot;);
-
+      const isLent = d.direction === "lent";
+      return `<div class="mod-row">
+        <div>
+          <span class="badge ${isLent ? "inc" : "exp"}">${isLent ? "ให้ยืม" : "เรายืม"}</span>
+          <b style="margin-left:6px">${esc(d.person)}</b>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px">ค้าง <b>${fmt(rem)} ฿</b> (ยอดเต็ม ${fmt(d.amount)} ฿)</div>
+        </div>
+        <div style="white-space:nowrap">
+          <button type="button" class="act-btn ok-btn" data-settle-debt="${esc(d.id)}">✅ เคลียร์แล้ว</button>
+          <button type="button" class="act-btn del-btn" data-del-debt="${esc(d.id)}">🗑️</button>
+        </div>
+      </div>`;
+    }).join("");
+    box.querySelectorAll("[data-settle-debt]").forEach((b) => {
+      b.onclick = () => runAction({ action: "settle_debt", id: b.dataset.settleDebt }, "เคลียร์หนี้เรียบร้อย");
     });
-
-    box.querySelectorAll(&quot;[data-del-debt]&quot;).forEach((b) =&gt; {
-
-      b.onclick = () =&gt; confirm(&quot;ลบรายการหนี้นี้?&quot;) &amp;&amp; runAction({ action: &quot;delete_debt&quot;, id: b.dataset.delDebt }, &quot;ลบหนี้แล้ว&quot;);
-
+    box.querySelectorAll("[data-del-debt]").forEach((b) => {
+      b.onclick = () => confirm("ลบรายการหนี้นี้?") && runAction({ action: "delete_debt", id: b.dataset.delDebt }, "ลบหนี้แล้ว");
     });
-
   }
-
-
 
   function renderNotes(){
-
-    const rBox = document.getElementById(&quot;remindersBox&quot;);
-
+    const rBox = document.getElementById("remindersBox");
     const rems = state.reminders || [];
-
     if (!rems.length) {
-
-      rBox.innerHTML = `&lt;div class=&quot;empty-state&quot;&gt;ยังไม่มีแจ้งเตือนนัดหมาย&lt;/div&gt;`;
-
+      rBox.innerHTML = `<div class="empty-state">ยังไม่มีแจ้งเตือนนัดหมาย</div>`;
     } else {
-
-      rBox.innerHTML = rems.map((r) =&gt; `&lt;div class=&quot;mod-row&quot;&gt;
-
-        &lt;label style=&quot;display:flex;align-items:center;gap:8px;cursor:pointer;flex:1&quot;&gt;
-
-          &lt;input type=&quot;checkbox&quot; data-rem-toggle=&quot;${esc(r.id)}&quot; ${r.is_done ? &quot;checked&quot; : &quot;&quot;}&gt;
-
-          &lt;span style=&quot;${r.is_done ? &quot;text-decoration:line-through;color:var(--muted)&quot; : &quot;&quot;}&quot;&gt;&lt;b&gt;${esc(r.title)}&lt;/b&gt;&lt;br&gt;&lt;small style=&quot;color:var(--muted)&quot;&gt;${esc(r.due_date || &quot;-&quot;)}&lt;/small&gt;&lt;/span&gt;
-
-        &lt;/label&gt;
-
-        &lt;button type=&quot;button&quot; class=&quot;act-btn del-btn&quot; data-del-rem=&quot;${esc(r.id)}&quot;&gt;🗑️&lt;/button&gt;
-
-      &lt;/div&gt;`).join(&quot;&quot;);
-
-      rBox.querySelectorAll(&quot;[data-rem-toggle]&quot;).forEach((ch) =&gt; {
-
-        ch.onchange = () =&gt; runAction({ action: &quot;toggle_reminder&quot;, id: ch.dataset.remToggle, is_done: ch.checked }, ch.checked ? &quot;ติ๊กเสร็จแล้ว&quot; : &quot;เปิดกลับมาแล้ว&quot;);
-
+      rBox.innerHTML = rems.map((r) => `<div class="mod-row">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;flex:1">
+          <input type="checkbox" data-rem-toggle="${esc(r.id)}" ${r.is_done ? "checked" : ""}>
+          <span style="${r.is_done ? "text-decoration:line-through;color:var(--muted)" : ""}"><b>${esc(r.title)}</b><br><small style="color:var(--muted)">${esc(r.due_date || "-")}</small></span>
+        </label>
+        <button type="button" class="act-btn del-btn" data-del-rem="${esc(r.id)}">🗑️</button>
+      </div>`).join("");
+      rBox.querySelectorAll("[data-rem-toggle]").forEach((ch) => {
+        ch.onchange = () => runAction({ action: "toggle_reminder", id: ch.dataset.remToggle, is_done: ch.checked }, ch.checked ? "ติ๊กเสร็จแล้ว" : "เปิดกลับมาแล้ว");
       });
-
-      rBox.querySelectorAll(&quot;[data-del-rem]&quot;).forEach((b) =&gt; {
-
-        b.onclick = () =&gt; confirm(&quot;ลบแจ้งเตือนนี้?&quot;) &amp;&amp; runAction({ action: &quot;delete_reminder&quot;, id: b.dataset.delRem }, &quot;ลบแจ้งเตือนแล้ว&quot;);
-
+      rBox.querySelectorAll("[data-del-rem]").forEach((b) => {
+        b.onclick = () => confirm("ลบแจ้งเตือนนี้?") && runAction({ action: "delete_reminder", id: b.dataset.delRem }, "ลบแจ้งเตือนแล้ว");
       });
-
     }
 
-
-
-    const nBox = document.getElementById(&quot;notesBox&quot;);
-
+    const nBox = document.getElementById("notesBox");
     const notes = state.notes || [];
-
     if (!notes.length) {
-
-      nBox.innerHTML = `&lt;div class=&quot;empty-state&quot;&gt;ยังไม่มีโน้ตที่จดไว้&lt;/div&gt;`;
-
+      nBox.innerHTML = `<div class="empty-state">ยังไม่มีโน้ตที่จดไว้</div>`;
     } else {
-
-      nBox.innerHTML = notes.map((n) =&gt; `&lt;div class=&quot;mod-row&quot;&gt;
-
-        &lt;div style=&quot;white-space:pre-wrap;font-size:13px&quot;&gt;${esc(n.content)}&lt;/div&gt;
-
-        &lt;button type=&quot;button&quot; class=&quot;act-btn del-btn&quot; data-del-note=&quot;${esc(n.id)}&quot;&gt;🗑️&lt;/button&gt;
-
-      &lt;/div&gt;`).join(&quot;&quot;);
-
-      nBox.querySelectorAll(&quot;[data-del-note]&quot;).forEach((b) =&gt; {
-
-        b.onclick = () =&gt; confirm(&quot;ลบโน้ตนี้?&quot;) &amp;&amp; runAction({ action: &quot;delete_note&quot;, id: b.dataset.delNote }, &quot;ลบโน้ตแล้ว&quot;);
-
+      nBox.innerHTML = notes.map((n) => `<div class="mod-row">
+        <div style="white-space:pre-wrap;font-size:13px">${esc(n.content)}</div>
+        <button type="button" class="act-btn del-btn" data-del-note="${esc(n.id)}">🗑️</button>
+      </div>`).join("");
+      nBox.querySelectorAll("[data-del-note]").forEach((b) => {
+        b.onclick = () => confirm("ลบโน้ตนี้?") && runAction({ action: "delete_note", id: b.dataset.delNote }, "ลบโน้ตแล้ว");
       });
-
     }
-
   }
-
-
 
   function renderAll(){
-
     renderStats();
-
     renderDonut();
-
     renderDailyBars();
-
     renderTrend();
-
     renderTable();
-
     renderGoals();
-
     renderBills();
-
     renderDebts();
-
     renderNotes();
-
   }
-
-
 
   async function callApi(payload){
-
     const res = await fetch(apiUrl, {
-
-      method: &quot;POST&quot;,
-
-      headers: { &quot;Content-Type&quot;: &quot;application/json&quot; },
-
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
-
     });
-
     const data = await res.json();
-
-    if (!data || !data.ok) throw new Error((data &amp;&amp; data.error) || &quot;เกิดข้อผิดพลาด&quot;);
-
+    if (!data || !data.ok) throw new Error((data && data.error) || "เกิดข้อผิดพลาด");
     applyPayload(data);
-
     return data;
-
   }
-
-
 
   async function runAction(payload, okMsg){
-
     try {
-
       await callApi(payload);
-
       if (okMsg) showToast(okMsg);
-
     } catch (err) {
-
-      showToast(err.message || &quot;เกิดข้อผิดพลาด&quot;, true);
-
+      showToast(err.message || "เกิดข้อผิดพลาด", true);
     }
-
   }
-
-
 
   // Events
-
-  document.getElementById(&quot;addForm&quot;).onsubmit = async (e) =&gt; {
-
+  document.getElementById("addForm").onsubmit = async (e) => {
     e.preventDefault();
-
-    const btn = document.getElementById(&quot;addSubmit&quot;);
-
+    const btn = document.getElementById("addSubmit");
     btn.disabled = true;
-
     try {
-
       await callApi({
-
-        action: &quot;add&quot;,
-
-        type: document.getElementById(&quot;addType&quot;).value,
-
-        category: document.getElementById(&quot;addCategory&quot;).value.trim(),
-
-        amount: Number(document.getElementById(&quot;addAmount&quot;).value),
-
+        action: "add",
+        type: document.getElementById("addType").value,
+        category: document.getElementById("addCategory").value.trim(),
+        amount: Number(document.getElementById("addAmount").value),
       });
-
-      document.getElementById(&quot;addCategory&quot;).value = &quot;&quot;;
-
-      document.getElementById(&quot;addAmount&quot;).value = &quot;&quot;;
-
-      showToast(&quot;เพิ่มรายการเรียบร้อย&quot;);
-
+      document.getElementById("addCategory").value = "";
+      document.getElementById("addAmount").value = "";
+      showToast("เพิ่มรายการเรียบร้อย");
     } catch (err) {
-
-      showToast(err.message || &quot;เกิดข้อผิดพลาด&quot;, true);
-
+      showToast(err.message || "เกิดข้อผิดพลาด", true);
     } finally {
-
       btn.disabled = false;
-
     }
-
   };
 
-
-
-  chkAll.onchange = () =&gt; {
-
-    const chks = txBody.querySelectorAll(&quot;.row-chk&quot;);
-
-    chks.forEach((c) =&gt; {
-
+  chkAll.onchange = () => {
+    const chks = txBody.querySelectorAll(".row-chk");
+    chks.forEach((c) => {
       c.checked = chkAll.checked;
-
       if (chkAll.checked) state.selectedIds.add(c.dataset.id);
-
       else state.selectedIds.delete(c.dataset.id);
-
     });
-
     updateBulkBar();
-
   };
-
-  document.getElementById(&quot;bulkClear&quot;).onclick = () =&gt; {
-
+  document.getElementById("bulkClear").onclick = () => {
     state.selectedIds.clear();
-
     chkAll.checked = false;
-
     renderTable();
-
   };
-
-  document.getElementById(&quot;bulkDeleteBtn&quot;).onclick = async () =&gt; {
-
+  document.getElementById("bulkDeleteBtn").onclick = async () => {
     const ids = Array.from(state.selectedIds);
-
     if (!ids.length) return;
-
     if (!confirm(`ยืนยันลบทั้งหมด ${ids.length} รายการ? (กู้คืนทีหลังได้ด้วย ↩️ ย้อนกลับ)`)) return;
-
-    await runAction({ action: &quot;bulk_delete&quot;, ids }, `ลบ ${ids.length} รายการแล้ว`);
-
+    await runAction({ action: "bulk_delete", ids }, `ลบ ${ids.length} รายการแล้ว`);
     state.selectedIds.clear();
-
     chkAll.checked = false;
-
     updateBulkBar();
-
   };
 
+  document.getElementById("btnUndo").onclick = () => runAction({ action: "undo" }, "ย้อนกลับรายการล่าสุดแล้ว");
 
-
-  document.getElementById(&quot;btnUndo&quot;).onclick = () =&gt; runAction({ action: &quot;undo&quot; }, &quot;ย้อนกลับรายการล่าสุดแล้ว&quot;);
-
-
-
-  const editModal = document.getElementById(&quot;editModal&quot;);
-
-  document.getElementById(&quot;editCancel&quot;).onclick = () =&gt; editModal.classList.remove(&quot;open&quot;);
-
-  document.getElementById(&quot;editForm&quot;).onsubmit = async (e) =&gt; {
-
+  const editModal = document.getElementById("editModal");
+  document.getElementById("editCancel").onclick = () => editModal.classList.remove("open");
+  document.getElementById("editForm").onsubmit = async (e) => {
     e.preventDefault();
-
-    const btn = document.getElementById(&quot;editSave&quot;);
-
+    const btn = document.getElementById("editSave");
     btn.disabled = true;
-
     try {
-
       await callApi({
-
-        action: &quot;edit&quot;,
-
-        id: document.getElementById(&quot;editId&quot;).value,
-
-        type: document.getElementById(&quot;editType&quot;).value,
-
-        category: document.getElementById(&quot;editCategory&quot;).value.trim(),
-
-        amount: Number(document.getElementById(&quot;editAmount&quot;).value),
-
+        action: "edit",
+        id: document.getElementById("editId").value,
+        type: document.getElementById("editType").value,
+        category: document.getElementById("editCategory").value.trim(),
+        amount: Number(document.getElementById("editAmount").value),
       });
-
-      editModal.classList.remove(&quot;open&quot;);
-
-      showToast(&quot;แก้ไขเรียบร้อย&quot;);
-
+      editModal.classList.remove("open");
+      showToast("แก้ไขเรียบร้อย");
     } catch (err) {
-
-      showToast(err.message || &quot;เกิดข้อผิดพลาด&quot;, true);
-
+      showToast(err.message || "เกิดข้อผิดพลาด", true);
     } finally {
-
       btn.disabled = false;
-
     }
-
   };
 
-
-
-  const budgetModal = document.getElementById(&quot;budgetModal&quot;);
-
-  document.getElementById(&quot;btnEditBudget&quot;).onclick = () =&gt; {
-
-    document.getElementById(&quot;budgetInput&quot;).value = state.budget || 0;
-
-    budgetModal.classList.add(&quot;open&quot;);
-
+  const budgetModal = document.getElementById("budgetModal");
+  document.getElementById("btnEditBudget").onclick = () => {
+    document.getElementById("budgetInput").value = state.budget || 0;
+    budgetModal.classList.add("open");
   };
-
-  document.getElementById(&quot;budgetCancel&quot;).onclick = () =&gt; budgetModal.classList.remove(&quot;open&quot;);
-
-  document.getElementById(&quot;budgetForm&quot;).onsubmit = async (e) =&gt; {
-
+  document.getElementById("budgetCancel").onclick = () => budgetModal.classList.remove("open");
+  document.getElementById("budgetForm").onsubmit = async (e) => {
     e.preventDefault();
-
-    const btn = document.getElementById(&quot;budgetSave&quot;);
-
+    const btn = document.getElementById("budgetSave");
     btn.disabled = true;
-
     try {
-
-      await callApi({ action: &quot;set_budget&quot;, budget: Number(document.getElementById(&quot;budgetInput&quot;).value) });
-
-      budgetModal.classList.remove(&quot;open&quot;);
-
-      showToast(&quot;อัปเดตเงินต้นแล้ว&quot;);
-
+      await callApi({ action: "set_budget", budget: Number(document.getElementById("budgetInput").value) });
+      budgetModal.classList.remove("open");
+      showToast("อัปเดตเงินต้นแล้ว");
     } catch (err) {
-
-      showToast(err.message || &quot;เกิดข้อผิดพลาด&quot;, true);
-
+      showToast(err.message || "เกิดข้อผิดพลาด", true);
     } finally {
-
       btn.disabled = false;
-
     }
-
   };
-
-
 
   function updateExpiry(){
-
     const rem = Math.max(0, Math.floor((Number(state.exp || 0) - Date.now()) / 60000));
-
-    document.getElementById(&quot;expiryPill&quot;).textContent = rem &gt; 0 ? &quot;ซิงก์ได้อีก ~&quot; + rem + &quot; นาที&quot; : &quot;ลิงก์หมดอายุ (ขอลิงก์ใหม่ใน LINE)&quot;;
-
+    document.getElementById("expiryPill").textContent = rem > 0 ? "ซิงก์ได้อีก ~" + rem + " นาที" : "ลิงก์หมดอายุ (ขอลิงก์ใหม่ใน LINE)";
   }
-
-
 
   async function loadInitial(){
-
     try {
-
       const res = await fetch(apiUrl);
-
       const data = await res.json();
-
-      if (!data || !data.ok) throw new Error((data &amp;&amp; data.error) || &quot;โหลดข้อมูลไม่สำเร็จ&quot;);
-
+      if (!data || !data.ok) throw new Error((data && data.error) || "โหลดข้อมูลไม่สำเร็จ");
       applyPayload(data);
-
     } catch (err) {
-
-      document.getElementById(&quot;pageTitle&quot;).textContent = &quot;โหลดข้อมูลไม่สำเร็จ&quot;;
-
-      txBody.innerHTML = `&lt;tr&gt;&lt;td colspan=&quot;6&quot; style=&quot;text-align:center;color:#E11D48&quot;&gt;${esc(err.message || &quot;เกิดข้อผิดพลาด&quot;)}&lt;/td&gt;&lt;/tr&gt;`;
-
+      document.getElementById("pageTitle").textContent = "โหลดข้อมูลไม่สำเร็จ";
+      txBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#E11D48">${esc(err.message || "เกิดข้อผิดพลาด")}</td></tr>`;
     }
-
   }
 
-
-
   searchInput.oninput = renderTable;
-
   typeFilter.onchange = renderTable;
-
   tagFilter.onchange = renderTable;
-
   updateExpiry();
-
   setInterval(updateExpiry, 30000);
-
   loadInitial();
-
 })();
-
-&lt;/script&gt;
-
-&lt;/body&gt;
-
-&lt;/html&gt;
-
+</script>
+</body>
+</html>
