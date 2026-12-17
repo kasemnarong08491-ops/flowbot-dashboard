@@ -90,7 +90,18 @@
     .tab-pane.active{display:block}
     .add-form{display:grid;grid-template-columns:130px 1fr 130px auto;gap:10px;align-items:center;margin-bottom:14px}
     .toolbar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:10px}
-    .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+    .filters input,.filters select{max-width:100%}
+    .chip-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+    .q-chip{border:1px solid var(--panel-border);background:var(--ghost-bg);color:var(--text);padding:5px 10px;border-radius:99px;font-size:12px;font-weight:700;cursor:pointer}
+    .q-chip:hover{background:#E0E7FF;border-color:#A5B4FC;color:#3730A3}
+    body.dark .q-chip:hover{background:rgba(99,102,241,.25);color:#C7D2FE}
+    .seg-full{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}
+    .seg-full button{border:1px solid var(--panel-border);background:var(--ghost-bg);color:var(--muted);padding:10px;border-radius:11px;font-size:13.5px;font-weight:800;cursor:pointer}
+    .seg-full button.active-exp{background:#FFE4E6;border-color:#FDA4AF;color:#9F1239}
+    .seg-full button.active-inc{background:#D1FAE5;border-color:#6EE7B7;color:#065F46}
+    body.dark .seg-full button.active-exp{background:rgba(244,63,94,.22);border-color:rgba(244,63,94,.45);color:#FDA4AF}
+    body.dark .seg-full button.active-inc{background:rgba(16,185,129,.22);border-color:rgba(16,185,129,.45);color:#6EE7B7}
     .bulk-bar{display:none;align-items:center;justify-content:space-between;gap:10px;background:#FFF1F2;border:1px solid #FECDD3;color:#9F1239;padding:8px 12px;border-radius:12px;margin-bottom:10px;font-size:13px;font-weight:700}
     body.dark .bulk-bar{background:rgba(244,63,94,.16);border-color:rgba(244,63,94,.3);color:#FDA4AF}
     .bulk-bar.show{display:flex}
@@ -249,15 +260,13 @@
 
   <div class="tab-pane active" id="tab-tx">
     <div class="panel">
-      <form class="add-form" id="addForm">
-        <select id="addType" name="type"><option value="expense">รายจ่าย (-)</option><option value="income">รายรับ (+)</option></select>
-        <input id="addCategory" name="category" type="text" placeholder="รายการ เช่น ค่าข้าว, ค่ารถ, เงินเดือน (#ทริป ได้)" required>
-        <input id="addAmount" name="amount" type="number" step="any" min="0.01" placeholder="จำนวนเงิน" required>
-        <button class="btn" type="submit" id="addSubmit">+ เพิ่มรายการ</button>
-      </form>
+      <div class="toolbar" style="margin-bottom:12px">
+        <button type="button" class="btn" id="btnOpenAdd">➕ เพิ่มรายการใหม่</button>
+        <div id="filterSummary" style="font-size:12.5px;color:var(--muted);font-weight:700"></div>
+      </div>
       <div class="toolbar">
         <div class="filters">
-          <input id="searchInput" type="search" placeholder="ค้นหารายการ...">
+          <input id="searchInput" type="search" placeholder="ค้นหารายการ..." style="min-width:160px">
           <select id="typeFilter"><option value="all">ทั้งหมด</option><option value="expense">เฉพาะรายจ่าย</option><option value="income">เฉพาะรายรับ</option></select>
           <select id="tagFilter"><option value="">ทุก #แท็ก</option></select>
           <div class="seg" id="dateRangeSeg">
@@ -266,7 +275,6 @@
             <button type="button" data-range="7d">7 วัน</button>
           </div>
         </div>
-        <div id="filterSummary" style="font-size:12.5px;color:var(--muted);font-weight:700"></div>
       </div>
       <div class="bulk-bar" id="bulkBar">
         <span id="bulkText">เลือกไว้ 0 รายการ</span>
@@ -341,6 +349,45 @@
   </div>
 </div>
 
+<div class="modal-bg" id="addModal">
+  <div class="modal">
+    <h3>➕ เพิ่มรายการใหม่</h3>
+    <form id="addForm">
+      <input type="hidden" id="addType" value="expense">
+      <div class="seg-full">
+        <button type="button" id="addTypeExp" class="active-exp">รายจ่าย (-)</button>
+        <button type="button" id="addTypeInc">รายรับ (+)</button>
+      </div>
+      <div class="field">
+        <label>ชื่อรายการ</label>
+        <input id="addCategory" type="text" placeholder="เลือกกดด้านล่าง หรือพิมพ์เอง เช่น ข้าว, ค่ารถ" required>
+        <div class="chip-row" id="addCatChips"></div>
+      </div>
+      <div class="field">
+        <label>จำนวนเงิน (บาท)</label>
+        <input id="addAmount" type="number" step="any" min="0.01" placeholder="ใส่จำนวนเงิน" required>
+        <div class="chip-row" id="addAmtChips">
+          <button type="button" class="q-chip" data-amt="20">20</button>
+          <button type="button" class="q-chip" data-amt="35">35</button>
+          <button type="button" class="q-chip" data-amt="45">45</button>
+          <button type="button" class="q-chip" data-amt="50">50</button>
+          <button type="button" class="q-chip" data-amt="60">60</button>
+          <button type="button" class="q-chip" data-amt="100">100</button>
+          <button type="button" class="q-chip" data-amt="200">200</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>#แท็ก ทริป/งาน (ไม่บังคับ)</label>
+        <input id="addTag" type="text" placeholder="เช่น เชียงใหม่, โปรเจกต์">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="addCancel">ยกเลิก</button>
+        <button type="submit" class="btn" id="addSubmit">💾 บันทึกรายการ</button>
+      </div>
+    </form>
+  </div>
+</div>
+
 <div class="modal-bg" id="editModal">
   <div class="modal">
     <h3>✏️ แก้ไขรายการ</h3>
@@ -378,7 +425,7 @@
   const mode = (params.get("mode") || "").toLowerCase();
   if (mode !== "report" && mode !== "manual") return;
 
-  document.querySelectorAll(".top, .wrap, #editModal, #budgetModal").forEach((el) => { el.style.display = "none"; });
+  document.querySelectorAll(".top, .wrap, #addModal, #editModal, #budgetModal").forEach((el) => { el.style.display = "none"; });
 
   if (mode === "manual") {
     document.title = "คู่มือใช้งานฉบับเต็ม - Flow bot";
@@ -1071,21 +1118,65 @@
     }
   }
 
-  // Events
+  // Events — Add Modal with one-tap chips
+  const addModal = document.getElementById("addModal");
+  const addTypeInput = document.getElementById("addType");
+  const addTypeExp = document.getElementById("addTypeExp");
+  const addTypeInc = document.getElementById("addTypeInc");
+  const addCatChips = document.getElementById("addCatChips");
+  const EXP_CHIPS = ["อาหาร","น้ำ","กาแฟ","ขนม","ค่ารถ","ของใช้"];
+  const INC_CHIPS = ["ค่าขนม","เงินเดือน","โบนัส","งานเสริม","คืนเงิน"];
+
+  function setAddMode(kind){
+    addTypeInput.value = kind;
+    addTypeExp.className = kind === "expense" ? "active-exp" : "";
+    addTypeInc.className = kind === "income" ? "active-inc" : "";
+    const list = kind === "expense" ? EXP_CHIPS : INC_CHIPS;
+    addCatChips.innerHTML = list.map((c) => `<button type="button" class="q-chip" data-cat="${c}">${c}</button>`).join("");
+    addCatChips.querySelectorAll("[data-cat]").forEach((b) => {
+      b.onclick = () => {
+        document.getElementById("addCategory").value = b.dataset.cat;
+        document.getElementById("addAmount").focus();
+      };
+    });
+  }
+  setAddMode("expense");
+  addTypeExp.onclick = () => setAddMode("expense");
+  addTypeInc.onclick = () => setAddMode("income");
+  document.querySelectorAll("#addAmtChips [data-amt]").forEach((b) => {
+    b.onclick = () => { document.getElementById("addAmount").value = b.dataset.amt; };
+  });
+  document.getElementById("btnOpenAdd").onclick = () => {
+    setAddMode("expense");
+    document.getElementById("addCategory").value = "";
+    document.getElementById("addAmount").value = "";
+    document.getElementById("addTag").value = "";
+    addModal.classList.add("open");
+    setTimeout(() => document.getElementById("addCategory").focus(), 80);
+  };
+  document.getElementById("addCancel").onclick = () => addModal.classList.remove("open");
+  addModal.onclick = (e) => { if (e.target === addModal) addModal.classList.remove("open"); };
+
   document.getElementById("addForm").onsubmit = async (e) => {
     e.preventDefault();
     const btn = document.getElementById("addSubmit");
+    const cat = document.getElementById("addCategory").value.trim();
+    const tagRaw = document.getElementById("addTag").value.trim().replace(/^#+/, "");
+    const amt = Number(document.getElementById("addAmount").value);
+    if (!cat || !Number.isFinite(amt) || amt <= 0) {
+      showToast("กรุณาใส่ชื่อรายการและจำนวนเงิน", true);
+      return;
+    }
     btn.disabled = true;
     try {
       await callApi({
         action: "add",
-        type: document.getElementById("addType").value,
-        category: document.getElementById("addCategory").value.trim(),
-        amount: Number(document.getElementById("addAmount").value),
+        type: addTypeInput.value,
+        category: tagRaw ? `${cat} #${tagRaw}` : cat,
+        amount: amt,
       });
-      document.getElementById("addCategory").value = "";
-      document.getElementById("addAmount").value = "";
-      showToast("เพิ่มรายการเรียบร้อย");
+      addModal.classList.remove("open");
+      showToast("บันทึกรายการเรียบร้อย");
     } catch (err) {
       showToast(err.message || "เกิดข้อผิดพลาด", true);
     } finally {
