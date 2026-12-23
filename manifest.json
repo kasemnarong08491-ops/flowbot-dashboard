@@ -1,0 +1,25 @@
+{
+  "name": "Flow bot • Dashboard",
+  "short_name": "Flow bot",
+  "description": "แดชบอร์ดจัดการรายรับ–รายจ่าย แผนผ่อน หนี้สิน และปฏิทินส่วนตัว",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0F172A",
+  "theme_color": "#4F46E5",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
