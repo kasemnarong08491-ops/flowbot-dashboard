@@ -263,13 +263,329 @@
       #txTableWrap{display:none!important}
       .tx-mobile-list{display:flex!important}
     }
+
+    /* === Flow bot • Obsidian Command Center (v8 Dark Fierce) === */
+    @keyframes obsDrift1{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(7vw,5vh,0) scale(1.16)}}
+    @keyframes obsDrift2{0%,100%{transform:translate3d(0,0,0) scale(1.06)}50%{transform:translate3d(-6vw,-4vh,0) scale(0.92)}}
+    @keyframes obsBeam{0%{transform:translateX(-120%) skewX(-18deg);opacity:0}18%{opacity:.16}55%{opacity:.09}100%{transform:translateX(220%) skewX(-18deg);opacity:0}}
+    @keyframes cardRise{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes barGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+    @keyframes modalPop{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.75)}70%{box-shadow:0 0 0 8px rgba(16,185,129,0)}}
+    @keyframes shimmerSweep{0%{transform:translateX(-120%)}100%{transform:translateX(220%)}}
+
+    body{position:relative;overflow-x:hidden;min-height:100vh}
+    body.dark{
+      --bg:#06080D;
+      --panel:rgba(13,18,30,.72);
+      --panel-border:rgba(148,163,184,.18);
+      --card:rgba(17,24,39,.76);
+      --card-border:rgba(148,163,184,.18);
+      --text:#F1F5F9;
+      --muted:#94A3B8;
+      --row-border:rgba(148,163,184,.12);
+      --input-bg:rgba(9,13,22,.88);
+      --input-border:rgba(148,163,184,.22);
+      --ghost-bg:rgba(30,41,59,.55);
+      --modal-bg:#0D121E;
+      --top-bg:linear-gradient(180deg,rgba(15,23,42,.92) 0%,rgba(6,8,13,.65) 100%);
+      background:#06080D!important;
+    }
+
+    /* Atmospheric realistic obsidian depth layers */
+    .obs-bg{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#141B2D 0%,#06080D 72%)}
+    body:not(.dark) .obs-bg{background:radial-gradient(ellipse at 50% 0%,#EEF2FF 0%,#F8FAFC 72%)}
+    .obs-carbon{position:absolute;inset:0;opacity:.22;background-image:linear-gradient(rgba(148,163,184,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.08) 1px,transparent 1px);background-size:38px 38px;mask-image:radial-gradient(ellipse at 50% 25%,#000 35%,transparent 85%);-webkit-mask-image:radial-gradient(ellipse at 50% 25%,#000 35%,transparent 85%)}
+    body:not(.dark) .obs-carbon{opacity:.14}
+    .obs-orb{position:absolute;border-radius:999px;filter:blur(85px);will-change:transform}
+    .obs-orb.o1{width:540px;height:540px;top:-180px;left:-140px;background:radial-gradient(circle,rgba(244,63,94,.42) 0%,transparent 68%);animation:obsDrift1 15s ease-in-out infinite}
+    .obs-orb.o2{width:520px;height:520px;top:8%;right:-150px;background:radial-gradient(circle,rgba(16,185,129,.34) 0%,transparent 68%);animation:obsDrift2 18s ease-in-out infinite}
+    .obs-orb.o3{width:480px;height:480px;bottom:-150px;left:30%;background:radial-gradient(circle,rgba(245,158,11,.28) 0%,transparent 68%);animation:obsDrift1 21s ease-in-out infinite reverse}
+    body:not(.dark) .obs-orb.o1{background:radial-gradient(circle,rgba(99,102,241,.28) 0%,transparent 68%)}
+    body:not(.dark) .obs-orb.o2{background:radial-gradient(circle,rgba(16,185,129,.22) 0%,transparent 68%)}
+    body:not(.dark) .obs-orb.o3{background:radial-gradient(circle,rgba(244,63,94,.18) 0%,transparent 68%)}
+    .obs-beam{position:absolute;top:-20%;left:0;width:36%;height:140%;background:linear-gradient(90deg,transparent,rgba(248,250,252,.10),transparent);animation:obsBeam 14s ease-in-out infinite;pointer-events:none}
+    body:not(.dark) .obs-beam{background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent)}
+    #obsParticles{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.62}
+    body:not(.dark) #obsParticles{opacity:.22}
+
+    /* Widescreen fill & balanced KPI row (no orphan 7th card) */
+    .wrap{max-width:1260px!important}
+    .grid{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))!important;gap:12px!important}
+    @media (min-width:1100px){
+      .grid{grid-template-columns:repeat(7,1fr)!important}
+    }
+
+    /* Metallic frosted-glass cards & realistic depth */
+    .panel,.card{
+      backdrop-filter:blur(18px) saturate(140%);
+      -webkit-backdrop-filter:blur(18px) saturate(140%);
+      box-shadow:0 12px 32px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.08);
+      transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .26s cubic-bezier(.22,1,.36,1),border-color .22s ease;
+    }
+    body:not(.dark) .panel,body:not(.dark) .card{
+      box-shadow:0 10px 28px rgba(15,23,42,.06),inset 0 1px 0 rgba(255,255,255,.8);
+    }
+    .panel{animation:cardRise .55s cubic-bezier(.22,1,.36,1) both}
+    .card{animation:cardRise .48s cubic-bezier(.22,1,.36,1) both;overflow:hidden;position:relative}
+    .card:nth-child(2){animation-delay:.04s}
+    .card:nth-child(3){animation-delay:.08s}
+    .card:nth-child(4){animation-delay:.12s}
+    .card:nth-child(5){animation-delay:.16s}
+    .card:nth-child(6){animation-delay:.20s}
+    .card:nth-child(7){animation-delay:.24s}
+    .card::after{content:"";position:absolute;top:0;left:0;width:45%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent);transform:translateX(-120%);pointer-events:none}
+    .card:hover{transform:translateY(-4px) scale(1.018);border-color:rgba(244,63,94,.42);box-shadow:0 18px 38px rgba(0,0,0,.45),0 0 24px rgba(244,63,94,.16),inset 0 1px 0 rgba(255,255,255,.14)}
+    .card:hover::after{animation:shimmerSweep .85s ease}
+    body.dark .card:nth-child(1){background:linear-gradient(145deg,rgba(30,41,59,.82),rgba(15,23,42,.9))!important;border-color:rgba(129,140,248,.35)!important}
+    body.dark .card:nth-child(4){border-color:rgba(16,185,129,.35)!important}
+    body.dark .card:nth-child(5){border-color:rgba(244,63,94,.38)!important}
+    body.dark .card:nth-child(6){border-color:rgba(245,158,11,.35)!important}
+    body.dark .top{border-bottom:1px solid rgba(148,163,184,.14);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+
+    /* Fierce header badge & live pulsing dot */
+    #expiryPill{display:inline-flex;align-items:center;gap:6px}
+    #expiryPill::before{content:"";width:7px;height:7px;border-radius:99px;background:#10B981;animation:pulseDot 2s infinite;flex-shrink:0}
+    body.dark .tabs .tab-btn.active{background:linear-gradient(135deg,#E11D48,#7C3AED)!important;box-shadow:0 6px 20px rgba(225,29,72,.38)!important;color:#fff!important}
+
+    /* Living bars, calendar, modals, buttons */
+    .bar{transform-origin:bottom;animation:barGrow .65s cubic-bezier(.22,1,.36,1) both}
+    .bar-inc{box-shadow:0 0 14px rgba(16,185,129,.32)}
+    .bar-exp{box-shadow:0 0 14px rgba(244,63,94,.32)}
+    .tab-pane.active{animation:cardRise .38s cubic-bezier(.22,1,.36,1) both}
+    .modal-bg.open .modal,.modal-bg[style*="flex"] .panel{animation:modalPop .28s cubic-bezier(.22,1,.36,1) both}
+    .cal-cell:hover{transform:translateY(-2px) scale(1.045);box-shadow:0 8px 18px rgba(0,0,0,.32);z-index:2}
+    .donut-box svg{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+    .donut-box:hover svg{transform:scale(1.05) rotate(2deg)}
+    .btn:active,.tab-btn:active,.mini-nav-btn:active{transform:scale(.96)}
+    body.dark .tx-mcard{background:rgba(17,24,39,.78);border-color:rgba(148,163,184,.15);box-shadow:0 6px 18px rgba(0,0,0,.28)}
+    body.dark .cal-cell{background:rgba(15,23,42,.62)}
+
+
+    /* v9 Realistic Dark Anime Warrior Backdrop */
+    @keyframes warriorBreathe{
+      0%,100%{transform:translate3d(var(--wx,0px),var(--wy,0px),0) scale(1.02)}
+      50%{transform:translate3d(calc(var(--wx,0px) - 8px),calc(var(--wy,0px) - 5px),0) scale(1.06)}
+    }
+    .obs-warrior-wrap{position:absolute;inset:0;overflow:hidden;pointer-events:none;transition:opacity .45s ease}
+    .obs-warrior-img{
+      width:100%;height:100%;object-fit:cover;object-position:84% 26%;
+      opacity:.64;filter:contrast(1.08) saturate(1.12) brightness(.95);
+      animation:warriorBreathe 18s ease-in-out infinite;
+      will-change:transform,opacity;
+      transition:opacity .45s ease;
+    }
+    .obs-warrior-scrim{
+      position:absolute;inset:0;pointer-events:none;
+      background:
+        linear-gradient(90deg,rgba(6,8,13,.88) 0%,rgba(6,8,13,.70) 48%,rgba(6,8,13,.22) 78%,rgba(6,8,13,.45) 100%),
+        linear-gradient(180deg,rgba(6,8,13,.62) 0%,rgba(6,8,13,.14) 35%,rgba(6,8,13,.32) 72%,rgba(6,8,13,.88) 100%);
+    }
+    body:not(.dark) .obs-warrior-img{opacity:.14;filter:grayscale(.25) contrast(1.04) brightness(1.12)}
+    body:not(.dark) .obs-warrior-scrim{
+      background:
+        linear-gradient(90deg,rgba(248,250,252,.92) 0%,rgba(248,250,252,.78) 52%,rgba(248,250,252,.36) 85%,rgba(248,250,252,.55) 100%),
+        linear-gradient(180deg,rgba(248,250,252,.65) 0%,rgba(248,250,252,.22) 50%,rgba(248,250,252,.85) 100%);
+    }
+    body.dark .panel{background:rgba(12,17,29,.76)!important}
+    body.dark .top{background:rgba(6,8,13,.76)!important;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+    @media (max-width:680px){
+      .obs-warrior-img{object-position:76% 18%;opacity:.42}
+      .obs-warrior-scrim{
+        background:linear-gradient(180deg,rgba(6,8,13,.56) 0%,rgba(6,8,13,.68) 50%,rgba(6,8,13,.90) 100%);
+      }
+    }
+
+    /* v10 Dual Widescreen Side-Rail Guardians (fills empty side margins) */
+    @keyframes wingFloatL{
+      0%,100%{transform:translate3d(calc(var(--wx,0px) * 0.8),calc(var(--wy,0px) * 0.8),0) scale(1.03)}
+      50%{transform:translate3d(calc(var(--wx,0px) * 0.8 + 4px),calc(var(--wy,0px) * 0.8 - 8px),0) scale(1.07)}
+    }
+    @keyframes wingFloatR{
+      0%,100%{transform:translate3d(calc(var(--wx,0px) * -0.8),calc(var(--wy,0px) * 0.8),0) scale(1.03)}
+      50%{transform:translate3d(calc(var(--wx,0px) * -0.8 - 4px),calc(var(--wy,0px) * 0.8 - 8px),0) scale(1.07)}
+    }
+    .obs-wing{
+      display:none;
+      position:fixed;
+      top:0;bottom:0;
+      width:clamp(120px,calc((100vw - 1260px) / 2 + 28px),420px);
+      z-index:-1;
+      pointer-events:none;
+      overflow:hidden;
+      transition:opacity .45s ease;
+    }
+    .obs-wing-left{
+      left:0;
+      mask-image:linear-gradient(90deg,#000 0%,#000 66%,transparent 100%);
+      -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 66%,transparent 100%);
+    }
+    .obs-wing-right{
+      right:0;
+      mask-image:linear-gradient(270deg,#000 0%,#000 66%,transparent 100%);
+      -webkit-mask-image:linear-gradient(270deg,#000 0%,#000 66%,transparent 100%);
+    }
+    .obs-wing img{
+      width:100%;height:100%;
+      object-fit:cover;
+      opacity:.88;
+      filter:contrast(1.08) saturate(1.16);
+      will-change:transform,opacity;
+    }
+    .obs-wing-left img{
+      object-position:50% 24%;
+      animation:wingFloatL 16s ease-in-out infinite;
+    }
+    .obs-wing-right img{
+      object-position:80% 26%;
+      animation:wingFloatR 18s ease-in-out infinite;
+    }
+    .obs-wing-glow{
+      position:absolute;inset:0;pointer-events:none;
+    }
+    .obs-wing-left .obs-wing-glow{
+      background:
+        linear-gradient(180deg,rgba(6,8,13,.45) 0%,transparent 22%,transparent 78%,rgba(6,8,13,.72) 100%),
+        radial-gradient(ellipse at 35% 45%,rgba(244,63,94,.20) 0%,transparent 65%);
+    }
+    .obs-wing-right .obs-wing-glow{
+      background:
+        linear-gradient(180deg,rgba(6,8,13,.45) 0%,transparent 22%,transparent 78%,rgba(6,8,13,.72) 100%),
+        radial-gradient(ellipse at 65% 45%,rgba(99,102,241,.22) 0%,transparent 65%);
+    }
+    body:not(.dark) .obs-wing img{opacity:.22;filter:contrast(1.03) saturate(.92)}
+    @media (min-width:1380px){
+      .obs-wing{display:block}
+      body.dark .obs-warrior-img{opacity:.18}
+      body:not(.dark) .obs-warrior-img{opacity:.05}
+    }
+
+    /* v11 Legion Multi-Character Accents */
+    .squad-row{display:inline-flex;align-items:center;gap:8px;vertical-align:middle}
+    .squad-avatars{display:inline-flex;align-items:center}
+    .squad-avatars img{
+      width:28px;height:28px;border-radius:999px;object-fit:cover;object-position:50% 22%;
+      border:2px solid #0B0F19;margin-left:-8px;
+      box-shadow:0 0 10px rgba(225,29,72,.35);
+      transition:transform .22s ease,z-index .22s;
+    }
+    .squad-avatars img:first-child{margin-left:0}
+    .squad-avatars img:nth-child(2){border-color:#F43F5E}
+    .squad-avatars img:nth-child(3){border-color:#818CF8}
+    .squad-avatars img:nth-child(4){border-color:#22D3EE}
+    .squad-avatars img:hover{transform:scale(1.28) translateY(-2px);z-index:5}
+    .panel-char{position:relative;overflow:hidden}
+    .panel-char > *:not(.pchar-bg){position:relative;z-index:1}
+    .pchar-bg{
+      position:absolute;pointer-events:none;z-index:0;
+      object-fit:cover;opacity:.34;
+      filter:contrast(1.12) saturate(1.30);
+      transition:opacity .35s ease,transform .5s ease;
+    }
+    body:not(.dark) .pchar-bg{opacity:.09}
+    .panel-char:hover .pchar-bg{opacity:.48;transform:scale(1.05)}
+    body:not(.dark) .panel-char:hover .pchar-bg{opacity:.14}
+    .pchar-ice{
+      right:-14px;bottom:-18px;width:190px;height:190px;
+      mask-image:radial-gradient(circle at 68% 68%,#000 18%,transparent 76%);
+      -webkit-mask-image:radial-gradient(circle at 68% 68%,#000 18%,transparent 76%);
+    }
+    .pchar-flame{
+      right:-18px;top:-16px;width:210px;height:210px;
+      object-position:50% 20%;
+      mask-image:radial-gradient(circle at 72% 30%,#000 16%,transparent 76%);
+      -webkit-mask-image:radial-gradient(circle at 72% 30%,#000 16%,transparent 76%);
+    }
+    .pchar-shadow{
+      left:-12px;bottom:-24px;width:220px;height:220px;
+      object-position:50% 22%;
+      mask-image:radial-gradient(circle at 38% 65%,#000 20%,transparent 78%);
+      -webkit-mask-image:radial-gradient(circle at 38% 65%,#000 20%,transparent 78%);
+    }
+    .pchar-samurai{
+      right:-16px;top:-10px;width:250px;height:160px;
+      object-position:82% 24%;
+      mask-image:linear-gradient(225deg,#000 18%,transparent 76%);
+      -webkit-mask-image:linear-gradient(225deg,#000 18%,transparent 76%);
+    }
+
+
+    .squad-avatars img:nth-child(5){border-color:#EC4899;box-shadow:0 0 14px rgba(236,72,153,.55)}
+    .pchar-pink{
+      right:-16px;top:-12px;width:230px;height:230px;
+      object-position:50% 22%;
+      opacity:.40!important;
+      filter:contrast(1.14) saturate(1.34)!important;
+      mask-image:radial-gradient(circle at 72% 30%,#000 22%,transparent 78%);
+      -webkit-mask-image:radial-gradient(circle at 72% 30%,#000 22%,transparent 78%);
+    }
+    .panel-char:hover .pchar-pink{opacity:.56!important}
+
+
+    /* v13 Dual-World Switch: Light = Pure Clean Minimal, Dark = Full Obsidian Legion */
+    body:not(.dark) .obs-warrior-wrap,
+    body:not(.dark) .obs-wing,
+    body:not(.dark) .squad-avatars,
+    body:not(.dark) .pchar-bg,
+    body:not(.dark) .obs-orb,
+    body:not(.dark) .obs-beam,
+    body:not(.dark) .obs-carbon,
+    body:not(.dark) #obsParticles{
+      display:none!important;
+    }
+    body:not(.dark) .obs-bg{
+      background:linear-gradient(180deg,#F8FAFC 0%,#F1F5F9 100%)!important;
+    }
+    body:not(.dark) .panel,
+    body:not(.dark) .card{
+      background:#FFFFFF!important;
+      backdrop-filter:none!important;
+      -webkit-backdrop-filter:none!important;
+      box-shadow:0 2px 10px rgba(15,23,42,.04)!important;
+    }
+    body:not(.dark) .top{
+      background:#FFFFFF!important;
+      border-bottom:1px solid #E2E8F0!important;
+      box-shadow:0 1px 4px rgba(15,23,42,.03)!important;
+    }
+    body:not(.dark) .card::after{display:none!important}
+    body:not(.dark) .card:hover{
+      transform:translateY(-2px);
+      border-color:#CBD5E1!important;
+      box-shadow:0 8px 20px rgba(15,23,42,.06)!important;
+    }
+    body:not(.dark) .bar-inc,
+    body:not(.dark) .bar-exp{box-shadow:none!important}
+    body:not(.dark) #expiryPill::before{animation:none!important}
+    body, .obs-bg, .panel, .card, .top{
+      transition:background-color .35s ease, color .25s ease, border-color .25s ease, box-shadow .35s ease;
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .obs-wing-left img,.obs-wing-right img{animation:none!important}
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .obs-warrior-img{animation:none!important}
+    }
+
+    @media (prefers-reduced-motion:reduce){
+      .obs-orb,.obs-beam,.panel,.card,.bar,.tab-pane.active,#expiryPill::before{animation:none!important}
+      #obsParticles{display:none}
+      .card:hover,.cal-cell:hover,.donut-box:hover svg{transform:none!important}
+    }
   </style>
 </head>
 <body>
+<div class="obs-bg" aria-hidden="true"><div class="obs-warrior-wrap" id="obsWarriorWrap"><img class="obs-warrior-img" src="./hero-warrior.jpg" alt="" loading="eager" decoding="async" onerror="this.parentElement.style.display='none'" /><div class="obs-warrior-scrim"></div></div><div class="obs-carbon"></div><div class="obs-orb o1"></div><div class="obs-orb o2"></div><div class="obs-orb o3"></div><div class="obs-beam"></div></div>
+<canvas id="obsParticles" aria-hidden="true"></canvas>
+<div class="obs-wing obs-wing-left" aria-hidden="true"><img src="./hero-left.jpg" alt="" loading="eager" decoding="async" onerror="this.parentElement.style.display='none'" /><div class="obs-wing-glow"></div></div>
+<div class="obs-wing obs-wing-right" aria-hidden="true"><img src="./hero-warrior.jpg" alt="" loading="eager" decoding="async" onerror="this.parentElement.style.display='none'" /><div class="obs-wing-glow"></div></div>
+
 <div class="top"><div class="wrap">
   <div class="header-row">
     <div>
-      <span style="font-size:11.5px;color:#4F46E5;background:#FFFFFF;border:1px solid #C7D2FE;padding:4px 10px;border-radius:99px;font-weight:700;display:inline-block">✨ Flow bot • Command Center</span>
+      <div class="squad-row"><div class="squad-avatars" aria-hidden="true"><img src="./hero-shadow.jpg" alt="" onerror="this.style.display='none'" /><img src="./hero-left.jpg" alt="" onerror="this.style.display='none'" /><img src="./hero-warrior.jpg" alt="" onerror="this.style.display='none'" /><img src="./hero-ice.jpg" alt="" onerror="this.style.display='none'" /><img src="./hero-pink.jpg" alt="" onerror="this.style.display='none'" /></div><span style="font-size:11.5px;color:#4F46E5;background:#FFFFFF;border:1px solid #C7D2FE;padding:4px 10px;border-radius:99px;font-weight:700;display:inline-block">✨ Flow bot • Command Center</span></div>
       <h1 id="pageTitle" style="margin:6px 0 0;font-size:24px">กำลังโหลดข้อมูล...</h1>
     </div>
     <div class="hdr-actions">
@@ -304,7 +620,8 @@
 
 <div class="wrap">
   <div class="charts-grid">
-    <div class="panel" style="margin:0">
+    <div class="panel panel-char" style="margin:0">
+      <img class="pchar-bg pchar-ice" src="./hero-ice.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" />
       <div class="chart-head">
         <b style="font-size:14.5px">🍩 สัดส่วนแยกหมวด</b>
         <div class="seg" id="donutToggle">
@@ -317,7 +634,8 @@
         <div class="donut-legend" id="donutLegend"></div>
       </div>
     </div>
-    <div class="panel" style="margin:0">
+    <div class="panel panel-char" style="margin:0">
+      <img class="pchar-bg pchar-flame" src="./hero-left.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" />
       <div class="chart-head" style="margin-bottom:8px;flex-wrap:wrap;gap:6px">
         <div>
           <b style="font-size:14.5px">📅 ปฏิทินรายรับ–รายจ่าย (จิ้มวันเพื่อดู)</b>
@@ -341,7 +659,8 @@
     </div>
   </div>
 
-  <div class="panel" id="trendPanel" style="display:none">
+  <div class="panel panel-char" id="trendPanel" style="display:none">
+    <img class="pchar-bg pchar-shadow" src="./hero-shadow.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" />
     <div class="trend-head">
       <div>
         <b style="font-size:14.5px">📊 แนวโน้มรายรับ–รายจ่าย</b>
@@ -379,7 +698,8 @@
   </div>
 
   <div class="tab-pane active" id="tab-tx">
-    <div class="panel">
+    <div class="panel panel-char">
+      <img class="pchar-bg pchar-samurai" src="./hero-warrior.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" />
       <div class="toolbar" style="margin-bottom:12px">
         <button type="button" class="btn" id="btnOpenAdd">➕ เพิ่มรายการใหม่</button>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" class="day-filter-pill" id="dayFilterPill"></button><div id="filterSummary" style="font-size:12.5px;color:var(--muted);font-weight:700"></div></div>
@@ -456,7 +776,8 @@
   </div>
 
   <div class="tab-pane" id="tab-inst">
-    <div class="panel">
+    <div class="panel panel-char">
+      <img class="pchar-bg pchar-pink" src="./hero-pink.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" />
       <div class="chart-head">
         <h3 style="margin:0;font-size:15.5px">💳 ตารางผ่อนสินค้า & บิล (Installments)</h3>
         <button type="button" class="btn btn-sm" id="btnOpenInst">➕ เพิ่มแผนผ่อน</button>
@@ -471,7 +792,8 @@
   </div>
 
   <div class="tab-pane" id="tab-debts">
-    <div class="panel">
+    <div class="panel panel-char">
+      <img class="pchar-bg pchar-pink" src="./hero-pink.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" />
       <div class="chart-head" style="flex-wrap:wrap;gap:8px">
         <div>
           <h3 style="margin:0;font-size:15px">🤝 สรุปหนี้สิน (ยืม–คืน)</h3>
@@ -1018,7 +1340,7 @@
   }
 
   // Dark mode
-  if (localStorage.getItem("flowbot_dark") === "1") {
+  if (localStorage.getItem("flowbot_dark") !== "0") {
     document.body.classList.add("dark");
     btnTheme.textContent = "☀️ โหมดสว่าง";
   }
@@ -2010,6 +2332,95 @@
     });
   }
 
+
+
+  // v11 Always-On Legion Parallax (no hide button)
+  (function initObsLegionParallax(){
+    const wrap = document.getElementById("obsWarriorWrap");
+    if (window.matchMedia && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.addEventListener("mousemove", (e) => {
+        const tx = (e.clientX / window.innerWidth - 0.5) * -14;
+        const ty = (e.clientY / window.innerHeight - 0.5) * -10;
+        if (wrap) {
+          wrap.style.setProperty("--wx", tx.toFixed(1) + "px");
+          wrap.style.setProperty("--wy", ty.toFixed(1) + "px");
+        }
+        document.querySelectorAll(".obs-wing").forEach((el) => {
+          el.style.setProperty("--wx", tx.toFixed(1) + "px");
+          el.style.setProperty("--wy", ty.toFixed(1) + "px");
+        });
+      }, { passive: true });
+    }
+  })();
+
+  // Live subtle floating ember/data particles (60fps lightweight canvas)
+  (function initObsParticles(){
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cv = document.getElementById("obsParticles");
+    if (!cv || !cv.getContext) return;
+    const ctx = cv.getContext("2d");
+    let w = 0, h = 0;
+    const resize = () => { w = cv.width = window.innerWidth; h = cv.height = window.innerHeight; };
+    resize();
+    window.addEventListener("resize", resize);
+    const colors = ["rgba(244,63,94,.55)", "rgba(16,185,129,.5)", "rgba(245,158,11,.45)", "rgba(129,140,248,.42)"];
+    const count = window.innerWidth < 680 ? 18 : 34;
+    const pts = Array.from({ length: count }, () => ({
+      x: Math.random() * (w || 400),
+      y: Math.random() * (h || 800),
+      r: 0.9 + Math.random() * 1.9,
+      vy: -(0.18 + Math.random() * 0.42),
+      vx: (Math.random() - 0.5) * 0.25,
+      c: colors[Math.floor(Math.random() * colors.length)],
+    }));
+    function loop(){
+      ctx.clearRect(0, 0, w, h);
+      for (const p of pts) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+        if (p.x < -10) p.x = w + 10;
+        if (p.x > w + 10) p.x = -10;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.c;
+        ctx.fill();
+      }
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+  })();
+
+  // Smooth spring count-up on KPI numeric totals
+  function animateKpiNumbers(){
+    document.querySelectorAll(".card b, .card .val").forEach((el) => {
+      if (el.dataset.counted === "1") return;
+      const raw = (el.textContent || "").trim();
+      const m = raw.match(/^([+\-]?)\s*([\d,]+(?:\.\d+)?)\s*(฿|บาท|รายการ)?$/);
+      if (!m) return;
+      const sign = m[1] || "";
+      const target = Number(m[2].replace(/,/g, ""));
+      const unit = m[3] ? " " + m[3] : "";
+      if (!Number.isFinite(target) || target === 0) return;
+      el.dataset.counted = "1";
+      const start = performance.now();
+      const dur = 700;
+      const hasDec = m[2].includes(".");
+      function tick(now){
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        const cur = target * eased;
+        const formatted = hasDec
+          ? cur.toLocaleString("th-TH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+          : Math.round(cur).toLocaleString("th-TH");
+        el.textContent = `${sign}${formatted}${unit}`;
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = raw;
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
   function renderAll(){
     renderStats();
     renderDonut();
@@ -2021,6 +2432,7 @@
     renderInstallments();
     renderDebts();
     renderNotes();
+    setTimeout(animateKpiNumbers, 60);
   }
 
   async function callApi(payload){
