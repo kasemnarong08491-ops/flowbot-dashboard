@@ -1,4 +1,4 @@
-const CACHE_NAME = 'flowbot-pwa-v13';
+const CACHE_NAME = 'flowbot-pwa-v14';
 const STATIC_ASSETS = ['./manifest.json', './icon-192.png', './icon-512.png', './hero-warrior.jpg', './hero-left.jpg', './hero-shadow.jpg', './hero-ice.jpg', './hero-pink.jpg'];
 
 self.addEventListener('install', (event) => {

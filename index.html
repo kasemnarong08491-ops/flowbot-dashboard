@@ -561,6 +561,37 @@
       transition:background-color .35s ease, color .25s ease, border-color .25s ease, box-shadow .35s ease;
     }
 
+
+    /* v14 Transparent Header (No Black Bar Chops on Side-Rail Characters) */
+    body.dark .top{
+      background:transparent!important;
+      border-bottom:none!important;
+      box-shadow:none!important;
+      backdrop-filter:none!important;
+      -webkit-backdrop-filter:none!important;
+      padding-bottom:14px;
+    }
+    body.dark .obs-wing-left img{object-position:50% 8%!important}
+    body.dark .obs-wing-right img{object-position:80% 6%!important}
+    body.dark .obs-wing{z-index:-1}
+    body.dark .obs-wing-left .obs-wing-glow{
+      background:
+        linear-gradient(180deg,rgba(6,8,13,.12) 0%,transparent 18%,transparent 80%,rgba(6,8,13,.65) 100%),
+        radial-gradient(ellipse at 35% 38%,rgba(244,63,94,.18) 0%,transparent 65%)!important;
+    }
+    body.dark .obs-wing-right .obs-wing-glow{
+      background:
+        linear-gradient(180deg,rgba(6,8,13,.12) 0%,transparent 18%,transparent 80%,rgba(6,8,13,.65) 100%),
+        radial-gradient(ellipse at 65% 38%,rgba(99,102,241,.20) 0%,transparent 65%)!important;
+    }
+    /* Make top cards slightly frosted dark so numbers pop cleanly over open background */
+    body.dark .top .card{
+      background:rgba(12,17,29,.78)!important;
+    }
+    /* Hide unused squad avatars css */
+    .squad-avatars{display:none!important}
+    body.dark .brand-pill{background:rgba(30,41,59,.88)!important;color:#E2E8F0!important;border-color:rgba(129,140,248,.4)!important}
+
     @media (prefers-reduced-motion:reduce){
       .obs-wing-left img,.obs-wing-right img{animation:none!important}
     }
@@ -585,11 +616,11 @@
 <div class="top"><div class="wrap">
   <div class="header-row">
     <div>
-      <div class="squad-row"><div class="squad-avatars" aria-hidden="true"><img src="./hero-shadow.jpg" alt="" onerror="this.style.display='none'" /><img src="./hero-left.jpg" alt="" onerror="this.style.display='none'" /><img src="./hero-warrior.jpg" alt="" onerror="this.style.display='none'" /><img src="./hero-ice.jpg" alt="" onerror="this.style.display='none'" /><img src="./hero-pink.jpg" alt="" onerror="this.style.display='none'" /></div><span style="font-size:11.5px;color:#4F46E5;background:#FFFFFF;border:1px solid #C7D2FE;padding:4px 10px;border-radius:99px;font-weight:700;display:inline-block">✨ Flow bot • Command Center</span></div>
+      <span class="brand-pill" style="font-size:11.5px;color:#4F46E5;background:#FFFFFF;border:1px solid #C7D2FE;padding:4px 10px;border-radius:99px;font-weight:700;display:inline-block">✨ Flow bot • Command Center</span>
       <h1 id="pageTitle" style="margin:6px 0 0;font-size:24px">กำลังโหลดข้อมูล...</h1>
     </div>
     <div class="hdr-actions">
-      <span class="pill" id="expiryPill">กำลังเชื่อมต่อ...</span>
+      <span class="pill" id="expiryPill" title="อายุลิงก์เข้ารหัสเพื่อความปลอดภัย — ครบ 30 วันแค่พิมพ์ขอลิงก์ใหม่ใน LINE บอทได้เลย ข้อมูลไม่หายครับ">กำลังเชื่อมต่อ...</span>
       <a class="btn btn-theme" id="reportBtn" href="?mode=report" target="_blank" rel="noopener">📄 รายงาน</a>
       <a class="btn btn-theme" id="manualBtn" href="?mode=manual" target="_blank" rel="noopener">📖 คู่มือ</a>
       <button type="button" class="btn btn-theme" id="btnTheme">🌙 โหมดมืด</button>
