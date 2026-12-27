@@ -789,6 +789,69 @@
       .tab-btn{font-size:11.5px!important;padding:7px 11px!important}
     }
 
+
+    /* v18 Complete Polish Bundle */
+    body{font-family:'Anuphan','Noto Sans Thai',system-ui,-apple-system,sans-serif!important}
+    .card b,#statNet,#statInc,#statExp,#statBudget,#statSpendable,.leg-row b{font-variant-numeric:tabular-nums}
+    #expiryPill{display:none!important}
+
+    /* Compact 1-line greeting + HP badge */
+    .greet-bar{
+      margin-top:4px;font-size:12px;font-weight:500;color:var(--muted);
+      display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:18px;
+    }
+    .hp-badge{
+      display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:99px;
+      font-size:11px;font-weight:700;letter-spacing:.1px;
+    }
+    .hp-ok{background:rgba(16,185,129,.14);color:#059669;border:1px solid rgba(16,185,129,.32)}
+    .hp-mid{background:rgba(245,158,11,.14);color:#B45309;border:1px solid rgba(245,158,11,.32)}
+    .hp-low{background:rgba(244,63,94,.14);color:#BE123C;border:1px solid rgba(244,63,94,.32)}
+    body.dark .hp-ok{color:#34D399}
+    body.dark .hp-mid{color:#FBBF24}
+    body.dark .hp-low{color:#FB7185}
+
+    /* Loading shimmer on title while fetching */
+    @keyframes txtShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+    .loading-shimmer-text{
+      background:linear-gradient(90deg,var(--muted) 25%,rgba(129,140,248,.65) 50%,var(--muted) 75%);
+      background-size:200% 100%;
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      animation:txtShimmer 1.6s linear infinite;
+    }
+
+    /* Elemental subtle borders matching each character on cards */
+    .charts-grid .panel:nth-child(1){border-top:2px solid rgba(16,185,129,.45)!important}
+    .charts-grid .panel:nth-child(2){border-top:2px solid rgba(244,114,182,.50)!important}
+    #trendPanel{border-top:2px solid rgba(245,158,11,.48)!important}
+    #tab-tx .panel{border-top:2px solid rgba(99,102,241,.48)!important}
+    #tab-bills .panel,#tab-inst .panel,#tab-debts .panel{border-top:2px solid rgba(167,139,250,.50)!important}
+    body.dark .charts-grid .panel:nth-child(1){border-top-color:rgba(34,211,238,.50)!important}
+    body.dark .charts-grid .panel:nth-child(2){border-top-color:rgba(244,63,94,.52)!important}
+    body.dark #trendPanel{border-top-color:rgba(167,139,250,.55)!important}
+    body.dark #tab-bills .panel,body.dark #tab-inst .panel,body.dark #tab-debts .panel{border-top-color:rgba(236,72,153,.55)!important}
+
+    /* Category MoM delta pill in Donut legend */
+    .cat-delta{
+      font-size:10px;font-weight:700;padding:1px 5px;border-radius:99px;margin-left:5px;white-space:nowrap;
+    }
+    .cd-up{background:rgba(244,63,94,.14);color:#E11D48}
+    .cd-down{background:rgba(16,185,129,.14);color:#059669}
+    .cd-new{background:rgba(99,102,241,.14);color:#4F46E5}
+    body.dark .cd-up{color:#FB7185}
+    body.dark .cd-down{color:#34D399}
+    body.dark .cd-new{color:#A5B4FC}
+
+    /* Compact custom date range pickers */
+    .date-pick-row{display:inline-flex;align-items:center;gap:4px;flex-wrap:nowrap}
+    .date-pick-row input[type="date"]{
+      font-size:11.5px;padding:5px 7px;border-radius:8px;
+      border:1px solid var(--card-border);background:var(--card);color:var(--text);
+      font-family:inherit;max-width:128px;
+    }
+    /* Show gentle petal canvas in light mode too! */
+    body:not(.dark) #obsParticles{display:block!important;opacity:.75!important}
+
     @media (prefers-reduced-motion:reduce){
       .obs-wing-left img,.obs-wing-right img{animation:none!important}
     }
@@ -803,6 +866,9 @@
       .card:hover,.cal-cell:hover,.donut-box:hover svg{transform:none!important}
     }
   </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 <div class="obs-bg" aria-hidden="true"><div class="obs-warrior-wrap" id="obsWarriorWrap"><img class="obs-warrior-img" src="./hero-warrior.jpg" alt="" loading="eager" decoding="async" onerror="this.parentElement.style.display='none'" /><div class="obs-warrior-scrim"></div></div><div class="obs-carbon"></div><div class="obs-orb o1"></div><div class="obs-orb o2"></div><div class="obs-orb o3"></div><div class="obs-beam"></div></div>
@@ -816,7 +882,8 @@
   <div class="header-row">
     <div>
       <span class="brand-pill" style="font-size:11.5px;color:#4F46E5;background:#FFFFFF;border:1px solid #C7D2FE;padding:4px 10px;border-radius:99px;font-weight:700;display:inline-block">✨ Flow bot • Command Center</span>
-      <h1 id="pageTitle" style="margin:6px 0 0;font-size:24px">กำลังโหลดข้อมูล...</h1>
+      <h1 id="pageTitle" class="loading-shimmer-text" style="margin:6px 0 0;font-size:24px">กำลังโหลดข้อมูล...</h1>
+      <div id="greetBar" class="greet-bar"></div>
     </div>
     <div class="hdr-actions">
       <span class="pill" id="expiryPill" title="อายุลิงก์เข้ารหัสเพื่อความปลอดภัย — ครบ 30 วันแค่พิมพ์ขอลิงก์ใหม่ใน LINE บอทได้เลย ข้อมูลไม่หายครับ">กำลังเชื่อมต่อ...</span>
@@ -938,7 +1005,9 @@
         <div class="filters">
           <input id="searchInput" type="search" placeholder="ค้นหารายการ..." style="min-width:160px">
           <select id="typeFilter"><option value="all">ทั้งหมด</option><option value="expense">เฉพาะรายจ่าย</option><option value="income">เฉพาะรายรับ</option></select>
+          <select id="catFilter"><option value="">ทุกหมวด</option></select>
           <select id="tagFilter"><option value="">ทุก #แท็ก</option></select>
+          <div class="date-pick-row"><input type="date" id="dateFrom" title="ตั้งแต่วันที่"><span style="font-size:11px;color:var(--muted)">–</span><input type="date" id="dateTo" title="ถึงวันที่"><button type="button" class="mini-nav-btn" id="clearDateBtn" title="ล้างวันที่" style="display:none">✕</button></div>
           <div class="seg" id="dateRangeSeg">
             <button type="button" data-range="all" class="active">ทั้งเดือน</button>
             <button type="button" data-range="today">วันนี้</button>
@@ -1542,6 +1611,10 @@
   const searchInput = document.getElementById("searchInput");
   const typeFilter = document.getElementById("typeFilter");
   const tagFilter = document.getElementById("tagFilter");
+  const catFilter = document.getElementById("catFilter");
+  const dateFrom = document.getElementById("dateFrom");
+  const dateTo = document.getElementById("dateTo");
+  const clearDateBtn = document.getElementById("clearDateBtn");
   const chkAll = document.getElementById("chkAll");
   const btnTheme = document.getElementById("btnTheme");
 
@@ -1783,10 +1856,33 @@
       return seg;
     }).join("");
     box.innerHTML = `<svg viewBox="0 0 42 42" width="154" height="154">${circles}</svg><div class="donut-center"><small>${kind === "expense" ? "รายจ่ายรวม" : "รายรับรวม"}</small><b>${fmt(total)} ฿</b></div>`;
+    const prevYM = shiftYM(y, m, -1);
+    const prevRows = (state.monthCache && state.monthCache[ymKey(prevYM.y, prevYM.m)]) || [];
+    const prevMap = {};
+    for (const pr of prevRows) {
+      if (pr.type !== kind) continue;
+      const pk = String(pr.category || "ทั่วไป");
+      prevMap[pk] = (prevMap[pk] || 0) + Number(pr.amount || 0);
+    }
+    const hasPrevData = prevRows.length > 0;
     leg.innerHTML = top.map(([name, val], idx) => {
       const pct = Math.round((val / total) * 100);
       const color = COLORS[idx % COLORS.length];
-      return `<div class="leg-row"><span class="leg-left"><i class="leg-dot" style="background:${color}"></i><span class="leg-name">${esc(name)}</span></span><b>${fmt(val)} ฿ (${pct}%)</b></div>`;
+      let deltaHtml = "";
+      if (hasPrevData) {
+        const pv = prevMap[name] || 0;
+        if (pv === 0) {
+          deltaHtml = `<span class="cat-delta cd-new">ใหม่</span>`;
+        } else {
+          const diffPct = Math.round(((val - pv) / pv) * 100);
+          if (diffPct !== 0) {
+            const up = diffPct > 0;
+            const cls = kind === "expense" ? (up ? "cd-up" : "cd-down") : (up ? "cd-down" : "cd-up");
+            deltaHtml = `<span class="cat-delta ${cls}">${up ? "▲ +" : "▼ "}${diffPct}%</span>`;
+          }
+        }
+      }
+      return `<div class="leg-row"><span class="leg-left"><i class="leg-dot" style="background:${color}"></i><span class="leg-name">${esc(name)}</span>${deltaHtml}</span><b>${fmt(val)} ฿ (${pct}%)</b></div>`;
     }).join("");
   }
 
@@ -2069,17 +2165,43 @@
     document.getElementById("bulkText").textContent = `เลือกไว้ ${n} รายการ`;
   }
 
+  function populateCatFilter(){
+    if (!catFilter) return;
+    const prev = catFilter.value;
+    const cats = new Set();
+    for (const r of state.rows) {
+      const c = String(r.category || "").trim();
+      if (c) cats.add(c);
+    }
+    const opts = [`<option value="">ทุกหมวด</option>`];
+    Array.from(cats).sort((a, b) => a.localeCompare(b, "th")).forEach((c) => {
+      opts.push(`<option value="${esc(c)}" ${c === prev ? "selected" : ""}>${esc(c)}</option>`);
+    });
+    catFilter.innerHTML = opts.join("");
+  }
+
   function renderTable(){
     populateTagFilter();
+    populateCatFilter();
     const q = (searchInput.value || "").trim().toLowerCase();
     const tf = typeFilter.value;
     const tg = tagFilter.value;
+    const cf = catFilter ? catFilter.value : "";
+    const df = dateFrom && dateFrom.value ? dateFrom.value : "";
+    const dt = dateTo && dateTo.value ? dateTo.value : "";
+    if (clearDateBtn) clearDateBtn.style.display = (df || dt) ? "inline-flex" : "none";
     const now = nowBkkInfo();
     const list = state.rows.filter((r) => {
       if (tf !== "all" && r.type !== tf) return false;
+      if (cf && String(r.category || "").trim() !== cf) return false;
       if (tg && !extractTags(r.raw_text).includes(tg)) return false;
       if (q && !(String(r.category || "") + " " + String(r.raw_text || "")).toLowerCase().includes(q)) return false;
-      if (state.selectedDay !== null) {
+      if (df || dt) {
+        const info = toBkkDayInfo(r.created_at);
+        const dKey = `${info.y}-${String(info.m).padStart(2, "0")}-${String(info.day).padStart(2, "0")}`;
+        if (df && dKey < df) return false;
+        if (dt && dKey > dt) return false;
+      } else if (state.selectedDay !== null) {
         const info = toBkkDayInfo(r.created_at);
         if (info.y !== y || info.m !== m || info.day !== state.selectedDay) return false;
       } else if (state.dateRange !== "all") {
@@ -2107,7 +2229,7 @@
       updateBulkBar();
       return;
     }
-    const isFiltering = Boolean(q || tf !== "all" || tg || state.selectedDay !== null || state.dateRange !== "all");
+    const isFiltering = Boolean(q || tf !== "all" || cf || tg || df || dt || state.selectedDay !== null || state.dateRange !== "all");
     const limit = isFiltering ? list.length : Math.max(20, state.txLimit || 20);
     const shown = list.slice(0, limit);
     const remCount = Math.max(0, list.length - shown.length);
@@ -2584,7 +2706,7 @@
     }
   })();
 
-  // Live subtle floating ember/data particles (60fps lightweight canvas)
+  // v18 Dual-World Ambient Canvas (Light: drifting sakura/mint petals, Dark: rising crimson/violet embers)
   (function initObsParticles(){
     if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const cv = document.getElementById("obsParticles");
@@ -2594,33 +2716,98 @@
     const resize = () => { w = cv.width = window.innerWidth; h = cv.height = window.innerHeight; };
     resize();
     window.addEventListener("resize", resize);
-    const colors = ["rgba(244,63,94,.55)", "rgba(16,185,129,.5)", "rgba(245,158,11,.45)", "rgba(129,140,248,.42)"];
-    const count = window.innerWidth < 680 ? 18 : 34;
+    const count = window.innerWidth < 680 ? 11 : 20;
     const pts = Array.from({ length: count }, () => ({
       x: Math.random() * (w || 400),
       y: Math.random() * (h || 800),
-      r: 0.9 + Math.random() * 1.9,
-      vy: -(0.18 + Math.random() * 0.42),
-      vx: (Math.random() - 0.5) * 0.25,
-      c: colors[Math.floor(Math.random() * colors.length)],
+      s: 3 + Math.random() * 4.5,
+      vy: 0.35 + Math.random() * 0.55,
+      vx: (Math.random() - 0.5) * 0.45,
+      rot: Math.random() * Math.PI * 2,
+      vrot: (Math.random() - 0.5) * 0.025,
+      tint: Math.floor(Math.random() * 3),
     }));
+    const lightCols = ["rgba(244,114,182,.42)", "rgba(110,231,183,.40)", "rgba(167,139,250,.36)"];
+    const darkCols = ["rgba(244,63,94,.52)", "rgba(167,139,250,.48)", "rgba(245,158,11,.42)"];
     function loop(){
       ctx.clearRect(0, 0, w, h);
+      const isDark = document.body.classList.contains("dark");
       for (const p of pts) {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-        if (p.x < -10) p.x = w + 10;
-        if (p.x > w + 10) p.x = -10;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.c;
-        ctx.fill();
+        p.x += p.vx + Math.sin(p.rot) * 0.2;
+        p.y += isDark ? -p.vy * 0.72 : p.vy;
+        p.rot += p.vrot;
+        if (p.y > h + 16) { p.y = -12; p.x = Math.random() * w; }
+        if (p.y < -16) { p.y = h + 12; p.x = Math.random() * w; }
+        if (p.x < -16) p.x = w + 12;
+        if (p.x > w + 16) p.x = -12;
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        if (isDark) {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.s * 0.32, 0, Math.PI * 2);
+          ctx.fillStyle = darkCols[p.tint];
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.s * 0.9, p.s * 0.45, 0, 0, Math.PI * 2);
+          ctx.fillStyle = lightCols[p.tint];
+          ctx.fill();
+        }
+        ctx.restore();
       }
       requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
   })();
+
+  // v18 Greeting Bar + HP Budget Pill + Loading Shimmer Remover + Prev-Month Category Fetch
+  function updateGreetBarV18(){
+    const pt = document.getElementById("pageTitle");
+    if (pt && pt.textContent && !pt.textContent.includes("กำลังโหลด")) {
+      pt.classList.remove("loading-shimmer-text");
+    }
+    const gb = document.getElementById("greetBar");
+    if (!gb) return;
+    const hr = new Date(Date.now() + 7 * 3600 * 1000).getUTCHours();
+    const greet = hr < 11 ? "☀️ สวัสดีตอนเช้า" : hr < 16 ? "🌤️ สวัสดีตอนบ่าย" : hr < 19 ? "🌇 สวัสดีตอนเย็น" : "🌙 ดึกแล้วนะ";
+    const now = nowBkkInfo();
+    const todayExp = (state.rows || []).filter((r) => {
+      if (r.type !== "expense") return false;
+      const i = toBkkDayInfo(r.created_at);
+      return i.y === now.y && i.m === now.m && i.day === now.day;
+    }).reduce((s, r) => s + Number(r.amount || 0), 0);
+    const inc = (state.rows || []).filter((r) => r.type === "income").reduce((s, r) => s + Number(r.amount || 0), 0);
+    const exp = (state.rows || []).filter((r) => r.type === "expense").reduce((s, r) => s + Number(r.amount || 0), 0);
+    const totalPool = Math.max(1, Number(state.budget || 0) + Number(state.carryOver || 0) + inc);
+    const hpPct = Math.max(0, Math.min(100, Math.round(((totalPool - exp) / totalPool) * 100)));
+    const hpCls = hpPct >= 45 ? "hp-ok" : hpPct >= 20 ? "hp-mid" : "hp-low";
+    const hpEmoji = hpPct >= 45 ? "🟢" : hpPct >= 20 ? "🟡" : "🔴";
+    gb.innerHTML = `<span>${greet} · วันนี้ใช้ไป ${fmt(todayExp)} ฿</span><span class="hp-badge ${hpCls}">${hpEmoji} HP เงินเหลือ ${hpPct}%</span>`;
+  }
+  const _origTimerV18 = setInterval(() => {
+    if (state && Array.isArray(state.rows) && state.rows.length) {
+      updateGreetBarV18();
+      // Fetch previous month once quietly for Category MoM delta pills
+      if (!window._prevCatFetchedV18) {
+        window._prevCatFetchedV18 = true;
+        const p = shiftYM(y, m, -1);
+        const pk = ymKey(p.y, p.m);
+        if (!state.monthCache[pk]) {
+          fetch(apiUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "get_month_data", target_y: p.y, target_m: p.m }),
+          })
+            .then((r) => r.json())
+            .then((d) => { if (d && d.ok && Array.isArray(d.rows)) { state.monthCache[pk] = d.rows; renderDonut(); } })
+            .catch(() => {});
+        }
+      }
+      clearInterval(_origTimerV18);
+    }
+  }, 500);
+  setTimeout(updateGreetBarV18, 1200);
 
   // Smooth spring count-up on KPI numeric totals
   function animateKpiNumbers(){
@@ -3086,6 +3273,10 @@
   searchInput.oninput = renderTable;
   typeFilter.onchange = renderTable;
   tagFilter.onchange = renderTable;
+  if (catFilter) catFilter.onchange = renderTable;
+  if (dateFrom) dateFrom.onchange = () => { state.selectedDay = null; renderTable(); };
+  if (dateTo) dateTo.onchange = () => { state.selectedDay = null; renderTable(); };
+  if (clearDateBtn) clearDateBtn.onclick = () => { if (dateFrom) dateFrom.value = ""; if (dateTo) dateTo.value = ""; renderTable(); };
   updateExpiry();
   setInterval(updateExpiry, 30000);
   loadInitial();
