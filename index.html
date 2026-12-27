@@ -857,6 +857,10 @@
     .cal-nav{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;max-width:100%}
     .panel-char .chart-head{flex-wrap:wrap;gap:6px}
 
+
+    /* v21 Avg Daily KPI Card color */
+    body.dark #statAvgDaily{color:#38BDF8!important}
+
     @media (prefers-reduced-motion:reduce){
       .obs-wing-left img,.obs-wing-right img{animation:none!important}
     }
@@ -903,10 +907,11 @@
   <div class="grid">
     <div class="card"><small>ใช้ได้จริง (หักออม+ค้างจ่าย)</small><b id="statSpendable" style="color:#4F46E5">0 ฿</b><span class="sub-note" id="statSpendableNote">-</span></div>
     <div class="card"><small>คงเหลือสุทธิ</small><b id="statNet">0 ฿</b><span class="sub-note" id="statDebtAdj"></span></div>
-    <div class="card"><small>เงินต้น</small><b id="statBudget">0 ฿</b><button class="mini-btn" id="btnEditBudget">✏️ แก้เงินต้น</button></div>
+    <div class="card" style="display:none"><small>เงินต้น</small><b id="statBudget">0 ฿</b></div>
     <div class="card"><small>รายรับเพิ่ม</small><b id="statInc" style="color:#059669">+0 ฿</b><span class="mom-pill mom-flat" id="momInc">-</span></div>
     <div class="card"><small>รายจ่ายรวม</small><b id="statExp" style="color:#E11D48">-0 ฿</b><span class="mom-pill mom-flat" id="momExp">-</span></div>
     <div class="card"><small>จำนวนรายการ</small><b id="statCount">0 รายการ</b><span class="sub-note" id="statBurnNote">-</span></div>
+    <div class="card" id="avgDailyCard"><small>เฉลี่ยใช้จริง/วัน</small><b id="statAvgDaily" style="color:#0284C7">0 ฿/วัน</b><span class="sub-note" id="statAvgMonthNote">ยอดเดือนนี้</span></div>
     <div class="card ring-card">
       <svg class="ring-svg" viewBox="0 0 44 44">
         <circle class="ring-bg" cx="22" cy="22" r="18"></circle>
@@ -2773,6 +2778,8 @@
   })();
 
 
+  document.addEventListener("click", (e) => { const b = e.target && e.target.closest && e.target.closest("#btnEditBudget"); if (b) { const bm = document.getElementById("budgetModal"); const bi = document.getElementById("budgetInput"); if (bi) bi.value = state.budget || 0; if (bm) bm.classList.add("open"); } });
+
   // v20 Built-in PNG Monthly Summary Card Exporter (zero external deps, instant on PC & mobile)
   (function initSummaryPngExporter(){
     const btn = document.getElementById("btnSaveSummaryPng");
@@ -2957,7 +2964,12 @@
     const isCurrentMonth = (y === now.y && m === now.m);
     const daysElapsed = isCurrentMonth ? Math.max(1, now.day) : Math.max(1, new Date(y, m, 0).getDate());
     const avgDailyExp = exp / daysElapsed;
-    gb.innerHTML = `<span>${greet} · วันนี้ใช้ไป <b>${fmt(todayExp)} ฿</b> · เฉลี่ยใช้จริงวันละ <b>${fmt(Math.round(avgDailyExp))} ฿</b></span>`;
+    const avgEl = document.getElementById("statAvgDaily");
+    const avgNote = document.getElementById("statAvgMonthNote");
+    const TH_MS = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+    if (avgEl) avgEl.textContent = fmt(Math.round(avgDailyExp)) + " ฿/วัน";
+    if (avgNote) avgNote.textContent = `ยอดเดือน ${TH_MS[(m - 1 + 12) % 12]} (${daysElapsed} วัน)`;
+    gb.innerHTML = `<span>${greet} · วันนี้ใช้ไป <b>${fmt(todayExp)} ฿</b></span> <button type="button" class="mini-btn" id="btnEditBudget" style="padding:2px 8px;font-size:11px;margin-left:4px">✏️ แก้เงินต้น</button>`;
   }
   const _origTimerV18 = setInterval(() => {
     if (state && Array.isArray(state.rows) && state.rows.length) {
@@ -3164,7 +3176,7 @@
   };
 
   const budgetModal = document.getElementById("budgetModal");
-  document.getElementById("btnEditBudget").onclick = () => {
+  const _oldBtnB = document.getElementById("btnEditBudget"); if (_oldBtnB) _oldBtnB.onclick = () => {
     document.getElementById("budgetInput").value = state.budget || 0;
     budgetModal.classList.add("open");
   };
