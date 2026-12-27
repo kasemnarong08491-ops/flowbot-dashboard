@@ -1,5 +1,5 @@
-const CACHE_NAME = 'flowbot-pwa-v14';
-const STATIC_ASSETS = ['./manifest.json', './icon-192.png', './icon-512.png', './hero-warrior.jpg', './hero-left.jpg', './hero-shadow.jpg', './hero-ice.jpg', './hero-pink.jpg'];
+const CACHE_NAME = 'flowbot-pwa-v16';
+const STATIC_ASSETS = ['./manifest.json', './icon-192.png', './icon-512.png', './hero-warrior.jpg', './hero-left.jpg', './hero-shadow.jpg', './hero-ice.jpg', './hero-pink.jpg', './light-pink.jpg', './light-tech.jpg', './light-mint.jpg', './light-gold.jpg', './light-lavender.jpg'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(

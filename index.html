@@ -592,6 +592,131 @@
     .squad-avatars{display:none!important}
     body.dark .brand-pill{background:rgba(30,41,59,.88)!important;color:#E2E8F0!important;border-color:rgba(129,140,248,.4)!important}
 
+
+    /* v15 Theme Cute Minimal Dark (clean slate + single adorable mascot) */
+    .cute-mascot-wrap{
+      display:none;
+      position:fixed;
+      right:22px;bottom:18px;
+      width:146px;height:146px;
+      border-radius:999px;
+      overflow:hidden;
+      z-index:20;
+      pointer-events:none;
+      border:2px solid rgba(167,139,250,.48);
+      box-shadow:0 12px 30px rgba(0,0,0,.38),0 0 22px rgba(167,139,250,.22);
+      animation:cuteBob 4.2s ease-in-out infinite;
+    }
+    .cute-mascot-wrap img{
+      width:100%;height:100%;object-fit:cover;object-position:50% 42%;
+    }
+    @keyframes cuteBob{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-8px)}
+    }
+    body.theme-cute .cute-mascot-wrap{display:block}
+    @media (max-width:680px){
+      .cute-mascot-wrap{width:84px;height:84px;right:12px;bottom:12px;opacity:.92}
+    }
+    body.theme-cute .obs-warrior-wrap,
+    body.theme-cute .obs-wing,
+    body.theme-cute .squad-avatars,
+    body.theme-cute .pchar-bg,
+    body.theme-cute .obs-beam,
+    body.theme-cute .obs-carbon,
+    body.theme-cute #obsParticles{
+      display:none!important;
+    }
+    body.theme-cute .obs-bg{
+      background:radial-gradient(ellipse at 50% 0%,#1E293B 0%,#0F172A 72%)!important;
+    }
+    body.theme-cute .obs-orb.o1{background:radial-gradient(circle,rgba(129,140,248,.18) 0%,transparent 70%)!important}
+    body.theme-cute .obs-orb.o2{background:radial-gradient(circle,rgba(244,114,182,.14) 0%,transparent 70%)!important}
+    body.theme-cute .obs-orb.o3{display:none!important}
+    body.theme-cute .top{
+      background:transparent!important;border-bottom:none!important;box-shadow:none!important;
+    }
+    body.theme-cute .panel,
+    body.theme-cute .card{
+      background:rgba(30,41,59,.86)!important;
+      border:1px solid rgba(148,163,184,.18)!important;
+      box-shadow:0 8px 24px rgba(15,23,42,.28)!important;
+      backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    }
+    body.theme-cute .brand-pill{
+      background:rgba(30,41,59,.92)!important;color:#C4B5FD!important;border-color:rgba(167,139,250,.38)!important;
+    }
+    body.theme-cute .tabs .tab-btn.active{
+      background:linear-gradient(135deg,#6366F1,#A855F7)!important;
+      box-shadow:0 6px 16px rgba(129,140,248,.32)!important;
+    }
+    body.theme-cute .bar-inc,body.theme-cute .bar-exp{box-shadow:none!important}
+    body.theme-cute .card::after{display:none!important}
+
+
+    /* v16 Dual-World 2-Theme: Light 5 Clean Pastel <-> Dark 5 Fierce Obsidian */
+    body:not(.dark) .img-dark{display:none!important}
+    body.dark .img-light{display:none!important}
+    .cute-mascot-wrap{display:none!important}
+
+    /* Light Mode: Show 5 Clean Pastel Side Wings + Corner Accents, Transparent Header (Full Heads!) */
+    body:not(.dark) .obs-bg{
+      background:linear-gradient(180deg,#FAF9F7 0%,#F4F6FA 100%)!important;
+    }
+    body:not(.dark) .top{
+      background:transparent!important;
+      border-bottom:none!important;
+      box-shadow:none!important;
+      backdrop-filter:none!important;
+      -webkit-backdrop-filter:none!important;
+      padding-bottom:14px;
+    }
+    body:not(.dark) .obs-wing{
+      display:none;
+    }
+    @media (min-width:1380px){
+      body:not(.dark) .obs-wing{
+        display:block!important;
+        opacity:1!important;
+        z-index:-1;
+      }
+    }
+    body:not(.dark) .obs-wing img.img-light{
+      opacity:.96!important;
+      filter:contrast(1.01) saturate(1.04)!important;
+    }
+    body:not(.dark) .obs-wing-left img.img-light{object-position:50% 8%!important}
+    body:not(.dark) .obs-wing-right img.img-light{object-position:50% 10%!important}
+    body:not(.dark) .obs-wing-left .obs-wing-glow{
+      background:
+        linear-gradient(180deg,rgba(250,249,247,.04) 0%,transparent 16%,transparent 82%,rgba(244,246,250,.55) 100%)!important;
+    }
+    body:not(.dark) .obs-wing-right .obs-wing-glow{
+      background:
+        linear-gradient(180deg,rgba(250,249,247,.04) 0%,transparent 16%,transparent 82%,rgba(244,246,250,.55) 100%)!important;
+    }
+    body:not(.dark) .pchar-bg.img-light{
+      display:block!important;
+      opacity:.34!important;
+      filter:contrast(1.02) saturate(1.08)!important;
+    }
+    body:not(.dark) .panel-char:hover .pchar-bg.img-light{
+      opacity:.48!important;
+    }
+    body:not(.dark) .panel,
+    body:not(.dark) .card{
+      background:rgba(255,255,255,.88)!important;
+      backdrop-filter:blur(10px)!important;
+      -webkit-backdrop-filter:blur(10px)!important;
+      border-color:rgba(203,213,225,.65)!important;
+    }
+    body:not(.dark) .brand-pill{
+      background:rgba(255,255,255,.92)!important;
+      color:#4F46E5!important;
+      border-color:#C7D2FE!important;
+    }
+    body:not(.dark) .obs-warrior-wrap{display:none!important}
+
     @media (prefers-reduced-motion:reduce){
       .obs-wing-left img,.obs-wing-right img{animation:none!important}
     }
@@ -610,8 +735,9 @@
 <body>
 <div class="obs-bg" aria-hidden="true"><div class="obs-warrior-wrap" id="obsWarriorWrap"><img class="obs-warrior-img" src="./hero-warrior.jpg" alt="" loading="eager" decoding="async" onerror="this.parentElement.style.display='none'" /><div class="obs-warrior-scrim"></div></div><div class="obs-carbon"></div><div class="obs-orb o1"></div><div class="obs-orb o2"></div><div class="obs-orb o3"></div><div class="obs-beam"></div></div>
 <canvas id="obsParticles" aria-hidden="true"></canvas>
-<div class="obs-wing obs-wing-left" aria-hidden="true"><img src="./hero-left.jpg" alt="" loading="eager" decoding="async" onerror="this.parentElement.style.display='none'" /><div class="obs-wing-glow"></div></div>
-<div class="obs-wing obs-wing-right" aria-hidden="true"><img src="./hero-warrior.jpg" alt="" loading="eager" decoding="async" onerror="this.parentElement.style.display='none'" /><div class="obs-wing-glow"></div></div>
+
+<div class="obs-wing obs-wing-left" aria-hidden="true"><img class="img-dark" src="./hero-left.jpg" alt="" loading="eager" decoding="async" onerror="this.style.display='none'" /><img class="img-light" src="./light-pink.jpg" alt="" loading="eager" decoding="async" onerror="this.style.display='none'" /><div class="obs-wing-glow"></div></div>
+<div class="obs-wing obs-wing-right" aria-hidden="true"><img class="img-dark" src="./hero-warrior.jpg" alt="" loading="eager" decoding="async" onerror="this.style.display='none'" /><img class="img-light" src="./light-tech.jpg" alt="" loading="eager" decoding="async" onerror="this.style.display='none'" /><div class="obs-wing-glow"></div></div>
 
 <div class="top"><div class="wrap">
   <div class="header-row">
@@ -652,7 +778,7 @@
 <div class="wrap">
   <div class="charts-grid">
     <div class="panel panel-char" style="margin:0">
-      <img class="pchar-bg pchar-ice" src="./hero-ice.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" />
+      <img class="pchar-bg pchar-ice img-dark" src="./hero-ice.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" /><img class="pchar-bg pchar-ice img-light" src="./light-mint.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" />
       <div class="chart-head">
         <b style="font-size:14.5px">🍩 สัดส่วนแยกหมวด</b>
         <div class="seg" id="donutToggle">
@@ -666,7 +792,7 @@
       </div>
     </div>
     <div class="panel panel-char" style="margin:0">
-      <img class="pchar-bg pchar-flame" src="./hero-left.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" />
+      <img class="pchar-bg pchar-flame img-dark" src="./hero-left.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" /><img class="pchar-bg pchar-flame img-light" src="./light-pink.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" />
       <div class="chart-head" style="margin-bottom:8px;flex-wrap:wrap;gap:6px">
         <div>
           <b style="font-size:14.5px">📅 ปฏิทินรายรับ–รายจ่าย (จิ้มวันเพื่อดู)</b>
@@ -691,7 +817,7 @@
   </div>
 
   <div class="panel panel-char" id="trendPanel" style="display:none">
-    <img class="pchar-bg pchar-shadow" src="./hero-shadow.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" />
+    <img class="pchar-bg pchar-shadow img-dark" src="./hero-shadow.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" /><img class="pchar-bg pchar-shadow img-light" src="./light-gold.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" />
     <div class="trend-head">
       <div>
         <b style="font-size:14.5px">📊 แนวโน้มรายรับ–รายจ่าย</b>
@@ -730,7 +856,7 @@
 
   <div class="tab-pane active" id="tab-tx">
     <div class="panel panel-char">
-      <img class="pchar-bg pchar-samurai" src="./hero-warrior.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" />
+      <img class="pchar-bg pchar-samurai img-dark" src="./hero-warrior.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" /><img class="pchar-bg pchar-samurai img-light" src="./light-tech.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" />
       <div class="toolbar" style="margin-bottom:12px">
         <button type="button" class="btn" id="btnOpenAdd">➕ เพิ่มรายการใหม่</button>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" class="day-filter-pill" id="dayFilterPill"></button><div id="filterSummary" style="font-size:12.5px;color:var(--muted);font-weight:700"></div></div>
@@ -808,7 +934,7 @@
 
   <div class="tab-pane" id="tab-inst">
     <div class="panel panel-char">
-      <img class="pchar-bg pchar-pink" src="./hero-pink.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" />
+      <img class="pchar-bg pchar-pink img-dark" src="./hero-pink.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" /><img class="pchar-bg pchar-pink img-light" src="./light-lavender.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" />
       <div class="chart-head">
         <h3 style="margin:0;font-size:15.5px">💳 ตารางผ่อนสินค้า & บิล (Installments)</h3>
         <button type="button" class="btn btn-sm" id="btnOpenInst">➕ เพิ่มแผนผ่อน</button>
@@ -824,7 +950,7 @@
 
   <div class="tab-pane" id="tab-debts">
     <div class="panel panel-char">
-      <img class="pchar-bg pchar-pink" src="./hero-pink.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" />
+      <img class="pchar-bg pchar-pink img-dark" src="./hero-pink.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" /><img class="pchar-bg pchar-pink img-light" src="./light-lavender.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" />
       <div class="chart-head" style="flex-wrap:wrap;gap:8px">
         <div>
           <h3 style="margin:0;font-size:15px">🤝 สรุปหนี้สิน (ยืม–คืน)</h3>
@@ -1370,15 +1496,16 @@
     return { y: bkk.getUTCFullYear(), m: bkk.getUTCMonth() + 1, day: bkk.getUTCDate(), ms: bkk.getTime() };
   }
 
-  // Dark mode
-  if (localStorage.getItem("flowbot_dark") !== "0") {
-    document.body.classList.add("dark");
-    btnTheme.textContent = "☀️ โหมดสว่าง";
-  }
-  btnTheme.onclick = () => {
-    const dark = document.body.classList.toggle("dark");
-    localStorage.setItem("flowbot_dark", dark ? "1" : "0");
+  // v16 Dual-World 2-Theme Toggle (Default: Light Clean 5 Pastel -> Dark Obsidian 5 Warriors)
+  function applyThemeV16(dark){
+    document.body.classList.remove("theme-cute", "theme-warrior");
+    document.body.classList.toggle("dark", dark);
     btnTheme.textContent = dark ? "☀️ โหมดสว่าง" : "🌙 โหมดมืด";
+    localStorage.setItem("flowbot_theme_v16", dark ? "dark" : "light");
+  }
+  applyThemeV16(localStorage.getItem("flowbot_theme_v16") === "dark");
+  btnTheme.onclick = () => {
+    applyThemeV16(!document.body.classList.contains("dark"));
   };
 
   // Tabs
