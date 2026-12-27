@@ -717,6 +717,78 @@
     }
     body:not(.dark) .obs-warrior-wrap{display:none!important}
 
+
+    /* v17 Mobile PC-Vibe Twin-Hero & Proportional Scale */
+    .mobile-hero-duo{display:none}
+    @media (max-width:1379px){
+      .top{position:relative;overflow:hidden}
+      .top > .wrap{position:relative;z-index:2}
+      .mobile-hero-duo{
+        display:flex;
+        position:absolute;
+        inset:0 0 auto 0;
+        height:220px;
+        z-index:0;
+        pointer-events:none;
+        overflow:hidden;
+      }
+      .mh-side{flex:1;position:relative;overflow:hidden}
+      .mh-side img{
+        width:100%;height:100%;
+        object-fit:cover;
+        opacity:.52;
+      }
+      body.dark .mh-left img{object-position:52% 16%}
+      body.dark .mh-right img{object-position:78% 12%}
+      body:not(.dark) .mh-left img{object-position:50% 14%;opacity:.48}
+      body:not(.dark) .mh-right img{object-position:50% 14%;opacity:.48}
+      .mh-fade{
+        position:absolute;inset:0;pointer-events:none;
+      }
+      body.dark .mh-fade{
+        background:
+          linear-gradient(180deg,rgba(6,8,13,.18) 0%,rgba(6,8,13,.45) 55%,#06080D 100%),
+          radial-gradient(ellipse at 50% 35%,rgba(6,8,13,.38) 0%,transparent 70%);
+      }
+      body:not(.dark) .mh-fade{
+        background:
+          linear-gradient(180deg,rgba(250,249,247,.16) 0%,rgba(250,249,247,.48) 58%,#FAF9F7 100%),
+          radial-gradient(ellipse at 50% 35%,rgba(255,255,255,.45) 0%,transparent 70%);
+      }
+    }
+    @media (max-width:680px){
+      .wrap{padding:0 12px!important}
+      .mobile-hero-duo{height:195px}
+      .header-row{gap:8px!important;padding-top:10px}
+      #pageTitle{font-size:20px!important;margin-top:4px!important}
+      .hdr-actions{gap:6px!important}
+      .hdr-actions .btn,.hdr-actions .pill{font-size:11px!important;padding:5px 9px!important}
+      .grid{
+        grid-template-columns:repeat(2,minmax(0,1fr))!important;
+        gap:8px!important;
+      }
+      .grid .card{padding:11px 12px!important;border-radius:14px!important}
+      .grid .card small{font-size:10.5px!important}
+      .grid .card b{font-size:17px!important}
+      .grid .ring-card{
+        grid-column:1 / -1!important;
+        justify-content:center!important;
+        gap:14px!important;
+        padding:10px 14px!important;
+      }
+      .panel{padding:13px!important;border-radius:16px!important}
+      .pchar-bg{
+        width:118px!important;height:118px!important;
+        opacity:.22!important;
+      }
+      body:not(.dark) .pchar-bg.img-light{opacity:.26!important}
+      .pchar-samurai{width:140px!important;height:105px!important}
+      .cal-cell{min-height:46px!important;padding:4px 2px!important;font-size:10px!important}
+      .cal-cell .c-inc,.cal-cell .c-exp{font-size:8.5px!important}
+      .tabs{gap:6px!important}
+      .tab-btn{font-size:11.5px!important;padding:7px 11px!important}
+    }
+
     @media (prefers-reduced-motion:reduce){
       .obs-wing-left img,.obs-wing-right img{animation:none!important}
     }
@@ -739,7 +811,8 @@
 <div class="obs-wing obs-wing-left" aria-hidden="true"><img class="img-dark" src="./hero-left.jpg" alt="" loading="eager" decoding="async" onerror="this.style.display='none'" /><img class="img-light" src="./light-pink.jpg" alt="" loading="eager" decoding="async" onerror="this.style.display='none'" /><div class="obs-wing-glow"></div></div>
 <div class="obs-wing obs-wing-right" aria-hidden="true"><img class="img-dark" src="./hero-warrior.jpg" alt="" loading="eager" decoding="async" onerror="this.style.display='none'" /><img class="img-light" src="./light-tech.jpg" alt="" loading="eager" decoding="async" onerror="this.style.display='none'" /><div class="obs-wing-glow"></div></div>
 
-<div class="top"><div class="wrap">
+<div class="top"><div class="mobile-hero-duo" aria-hidden="true"><div class="mh-side mh-left"><img class="img-dark" src="./hero-left.jpg" alt="" loading="eager" onerror="this.style.display='none'" /><img class="img-light" src="./light-pink.jpg" alt="" loading="eager" onerror="this.style.display='none'" /></div><div class="mh-side mh-right"><img class="img-dark" src="./hero-warrior.jpg" alt="" loading="eager" onerror="this.style.display='none'" /><img class="img-light" src="./light-tech.jpg" alt="" loading="eager" onerror="this.style.display='none'" /></div><div class="mh-fade"></div></div>
+<div class="wrap">
   <div class="header-row">
     <div>
       <span class="brand-pill" style="font-size:11.5px;color:#4F46E5;background:#FFFFFF;border:1px solid #C7D2FE;padding:4px 10px;border-radius:99px;font-weight:700;display:inline-block">✨ Flow bot • Command Center</span>
