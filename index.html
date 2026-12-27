@@ -852,6 +852,11 @@
     /* Show gentle petal canvas in light mode too! */
     body:not(.dark) #obsParticles{display:block!important;opacity:.75!important}
 
+
+    /* v19 keep calendar nav neat (prevents right-edge clip on "วันนี้") */
+    .cal-nav{display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap;max-width:100%}
+    .panel-char .chart-head{flex-wrap:wrap;gap:6px}
+
     @media (prefers-reduced-motion:reduce){
       .obs-wing-left img,.obs-wing-right img{animation:none!important}
     }
@@ -888,6 +893,7 @@
     <div class="hdr-actions">
       <span class="pill" id="expiryPill" title="อายุลิงก์เข้ารหัสเพื่อความปลอดภัย — ครบ 30 วันแค่พิมพ์ขอลิงก์ใหม่ใน LINE บอทได้เลย ข้อมูลไม่หายครับ">กำลังเชื่อมต่อ...</span>
       <a class="btn btn-theme" id="reportBtn" href="?mode=report" target="_blank" rel="noopener">📄 รายงาน</a>
+      <button type="button" class="btn btn-theme" id="btnSaveSummaryPng">📸 บันทึกภาพ</button>
       <a class="btn btn-theme" id="manualBtn" href="?mode=manual" target="_blank" rel="noopener">📖 คู่มือ</a>
       <button type="button" class="btn btn-theme" id="btnTheme">🌙 โหมดมืด</button>
       <button type="button" class="btn btn-amber btn-sm" id="btnUndo">↩️ ย้อนกลับ</button>
@@ -1595,7 +1601,9 @@
   const qs = "uid=" + encodeURIComponent(uidActive) + "&y=" + encodeURIComponent(String(y)) + "&m=" + encodeURIComponent(String(m)) + "&exp=" + encodeURIComponent(String(exp)) + "&sig=" + encodeURIComponent(sig);
   const apiUrl = apiBase.replace(/\/+$/, "") + "?view=api&" + qs;
 
-  const COLORS = ["#818CF8","#34D399","#FB7185","#FBBF24","#38BDF8","#A78BFA","#FB923C","#F472B6","#4ADE80","#94A3B8"];
+  const COLORS = document.body.classList.contains("dark")
+      ? ["#F43F5E","#8B5CF6","#22D3EE","#F59E0B","#10B981","#EC4899","#6366F1","#38BDF8"]
+      : ["#F472B6","#6EE7B7","#A78BFA","#FCD34D","#7DD3FC","#FDA4AF","#86EFAC","#C4B5FD"];
   const state = {
     budget: 0, carryOver: 0, debtCashAdj: 0, lentTotal: 0, borrowedTotal: 0,
     monthlyTrend: [], prevMonthExpense: 0, prevMonthIncome: 0,
@@ -1648,6 +1656,9 @@
     document.body.classList.toggle("dark", dark);
     btnTheme.textContent = dark ? "☀️ โหมดสว่าง" : "🌙 โหมดมืด";
     localStorage.setItem("flowbot_theme_v16", dark ? "dark" : "light");
+    if (typeof renderDonut === "function" && state && Array.isArray(state.rows) && state.rows.length) {
+      renderDonut();
+    }
   }
   applyThemeV16(localStorage.getItem("flowbot_theme_v16") === "dark");
   btnTheme.onclick = () => {
@@ -2761,6 +2772,170 @@
     requestAnimationFrame(loop);
   })();
 
+
+  // v20 Built-in PNG Monthly Summary Card Exporter (zero external deps, instant on PC & mobile)
+  (function initSummaryPngExporter(){
+    const btn = document.getElementById("btnSaveSummaryPng");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      if (!state || !Array.isArray(state.rows)) {
+        showToast("รอข้อมูลโหลดให้เสร็จก่อนนะครับ", true);
+        return;
+      }
+      const isDark = document.body.classList.contains("dark");
+      const cv = document.createElement("canvas");
+      cv.width = 1080;
+      cv.height = 1350;
+      const ctx = cv.getContext("2d");
+      if (!ctx) return;
+
+      const TH_FULL = ["มกราคม","กุมภาพันธ์","มีนาคม","เมษายน","พฤษภาคม","มิถุนายน","กรกฎาคม","สิงหาคม","กันยายน","ตุลาคม","พฤศจิกายน","ธันวาคม"];
+      const monthName = TH_FULL[(m - 1 + 12) % 12] + " " + (y + 543);
+      const inc = state.rows.filter((r) => r.type === "income").reduce((s, r) => s + Number(r.amount || 0), 0);
+      const exp = state.rows.filter((r) => r.type === "expense").reduce((s, r) => s + Number(r.amount || 0), 0);
+      const net = Number(state.budget || 0) + Number(state.carryOver || 0) + inc - exp;
+      const now = nowBkkInfo();
+      const daysElapsed = (y === now.y && m === now.m) ? Math.max(1, now.day) : Math.max(1, new Date(y, m, 0).getDate());
+      const avgDay = Math.round(exp / daysElapsed);
+
+      const catMap = {};
+      state.rows.filter((r) => r.type === "expense").forEach((r) => {
+        const k = String(r.category || "ทั่วไป");
+        catMap[k] = (catMap[k] || 0) + Number(r.amount || 0);
+      });
+      const topCats = Object.entries(catMap).sort((a, b) => b[1] - a[1]).slice(0, 5);
+
+      const roundRect = (x, yy, w, h, r) => {
+        ctx.beginPath();
+        ctx.moveTo(x + r, yy);
+        ctx.arcTo(x + w, yy, x + w, yy + h, r);
+        ctx.arcTo(x + w, yy + h, x, yy + h, r);
+        ctx.arcTo(x, yy + h, x, yy, r);
+        ctx.arcTo(x, yy, x + w, yy, r);
+        ctx.closePath();
+      };
+
+      // Background
+      const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1350);
+      if (isDark) {
+        bgGrad.addColorStop(0, "#0F172A");
+        bgGrad.addColorStop(0.5, "#06080D");
+        bgGrad.addColorStop(1, "#1A1025");
+      } else {
+        bgGrad.addColorStop(0, "#FAF9F7");
+        bgGrad.addColorStop(0.5, "#FFFFFF");
+        bgGrad.addColorStop(1, "#EEF2FF");
+      }
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 1080, 1350);
+
+      // Soft decorative glow
+      ctx.beginPath();
+      ctx.arc(920, 180, 260, 0, Math.PI * 2);
+      ctx.fillStyle = isDark ? "rgba(244,63,94,0.14)" : "rgba(244,114,182,0.16)";
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(160, 1180, 260, 0, Math.PI * 2);
+      ctx.fillStyle = isDark ? "rgba(139,92,246,0.15)" : "rgba(110,231,183,0.18)";
+      ctx.fill();
+
+      const fg = isDark ? "#F8FAFC" : "#0F172A";
+      const muted = isDark ? "#94A3B8" : "#64748B";
+      const cardBg = isDark ? "rgba(15,23,42,0.88)" : "rgba(255,255,255,0.92)";
+      const border = isDark ? "rgba(148,163,184,0.22)" : "rgba(203,213,225,0.8)";
+      const barCols = isDark
+        ? ["#F43F5E","#8B5CF6","#22D3EE","#F59E0B","#10B981"]
+        : ["#F472B6","#6EE7B7","#A78BFA","#FCD34D","#7DD3FC"];
+
+      // Header
+      ctx.fillStyle = isDark ? "#A78BFA" : "#4F46E5";
+      ctx.font = "700 28px Anuphan, Noto Sans Thai, sans-serif";
+      ctx.fillText("FLOW BOT • SUMMARY CARD", 72, 108);
+      ctx.fillStyle = fg;
+      ctx.font = "700 54px Anuphan, Noto Sans Thai, sans-serif";
+      ctx.fillText("สรุปการเงิน " + monthName, 72, 178);
+
+      // Hero Net Card
+      roundRect(72, 224, 936, 200, 32);
+      ctx.fillStyle = cardBg;
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = border;
+      ctx.stroke();
+      ctx.fillStyle = muted;
+      ctx.font = "600 28px Anuphan, Noto Sans Thai, sans-serif";
+      ctx.fillText("คงเหลือสุทธิเดือนนี้", 116, 294);
+      ctx.fillStyle = net >= 0 ? (isDark ? "#34D399" : "#059669") : (isDark ? "#FB7185" : "#E11D48");
+      ctx.font = "700 76px Anuphan, Noto Sans Thai, sans-serif";
+      ctx.fillText(fmt(net) + " ฿", 116, 384);
+
+      // 3 Mini KPI boxes
+      const stats = [
+        { label: "รายรับเพิ่ม", val: "+" + fmt(inc) + " ฿", col: isDark ? "#34D399" : "#059669" },
+        { label: "รายจ่ายรวม", val: "-" + fmt(exp) + " ฿", col: isDark ? "#FB7185" : "#E11D48" },
+        { label: "เฉลี่ยใช้จริง/วัน", val: fmt(avgDay) + " ฿", col: isDark ? "#FBBF24" : "#4F46E5" },
+      ];
+      stats.forEach((st, i) => {
+        const bx = 72 + i * 320;
+        roundRect(bx, 456, 296, 152, 26);
+        ctx.fillStyle = cardBg;
+        ctx.fill();
+        ctx.strokeStyle = border;
+        ctx.stroke();
+        ctx.fillStyle = muted;
+        ctx.font = "600 24px Anuphan, Noto Sans Thai, sans-serif";
+        ctx.fillText(st.label, bx + 28, 514);
+        ctx.fillStyle = st.col;
+        ctx.font = "700 38px Anuphan, Noto Sans Thai, sans-serif";
+        ctx.fillText(st.val, bx + 28, 574);
+      });
+
+      // Top 5 Categories Card
+      roundRect(72, 646, 936, 560, 32);
+      ctx.fillStyle = cardBg;
+      ctx.fill();
+      ctx.strokeStyle = border;
+      ctx.stroke();
+      ctx.fillStyle = fg;
+      ctx.font = "700 34px Anuphan, Noto Sans Thai, sans-serif";
+      ctx.fillText("หมวดหมู่ที่ใช้เยอะสุด (Top 5)", 116, 718);
+
+      const safeExp = Math.max(1, exp);
+      topCats.forEach(([name, amt], i) => {
+        const rowY = 790 + i * 80;
+        const pct = Math.round((amt / safeExp) * 100);
+        ctx.fillStyle = fg;
+        ctx.font = "600 28px Anuphan, Noto Sans Thai, sans-serif";
+        ctx.fillText((i + 1) + ". " + name, 116, rowY);
+        ctx.textAlign = "right";
+        ctx.fillStyle = fg;
+        ctx.font = "700 28px Anuphan, Noto Sans Thai, sans-serif";
+        ctx.fillText(fmt(amt) + " ฿ (" + pct + "%)", 964, rowY);
+        ctx.textAlign = "left";
+
+        // Progress bar track
+        roundRect(116, rowY + 18, 848, 16, 8);
+        ctx.fillStyle = isDark ? "rgba(148,163,184,0.18)" : "rgba(226,232,240,0.9)";
+        ctx.fill();
+        roundRect(116, rowY + 18, Math.max(16, Math.round(848 * (amt / safeExp))), 16, 8);
+        ctx.fillStyle = barCols[i % barCols.length];
+        ctx.fill();
+      });
+
+      // Footer
+      ctx.fillStyle = muted;
+      ctx.font = "500 24px Anuphan, Noto Sans Thai, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("ทั้งหมด " + state.rows.length + " รายการ · สร้างจาก Flow bot Dashboard", 540, 1280);
+
+      const link = document.createElement("a");
+      link.download = `flowbot-summary-${y}-${String(m).padStart(2, "0")}.png`;
+      link.href = cv.toDataURL("image/png");
+      link.click();
+      showToast("บันทึกภาพสรุปเดือนนี้เรียบร้อยแล้ว! 📸");
+    });
+  })();
+
   // v18 Greeting Bar + HP Budget Pill + Loading Shimmer Remover + Prev-Month Category Fetch
   function updateGreetBarV18(){
     const pt = document.getElementById("pageTitle");
@@ -2779,11 +2954,10 @@
     }).reduce((s, r) => s + Number(r.amount || 0), 0);
     const inc = (state.rows || []).filter((r) => r.type === "income").reduce((s, r) => s + Number(r.amount || 0), 0);
     const exp = (state.rows || []).filter((r) => r.type === "expense").reduce((s, r) => s + Number(r.amount || 0), 0);
-    const totalPool = Math.max(1, Number(state.budget || 0) + Number(state.carryOver || 0) + inc);
-    const hpPct = Math.max(0, Math.min(100, Math.round(((totalPool - exp) / totalPool) * 100)));
-    const hpCls = hpPct >= 45 ? "hp-ok" : hpPct >= 20 ? "hp-mid" : "hp-low";
-    const hpEmoji = hpPct >= 45 ? "🟢" : hpPct >= 20 ? "🟡" : "🔴";
-    gb.innerHTML = `<span>${greet} · วันนี้ใช้ไป ${fmt(todayExp)} ฿</span><span class="hp-badge ${hpCls}">${hpEmoji} HP เงินเหลือ ${hpPct}%</span>`;
+    const isCurrentMonth = (y === now.y && m === now.m);
+    const daysElapsed = isCurrentMonth ? Math.max(1, now.day) : Math.max(1, new Date(y, m, 0).getDate());
+    const avgDailyExp = exp / daysElapsed;
+    gb.innerHTML = `<span>${greet} · วันนี้ใช้ไป <b>${fmt(todayExp)} ฿</b> · เฉลี่ยใช้จริงวันละ <b>${fmt(Math.round(avgDailyExp))} ฿</b></span>`;
   }
   const _origTimerV18 = setInterval(() => {
     if (state && Array.isArray(state.rows) && state.rows.length) {
