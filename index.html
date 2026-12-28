@@ -862,57 +862,194 @@
     body.dark #statAvgDaily{color:#38BDF8!important}
 
 
-    /* v25 Interactive Financial Simulators (Theme-Adaptive!) */
+    /* v26 Clean Card Simulators + Thai Auto/Moto Finance Engine */
     .sim-top-nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
     .sim-pane{display:none}
-    .sim-pane.active{display:block;animation:cardRise .3s ease both}
-    .sim-hero{
-      padding:20px 18px;border-radius:18px;margin-bottom:14px;
-      background:linear-gradient(135deg,#FFFFFF 0%,#EEF2FF 100%);
-      border:1px solid #C7D2FE;
-      box-shadow:0 8px 24px rgba(79,70,229,.08);
+    .sim-pane.active{display:block;animation:cardRise .28s ease both}
+
+    /* Signature glossy rounded hero card (matches reference card design) */
+    .fin-hero{
+      position:relative;overflow:hidden;
+      padding:22px 22px 20px;border-radius:26px;margin-bottom:14px;
+      background:linear-gradient(135deg,#2E2E32 0%,#141416 55%,#09090B 100%);
+      color:#FFFFFF;
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow:0 16px 36px rgba(15,23,42,.22),inset 0 1px 0 rgba(255,255,255,.16);
     }
-    body.dark .sim-hero{
-      background:linear-gradient(135deg,rgba(30,41,59,.92) 0%,rgba(15,23,42,.96) 100%);
-      border-color:rgba(129,140,248,.35);
-      box-shadow:0 12px 32px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.08);
+    .fin-hero::before{
+      content:"";position:absolute;top:-40%;right:-15%;width:220px;height:220px;
+      background:radial-gradient(circle,rgba(255,255,255,.14) 0%,transparent 70%);
+      pointer-events:none;
     }
-    .sim-hero small{font-size:12px;font-weight:600;color:var(--muted)}
-    .sim-big{font-size:38px;font-weight:800;line-height:1.15;margin:4px 0;color:#4F46E5;font-variant-numeric:tabular-nums}
-    body.dark .sim-big{color:#F8FAFC}
-    .sim-sub{font-size:12.5px;color:var(--muted);font-weight:600}
-    .sim-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-    .sim-badge{
-      font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;
-      background:rgba(79,70,229,.10);color:#4F46E5;border:1px solid rgba(79,70,229,.22);
+    body.dark .fin-hero{
+      background:linear-gradient(135deg,#1E293B 0%,#0F172A 55%,#090B12 100%);
+      border-color:rgba(148,163,184,.25);
+      box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.14);
     }
-    body.dark .sim-badge{background:rgba(129,140,248,.16);color:#C7D2FE;border-color:rgba(129,140,248,.35)}
-    .sim-badge-ok{background:rgba(16,185,129,.14)!important;color:#059669!important;border-color:rgba(16,185,129,.35)!important}
-    body.dark .sim-badge-ok{color:#34D399!important}
-    .sim-cats{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
-    .sim-chip{
-      padding:6px 12px;border-radius:99px;border:1px solid var(--card-border);
-      background:var(--card);color:var(--text);font-size:12px;font-weight:600;cursor:pointer;
-      transition:all .18s ease;
+    .fin-hero-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:rgba(255,255,255,.72);margin-bottom:16px}
+    .fin-hero-tag{padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.12);color:#fff;font-size:11px;font-weight:600}
+    .fin-hero-lbl{font-size:12.5px;color:rgba(255,255,255,.72);font-weight:500}
+    .fin-hero-num{
+      font-size:48px;font-weight:800;line-height:1.08;margin:4px 0 8px;letter-spacing:-.02em;
+      font-variant-numeric:tabular-nums;color:#FFFFFF;
     }
-    .sim-chip.active{background:#4F46E5;color:#fff;border-color:#4F46E5}
-    body.dark .sim-chip.active{background:linear-gradient(135deg,#E11D48,#7C3AED);border-color:transparent}
-    .sim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-    @media (max-width:680px){.sim-grid{grid-template-columns:1fr}.sim-big{font-size:32px}}
-    .sim-slider{width:100%;margin-top:8px;accent-color:#4F46E5;cursor:pointer}
-    body.dark .sim-slider{accent-color:#E11D48}
-    .sim-debt-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
-    .sim-debt-row{
-      display:grid;grid-template-columns:1.4fr 1fr .8fr .9fr auto;gap:8px;align-items:center;
-      padding:10px 12px;border-radius:12px;border:1px solid var(--card-border);background:var(--card);
+    .fin-hero-num .unit{font-size:20px;font-weight:700;opacity:.85;margin-left:3px}
+    .fin-hero-sub{font-size:12.5px;color:rgba(255,255,255,.78);font-weight:500;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+    .fin-hero-sub b{color:#FFFFFF;font-weight:700}
+    .fin-hero-save{
+      display:inline-flex;align-items:center;gap:4px;margin-top:8px;
+      padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:700;
+      background:rgba(16,185,129,.22);color:#6EE7B7;border:1px solid rgba(16,185,129,.35);
     }
-    @media (max-width:680px){.sim-debt-row{grid-template-columns:1fr 1fr;gap:6px}}
-    .sim-debt-row input{padding:5px 7px;border-radius:8px;border:1px solid var(--card-border);background:transparent;color:var(--text);font-size:12px;width:100%}
-    .sim-rec{
-      margin-top:12px;padding:10px 13px;border-radius:12px;font-size:12.5px;font-weight:600;
-      background:rgba(16,185,129,.10);border:1px solid rgba(16,185,129,.28);color:var(--text);
+
+    /* Clean soft card container under the hero */
+    .fin-card{
+      padding:18px 18px 16px;border-radius:24px;margin-bottom:12px;
+      background:#FFFFFF;border:1px solid rgba(15,23,42,.08);
+      box-shadow:0 8px 24px rgba(15,23,42,.06);
     }
-    body.dark .sim-rec{background:rgba(16,185,129,.12)}
+    body.dark .fin-card{
+      background:rgba(18,22,34,.92);border-color:rgba(255,255,255,.10);
+      box-shadow:0 12px 30px rgba(0,0,0,.35);
+    }
+    .fin-card-title{font-size:14.5px;font-weight:700;color:var(--text);margin:0 0 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .fin-item-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+    .fin-item-ico{
+      width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:0 0 44px;
+      background:#F3F4F6;border:1px solid rgba(15,23,42,.06);
+    }
+    body.dark .fin-item-ico{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.10)}
+    .fin-item-input{
+      width:100%;padding:10px 14px;border-radius:14px;border:1px solid transparent;
+      background:#F3F4F6;color:var(--text);font-size:15px;font-weight:700;font-family:inherit;outline:none;
+    }
+    .fin-item-input:focus{border-color:#4F46E5;background:#FFFFFF}
+    body.dark .fin-item-input{background:rgba(255,255,255,.07);color:#F8FAFC}
+    body.dark .fin-item-input:focus{border-color:#818CF8;background:rgba(255,255,255,.10)}
+
+    /* Rounded pill chips matching screenshot */
+    .fin-chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}
+    .fin-chip{
+      padding:7px 13px;border-radius:12px;border:1px solid rgba(15,23,42,.08);
+      background:#F3F4F6;color:#111827;font-size:12.5px;font-weight:600;cursor:pointer;
+      transition:all .16s ease;font-family:inherit;
+    }
+    .fin-chip:hover{filter:brightness(.97)}
+    .fin-chip.active{background:#111827;color:#FFFFFF;border-color:#111827}
+    body.dark .fin-chip{background:rgba(255,255,255,.07);color:#E2E8F0;border-color:rgba(255,255,255,.10)}
+    body.dark .fin-chip.active{background:#F8FAFC;color:#0F172A;border-color:#F8FAFC}
+
+    .fin-row-lbl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--muted);margin:10px 0 4px}
+    .fin-val-input{
+      width:136px;text-align:right;padding:5px 10px;border-radius:10px;
+      border:1px solid rgba(15,23,42,.10);background:#F9FAFB;color:var(--text);
+      font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;font-family:inherit;outline:none;
+    }
+    body.dark .fin-val-input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#F8FAFC}
+
+    /* Sleek monochrome slider */
+    .fin-slider{
+      -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:99px;
+      background:#E5E7EB;outline:none;margin:10px 0 6px;cursor:pointer;
+    }
+    body.dark .fin-slider{background:rgba(255,255,255,.16)}
+    .fin-slider::-webkit-slider-thumb{
+      -webkit-appearance:none;appearance:none;width:24px;height:24px;border-radius:50%;
+      background:#FFFFFF;border:2px solid #111827;box-shadow:0 3px 10px rgba(0,0,0,.22);cursor:pointer;
+    }
+    body.dark .fin-slider::-webkit-slider-thumb{border-color:#F8FAFC;background:#0F172A}
+
+    .fin-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+    @media (max-width:680px){.fin-grid-2{grid-template-columns:1fr}.fin-hero-num{font-size:40px}}
+    .fin-select{
+      width:100%;padding:9px 11px;border-radius:12px;border:1px solid rgba(15,23,42,.10);
+      background:#F3F4F6;color:var(--text);font-size:12.5px;font-weight:600;font-family:inherit;outline:none;
+    }
+    body.dark .fin-select{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.14);color:#F8FAFC}
+    .fin-select option{color:#111827;background:#fff}
+
+    /* Toggle pill (small, e.g., % vs ฿) */
+    .fin-mini-seg{display:inline-flex;background:#F3F4F6;border-radius:10px;padding:2px;gap:2px}
+    body.dark .fin-mini-seg{background:rgba(255,255,255,.09)}
+    .fin-mini-seg button{
+      border:0;background:transparent;color:var(--muted);font-size:11.5px;font-weight:700;
+      padding:4px 9px;border-radius:8px;cursor:pointer;font-family:inherit;
+    }
+    .fin-mini-seg button.active{background:#111827;color:#FFFFFF}
+    body.dark .fin-mini-seg button.active{background:#F8FAFC;color:#0F172A}
+
+    /* Finance receipt summary card (car-dealer style) */
+    .fin-receipt{
+      border-radius:18px;padding:14px 16px;margin-top:12px;
+      background:#F9FAFB;border:1px solid rgba(15,23,42,.08);
+    }
+    body.dark .fin-receipt{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.10)}
+    .fin-receipt-row{
+      display:flex;justify-content:space-between;align-items:center;
+      padding:6px 0;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;
+    }
+    .fin-receipt-row b{color:var(--text);font-weight:700}
+    .fin-receipt-row.main{
+      border-top:1px dashed rgba(15,23,42,.14);border-bottom:1px dashed rgba(15,23,42,.14);
+      padding:9px 0;margin:4px 0;font-size:14px;color:var(--text);font-weight:700;
+    }
+    body.dark .fin-receipt-row.main{border-color:rgba(255,255,255,.16)}
+    .fin-receipt-row.main b{font-size:18px;font-weight:800;color:#4F46E5}
+    body.dark .fin-receipt-row.main b{color:#A5B4FC}
+
+    .fin-more{margin-top:10px}
+    .fin-more summary{font-size:12.5px;font-weight:600;color:var(--muted);cursor:pointer;user-select:none;padding:4px 0}
+
+    /* Stacked Debt Cards (matching 33894df2.jpeg) */
+    .fin-debt-item{
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      padding:11px 0;border-bottom:1px solid rgba(15,23,42,.06);
+    }
+    .fin-debt-item:last-child{border-bottom:0;padding-bottom:2px}
+    body.dark .fin-debt-item{border-bottom-color:rgba(255,255,255,.08)}
+    .fin-debt-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+    .fin-debt-ico{
+      width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:17px;flex:0 0 38px;
+      background:#F3F4F6;
+    }
+    body.dark .fin-debt-ico{background:rgba(255,255,255,.08)}
+    .fin-debt-meta{min-width:0;flex:1}
+    .fin-debt-name{font-size:13.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .fin-debt-sub{font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
+    .fin-debt-sub input{
+      width:52px;padding:1px 5px;border-radius:6px;border:1px solid rgba(15,23,42,.12);
+      background:#F9FAFB;color:var(--text);font-size:11px;font-weight:700;text-align:center;font-family:inherit;
+    }
+    body.dark .fin-debt-sub input{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.15);color:#F8FAFC}
+    .fin-debt-bal{
+      padding:8px 12px;border-radius:12px;background:#F3F4F6;color:var(--text);
+      font-size:14.5px;font-weight:800;font-variant-numeric:tabular-nums;text-align:right;min-width:104px;
+      border:1px solid transparent;
+    }
+    body.dark .fin-debt-bal{background:rgba(255,255,255,.08);color:#F8FAFC}
+    .fin-debt-bal-in{width:106px;padding:7px 9px;border-radius:12px;background:#F3F4F6;color:var(--text);font-size:14px;font-weight:800;border:1px solid transparent;text-align:right;font-family:inherit}
+    body.dark .fin-debt-bal-in{background:rgba(255,255,255,.08);color:#F8FAFC}
+
+    .fin-strat-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+    .fin-strat-btn{
+      padding:10px 12px;border-radius:14px;border:1px solid rgba(15,23,42,.08);
+      background:#F3F4F6;color:#111827;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;
+      transition:all .16s ease;
+    }
+    .fin-strat-btn.active{background:#111827;color:#FFFFFF;border-color:#111827}
+    body.dark .fin-strat-btn{background:rgba(255,255,255,.07);color:#E2E8F0;border-color:rgba(255,255,255,.12)}
+    body.dark .fin-strat-btn.active{background:#F8FAFC;color:#0F172A;border-color:#F8FAFC}
+
+    .fin-hint{margin-top:10px;font-size:12.5px;font-weight:600;color:var(--muted)}
+    .fin-hint b{color:var(--text)}
+
+    .fin-cta{
+      width:100%;margin-top:12px;padding:12px 16px;border-radius:14px;border:0;
+      background:#111827;color:#FFFFFF;font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;
+      transition:opacity .16s ease;
+    }
+    .fin-cta:hover{opacity:.92}
+    body.dark .fin-cta{background:linear-gradient(135deg,#4F46E5,#7C3AED);color:#FFFFFF}
 
     @media (prefers-reduced-motion:reduce){
       .obs-wing-left img,.obs-wing-right img{animation:none!important}
@@ -927,6 +1064,17 @@
       #obsParticles{display:none}
       .card:hover,.cal-cell:hover,.donut-box:hover svg{transform:none!important}
     }
+
+    /* v27 2-Step Reset All Modal */
+    .rst-step{display:none}
+    .rst-step.active{display:block}
+    .rst-warn{padding:11px 13px;border-radius:12px;background:rgba(225,29,72,.08);border:1px solid rgba(225,29,72,.28);font-size:12.5px;line-height:1.55;margin-bottom:12px;color:var(--text)}
+    body.dark .rst-warn{background:rgba(225,29,72,.14);border-color:rgba(244,63,94,.38)}
+    .rst-scope{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+    .rst-scope label{display:flex;align-items:center;gap:7px;padding:9px 11px;border-radius:12px;border:1px solid var(--card-border);background:var(--card);font-size:12.5px;font-weight:700;cursor:pointer}
+    .rst-scope input{accent-color:#E11D48}
+    .rst-danger-btn{background:#E11D48!important;color:#FFFFFF!important;border:0!important;font-weight:700}
+    .rst-danger-btn:disabled{opacity:.4;cursor:not-allowed}
   </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -955,6 +1103,7 @@
       <button type="button" class="btn btn-theme" id="btnTheme">🌙 โหมดมืด</button>
       <button type="button" class="btn btn-amber btn-sm" id="btnUndo">↩️ ย้อนกลับ</button>
       <a class="btn btn-green btn-sm" id="csvBtn" href="#" target="_blank" rel="noopener">📥 Excel</a>
+      <button type="button" class="btn btn-sm" id="btnResetAll" style="background:rgba(225,29,72,.12);color:#E11D48;border:1px solid rgba(225,29,72,.35)">🗑️ รีเซ็ตยอด</button>
     </div>
   </div>
   <div class="grid">
@@ -1345,142 +1494,197 @@
 
 
   <div class="tab-pane" id="tab-sim">
-    <div class="panel panel-char">
+    <div style="max-width:560px;margin:0 auto">
       <div class="sim-top-nav">
-        <b style="font-size:15px">🧮 จำลองแผนการเงิน</b>
+        <b style="font-size:18px;letter-spacing:-.01em">🧮 จำลองแผน</b>
         <div class="seg" id="simSubTabs">
-          <button type="button" data-sim="inst" class="active">ลองก่อนกดผ่อน</button>
+          <button type="button" data-sim="inst" class="active">ของผ่อน / ไฟแนนซ์</button>
           <button type="button" data-sim="debt">โปะหนี้</button>
-          <button type="button" data-sim="runway">อยู่ได้อีกกี่วัน</button>
+          <button type="button" data-sim="runway">อยู่ได้กี่วัน</button>
         </div>
       </div>
 
-      <!-- SUB 1: ลองก่อนกดผ่อน -->
+      <!-- SUB 1: ของผ่อน / คำนวณไฟแนนซ์รถแบบร้านซื้อรถ -->
       <div class="sim-pane active" id="sim-inst">
-        <div class="sim-hero">
-          <small>ถ้าผ่อนของชิ้นนี้ จะใช้ได้วันละ</small>
-          <div class="sim-big" id="simInstDaily">0 ฿</div>
-          <div class="sim-sub" id="simInstSub">จากเดิม 0 ฿/วัน · ผ่อนเดือนละ 0 ฿</div>
-          <div class="sim-badges">
-            <span class="sim-badge" id="simInstMonthly">ค่างวด 0 ฿/ด.</span>
-            <span class="sim-badge" id="simInstInterest">ดอกเบี้ยรวม 0 ฿</span>
-            <span class="sim-badge" id="simInstTotal">จ่ายจริงรวม 0 ฿</span>
+        <div class="fin-hero">
+          <div class="fin-hero-top">
+            <span>Flow bot</span>
+            <span class="fin-hero-tag" id="simInstTag">ผ่อนทั่วไป</span>
+          </div>
+          <div class="fin-hero-lbl">ถ้าผ่อน จะใช้ได้วันละ</div>
+          <div class="fin-hero-num"><span id="simInstDaily">0</span><span class="unit">฿</span></div>
+          <div class="fin-hero-sub">
+            <span id="simInstBaseLbl">จากเดิม 0 ฿</span>
+            <span id="simInstMonthlyHero">ผ่อนเดือนละ <b>0 ฿</b></span>
           </div>
         </div>
 
-        <div class="sim-cats" id="simInstCats">
-          <button type="button" class="sim-chip active" data-cat="มือถือ">📱 มือถือ</button>
-          <button type="button" class="sim-chip" data-cat="โน้ตบุ๊ก">💻 โน้ตบุ๊ก</button>
-          <button type="button" class="sim-chip" data-cat="มอเตอร์ไซค์">🏍️ มอเตอร์ไซค์</button>
-          <button type="button" class="sim-chip" data-cat="ของใช้">🎧 ของใช้</button>
-          <button type="button" class="sim-chip" data-cat="อื่นๆ">📦 อื่นๆ</button>
-        </div>
+        <div class="fin-card">
+          <div class="fin-card-title">ลองก่อนกดผ่อน</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-bottom:6px;font-weight:600">จะผ่อนอะไร</div>
+          <div class="fin-item-row">
+            <div class="fin-item-ico" id="simInstIcon">🏍️</div>
+            <input id="simInstName" class="fin-item-input" type="text" placeholder="เช่น มอเตอร์ไซค์ใหม่, iPhone" value="มอเตอร์ไซค์ใหม่">
+          </div>
 
-        <div class="sim-grid">
-          <div class="field">
-            <label>ชื่อของที่จะผ่อน</label>
-            <input id="simInstName" type="text" placeholder="เช่น iPhone, โน้ตบุ๊ก, หูฟัง" value="มือถือเครื่องใหม่">
+          <div class="fin-chips" id="simInstCats">
+            <button type="button" class="fin-chip" data-cat="มือถือ">มือถือ</button>
+            <button type="button" class="fin-chip" data-cat="โน้ตบุ๊ก">โน้ตบุ๊ก</button>
+            <button type="button" class="fin-chip active" data-cat="มอเตอร์ไซค์">มอเตอร์ไซค์</button>
+            <button type="button" class="fin-chip" data-cat="รถใหม่">รถใหม่</button>
+            <button type="button" class="fin-chip" data-cat="รถมือสอง">รถมือสอง</button>
+            <button type="button" class="fin-chip" data-cat="บ้าน คอนโด">บ้าน คอนโด</button>
+            <button type="button" class="fin-chip" data-cat="อื่นๆ">อื่น ๆ</button>
           </div>
-          <div class="field">
-            <label>ราคาเต็ม (บาท): <b id="simInstPriceLbl">10,000 ฿</b></label>
-            <input id="simInstPrice" type="number" min="100" step="100" value="10000">
-            <input id="simInstRange" class="sim-slider" type="range" min="500" max="150000" step="500" value="10000">
-          </div>
-        </div>
 
-        <div class="field" style="margin-top:10px">
-          <label>จำนวนงวด (เดือน)</label>
-          <div class="sim-cats" id="simInstMonths">
-            <button type="button" class="sim-chip" data-m="3">3 เดือน</button>
-            <button type="button" class="sim-chip" data-m="5">5 เดือน</button>
-            <button type="button" class="sim-chip active" data-m="6">6 เดือน</button>
-            <button type="button" class="sim-chip" data-m="10">10 เดือน</button>
-            <button type="button" class="sim-chip" data-m="12">12 เดือน</button>
-            <button type="button" class="sim-chip" data-m="24">24 เดือน</button>
-            <button type="button" class="sim-chip" data-m="36">36 เดือน</button>
+          <!-- ราคารถ / ราคาเต็ม -->
+          <div class="fin-row-lbl">
+            <span>🏷️ ราคาเต็ม (บาท)</span>
+            <input id="simInstPrice" class="fin-val-input" type="number" min="100" step="100" value="65900">
           </div>
-        </div>
+          <input id="simInstRange" class="fin-slider" type="range" min="10000" max="250000" step="500" value="65900">
 
-        <div class="sim-grid" style="margin-top:10px">
-          <div class="field">
-            <label>อัตราดอกเบี้ย (%)</label>
-            <input id="simInstRate" type="number" min="0" step="0.05" value="0">
-          </div>
-          <div class="field">
-            <label>วิธีคิดดอกเบี้ย</label>
-            <div class="seg" id="simRateMode" style="width:100%">
-              <button type="button" data-mode="flat_m" class="active" style="flex:1">%/เดือน (SPayLater)</button>
-              <button type="button" data-mode="pmt_y" style="flex:1">%/ปี (ลดต้นลดดอก)</button>
+          <!-- เงินดาวน์ (แบบร้านขายรถ) -->
+          <div class="fin-row-lbl" style="margin-top:14px">
+            <span>💵 เงินดาวน์</span>
+            <div style="display:flex;align-items:center;gap:6px">
+              <div class="fin-mini-seg" id="simDownMode">
+                <button type="button" data-dm="pct" class="active">%</button>
+                <button type="button" data-dm="baht">฿</button>
+              </div>
+              <input id="simDownVal" class="fin-val-input" style="width:96px" type="number" min="0" step="1" value="10">
             </div>
           </div>
-        </div>
+          <div class="fin-chips" id="simDownPresets" style="margin-bottom:4px">
+            <button type="button" class="fin-chip" data-dp="0">ฟรีดาวน์ 0%</button>
+            <button type="button" class="fin-chip active" data-dp="10">10%</button>
+            <button type="button" class="fin-chip" data-dp="15">15%</button>
+            <button type="button" class="fin-chip" data-dp="20">20%</button>
+            <button type="button" class="fin-chip" data-dp="25">25%</button>
+            <button type="button" class="fin-chip" data-dp="30">30%</button>
+          </div>
+          <div style="font-size:12px;color:var(--muted);font-weight:600;margin-bottom:10px" id="simFinanceAmtLine">ยอดจัดไฟแนนซ์ <b>59,310 ฿</b> (ดาวน์ 6,590 ฿)</div>
 
-        <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" class="btn btn-primary" id="simSaveToInst">➕ นำไปบันทึกเป็นแผนผ่อนจริง</button>
+          <!-- จำนวนงวด -->
+          <div class="fin-row-lbl"><span>📅 ผ่อนกี่งวด</span><b id="simMonthsLbl" style="color:var(--text)">36 งวด (3 ปี)</b></div>
+          <div class="fin-chips" id="simInstMonths"></div>
+
+          <!-- ดอกเบี้ยไฟแนนซ์ -->
+          <div class="fin-grid-2">
+            <div>
+              <div class="fin-row-lbl" style="margin-top:4px"><span>ดอกเบี้ย (%)</span></div>
+              <input id="simInstRate" class="fin-item-input" style="font-size:14px" type="number" min="0" step="0.05" value="1.59">
+            </div>
+            <div>
+              <div class="fin-row-lbl" style="margin-top:4px"><span>วิธีคิดดอกเบี้ย</span></div>
+              <select id="simRateMode" class="fin-select">
+                <option value="flat_y">ดอกคงที่ %/ปี (ไฟแนนซ์รถ)</option>
+                <option value="flat_m" selected>ดอก %/เดือน (ร้านรถ/SPayLater)</option>
+                <option value="pmt_y">ลดต้นลดดอก %/ปี (บ้าน/บัตร)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- ตัวเลือกเสริมพับได้ -->
+          <details class="fin-more">
+            <summary>⚙️ ตัวเลือกเพิ่ม (VAT 7% รถมือสอง / ค่าออกรถ)</summary>
+            <div style="padding-top:8px;display:flex;flex-direction:column;gap:8px">
+              <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer">
+                <input id="simVat7" type="checkbox">
+                <span>บวก VAT 7% ในค่างวด (มาตรฐานไฟแนนซ์รถมือสอง)</span>
+              </label>
+              <div class="fin-row-lbl" style="margin:0">
+                <span>ค่าออกรถ (ทะเบียน / พ.ร.บ. / ประกัน)</span>
+                <input id="simExtraFee" class="fin-val-input" style="width:110px" type="number" min="0" step="100" value="0">
+              </div>
+            </div>
+          </details>
+
+          <!-- ใบสรุปไฟแนนซ์ -->
+          <div class="fin-receipt">
+            <div class="fin-receipt-row"><span>ยอดจัดไฟแนนซ์</span><b id="rcPrincipal">0 ฿</b></div>
+            <div class="fin-receipt-row"><span>ดอกเบี้ยรวมตลอดสัญญา</span><b id="rcInterest">0 ฿</b></div>
+            <div class="fin-receipt-row main"><span id="rcMonthlyLbl">ค่างวดต่อเดือน</span><b id="rcMonthly">0 ฿</b></div>
+            <div class="fin-receipt-row"><span>จ่ายวันรับของ / ออกรถ</span><b id="rcUpfront">0 ฿</b></div>
+            <div class="fin-receipt-row"><span>จ่ายจบทั้งหมด (รวมดาวน์)</span><b id="rcTotalAll">0 ฿</b></div>
+          </div>
+
+          <button type="button" class="fin-cta" id="simSaveToInst">➕ นำไปบันทึกเป็นแผนผ่อนจริง</button>
         </div>
       </div>
 
-      <!-- SUB 2: โปะหนี้ / ปิดผ่อน -->
+      <!-- SUB 2: โปะหนี้ (การ์ดแบบ 33894df2.jpeg) -->
       <div class="sim-pane" id="sim-debt">
-        <div class="sim-hero">
-          <small>หมดหนี้ / ผ่อนครบเดือน</small>
-          <div class="sim-big" id="simDebtDate">-</div>
-          <div class="sim-sub" id="simDebtSub">อีก 0 เดือน · ยอดคงเหลือรวม 0 ฿</div>
-          <div class="sim-badges">
-            <span class="sim-badge" id="simDebtInt">ดอกเบี้ยรวม 0 ฿</span>
-            <span class="sim-badge sim-badge-ok" id="simDebtSave" style="display:none">ประหยัด 0 ฿</span>
+        <div class="fin-hero">
+          <div class="fin-hero-top">
+            <span>Flow bot</span>
+            <span class="fin-hero-tag">แผนปลดหนี้</span>
           </div>
+          <div class="fin-hero-lbl">หมดหนี้เดือน</div>
+          <div class="fin-hero-num" id="simDebtDate">-</div>
+          <div class="fin-hero-sub" id="simDebtSub">อีก 0 เดือน · ดอกเบี้ยรวม 0 ฿</div>
+          <div id="simDebtSave" class="fin-hero-save" style="display:none"></div>
         </div>
 
-        <div class="field" style="margin-top:12px">
-          <label>โปะเพิ่มเดือนละ: <b id="simExtraLbl">0 ฿</b></label>
-          <input id="simDebtExtra" class="sim-slider" type="range" min="0" max="10000" step="100" value="0">
-          <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted)"><span>0 ฿</span><span>5,000 ฿</span><span>10,000 ฿</span></div>
-        </div>
-
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0">
-          <div class="seg" id="simDebtStrat">
-            <button type="button" data-strat="avalanche" class="active">ปิดก้อนดอกแพงก่อน</button>
-            <button type="button" data-strat="snowball">ปิดก้อนเล็กก่อน</button>
+        <div class="fin-card">
+          <div class="fin-card-title">
+            <span id="simDebtTotalLbl">หนี้ทั้งหมด 0 ฿</span>
+            <button type="button" class="fin-chip" id="simAddMockDebt" style="margin:0;padding:5px 10px;font-size:11.5px">+ เพิ่มหนี้สมมติ</button>
           </div>
-          <button type="button" class="btn btn-theme btn-sm" id="simAddMockDebt">➕ ลองเพิ่มก้อนหนี้สมมติ</button>
+          <div id="simDebtList"></div>
         </div>
 
-        <div id="simDebtList" class="sim-debt-list"></div>
-        <div id="simDebtRec" class="sim-rec"></div>
+        <div class="fin-card">
+          <div class="fin-card-title" style="margin-bottom:4px">โปะเพิ่มเดือนละ</div>
+          <div class="fin-row-lbl" style="margin-top:0">
+            <span>เงินที่โปะเพิ่ม</span>
+            <b id="simExtraLbl" style="color:var(--text);font-size:18px">0 ฿</b>
+          </div>
+          <input id="simDebtExtra" class="fin-slider" type="range" min="0" max="15000" step="100" value="0">
+          <div style="font-size:11.5px;color:var(--muted)">เลื่อนแล้วดูเดือนที่หมดหนี้</div>
+
+          <div class="fin-strat-row" id="simDebtStrat">
+            <button type="button" class="fin-strat-btn active" data-strat="avalanche">ปิดก้อนดอกแพงก่อน</button>
+            <button type="button" class="fin-strat-btn" data-strat="snowball">ปิดก้อนเล็กก่อน</button>
+          </div>
+          <div id="simDebtRec" class="fin-hint"></div>
+        </div>
       </div>
 
-      <!-- SUB 3: ถ้าไม่มีรายรับ อยู่ได้อีกกี่วัน -->
+      <!-- SUB 3: อยู่ได้อีกกี่วัน -->
       <div class="sim-pane" id="sim-runway">
-        <div class="sim-hero">
-          <small>ถ้าไม่มีรายรับเข้าอีกเลย จะอยู่ได้อีก</small>
-          <div class="sim-big" id="simRunDays">0 วัน</div>
-          <div class="sim-sub" id="simRunSub">ประมาณถึงวันที่ -</div>
-          <div class="sim-badges">
-            <span class="sim-badge" id="simRunPool">เงินตั้งต้น 0 ฿</span>
-            <span class="sim-badge sim-badge-ok" id="simRunDiff" style="display:none">+0 วัน</span>
+        <div class="fin-hero">
+          <div class="fin-hero-top">
+            <span>Flow bot</span>
+            <span class="fin-hero-tag">เงินสำรองฉุกเฉิน</span>
           </div>
+          <div class="fin-hero-lbl">ถ้าไม่มีรายรับเข้าอีกเลย อยู่ได้อีก</div>
+          <div class="fin-hero-num"><span id="simRunDays">0</span><span class="unit">วัน</span></div>
+          <div class="fin-hero-sub" id="simRunSub">ประมาณถึงวันที่ -</div>
+          <div id="simRunDiff" class="fin-hero-save" style="display:none"></div>
         </div>
 
-        <div class="sim-grid" style="margin-top:12px">
-          <div class="field">
-            <label>เงินเก็บเสริม (บาท)</label>
-            <input id="simRunExtraCash" type="number" min="0" step="100" value="0" placeholder="เช่น เงินในบัญชีออมทรัพย์">
+        <div class="fin-card">
+          <div class="fin-card-title">ลองปรับแผนใช้เงิน</div>
+          <div class="fin-row-lbl" style="margin-top:0">
+            <span>เงินเก็บเสริม (บาท)</span>
+            <input id="simRunExtraCash" class="fin-val-input" type="number" min="0" step="100" value="0">
           </div>
-          <div class="field" style="display:flex;align-items:flex-end">
-            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:8px 0">
-              <input id="simRunInclBills" type="checkbox" checked>
-              <span>รวมค่าบิล/ค่างวดรายเดือนด้วย</span>
-            </label>
-          </div>
-        </div>
+          <div style="font-size:12px;color:var(--muted);font-weight:600;margin-bottom:10px" id="simRunPool">เงินตั้งต้นทั้งหมด 0 ฿</div>
 
-        <div class="field" style="margin-top:10px">
-          <label>ลองปรับค่าใช้จ่ายวันละ: <b id="simRunSpendLbl">100 ฿/วัน</b></label>
-          <input id="simRunSpend" class="sim-slider" type="range" min="20" max="1000" step="10" value="100">
-          <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted)"><span>20 ฿</span><span>ประหยัด</span><span>1,000 ฿</span></div>
+          <label style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;margin-bottom:12px">
+            <input id="simRunInclBills" type="checkbox" checked>
+            <span>รวมค่าบิล/ค่างวดรายเดือนด้วย</span>
+          </label>
+
+          <div class="fin-row-lbl">
+            <span>ลองใช้เงินวันละ</span>
+            <b id="simRunSpendLbl" style="color:var(--text);font-size:18px">100 ฿</b>
+          </div>
+          <input id="simRunSpend" class="fin-slider" type="range" min="20" max="1000" step="10" value="100">
+          <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--muted)"><span>20 ฿</span><span>1,000 ฿</span></div>
+          <div id="simRunNote" class="fin-hint"></div>
         </div>
-        <div id="simRunNote" class="sim-rec"></div>
       </div>
     </div>
   </div>
@@ -2978,11 +3182,12 @@
   document.addEventListener("click", (e) => { const b = e.target && e.target.closest && e.target.closest("#btnEditBudget"); if (b) { const bm = document.getElementById("budgetModal"); const bi = document.getElementById("budgetInput"); if (bi) bi.value = state.budget || 0; if (bm) bm.classList.add("open"); } });
 
 
-  // v25 Interactive Financial Simulators (Full Interest & Amortization Engine)
-  (function initSimulatorsV25(){
-    let simInstMonths = 6;
-    let simRateMode = "flat_m"; // flat_m (% per month) | pmt_y (% per year reducing)
-    let simDebtStrat = "avalanche"; // avalanche | snowball
+  // v26 Clean Card Simulators + Thai Auto/Moto Finance Engine
+  (function initSimulatorsV26(){
+    let simCat = "มอเตอร์ไซค์";
+    let simInstMonths = 36;
+    let simDownMode = "pct"; // pct | baht
+    let simDebtStrat = "avalanche";
     let mockDebts = [];
     let customAprMap = {};
     let runwayUserTouched = false;
@@ -2991,6 +3196,16 @@
     const fmtMonthOffset = (offset) => {
       const d = new Date(Date.UTC(y, m - 1 + offset, 1));
       return `${TH_M[d.getUTCMonth()]} ${String(d.getUTCFullYear() + 543).slice(-2)}`;
+    };
+
+    const CAT_PRESETS = {
+      "มือถือ":    { icon:"📱", tag:"ผ่อนทั่วไป",     name:"มือถือเครื่องใหม่", price:25900, min:500,    max:100000,  step:500,   downPct:0,  months:10, mList:[3,6,10,12,24,36],       rate:0,    mode:"flat_m", vat:false },
+      "โน้ตบุ๊ก":  { icon:"💻", tag:"ผ่อนทั่วไป",     name:"โน้ตบุ๊กใหม่",     price:29900, min:5000,   max:150000,  step:500,   downPct:0,  months:12, mList:[3,6,10,12,24,36],       rate:0,    mode:"flat_m", vat:false },
+      "มอเตอร์ไซค์":{ icon:"🏍️", tag:"ไฟแนนซ์มอเตอร์ไซค์", name:"มอเตอร์ไซค์ใหม่", price:65900, min:10000,  max:250000,  step:500,   downPct:10, months:36, mList:[12,24,36,48],           rate:1.59, mode:"flat_m", vat:false },
+      "รถใหม่":    { icon:"🚗", tag:"ไฟแนนซ์รถใหม่",  name:"รถยนต์ป้ายแดง",    price:650000,min:200000, max:2000000, step:10000, downPct:20, months:60, mList:[24,36,48,60,72,84],     rate:2.49, mode:"flat_y", vat:false },
+      "รถมือสอง":  { icon:"🚙", tag:"ไฟแนนซ์รถมือสอง", name:"รถยนต์มือสอง",     price:350000,min:50000,  max:1500000, step:5000,  downPct:15, months:60, mList:[24,36,48,60,72,84],     rate:4.50, mode:"flat_y", vat:true  },
+      "บ้าน คอนโด":{ icon:"🏠", tag:"สินเชื่อบ้าน",    name:"บ้าน / คอนโด",     price:2000000,min:500000,max:8000000, step:50000, downPct:10, months:240,mList:[120,180,240,300,360],   rate:3.50, mode:"pmt_y",  vat:false },
+      "อื่นๆ":     { icon:"📦", tag:"ผ่อนทั่วไป",     name:"ของชิ้นใหม่",      price:10000, min:500,    max:150000,  step:500,   downPct:0,  months:6,  mList:[3,6,10,12,24,36],       rate:0,    mode:"flat_m", vat:false }
     };
 
     function getCurrentMetrics(){
@@ -3012,7 +3227,24 @@
       return { net, remainDays, baseDaily, avgDaily, monthlyBills, nextInstLoad };
     }
 
-    // --- Sub-tab switch ---
+    function renderMonthChips(list){
+      const box = document.getElementById("simInstMonths");
+      if (!box) return;
+      box.innerHTML = list.map((mo) => {
+        const lbl = mo >= 120 ? `${mo / 12} ปี` : `${mo} งวด`;
+        return `<button type="button" class="fin-chip ${mo === simInstMonths ? "active" : ""}" data-m="${mo}">${lbl}</button>`;
+      }).join("");
+      box.querySelectorAll(".fin-chip").forEach((c) => {
+        c.onclick = () => {
+          simInstMonths = Number(c.dataset.m || 12);
+          box.querySelectorAll(".fin-chip").forEach((x) => x.classList.remove("active"));
+          c.classList.add("active");
+          calcSimInst();
+        };
+      });
+    }
+
+    // Sub-tab switch
     document.querySelectorAll("#simSubTabs button").forEach((b) => {
       b.onclick = () => {
         document.querySelectorAll("#simSubTabs button").forEach((x) => x.classList.remove("active"));
@@ -3026,98 +3258,174 @@
       };
     });
 
-    // --- 1) ลองก่อนกดผ่อน ---
+    // --- 1) ของผ่อน / ไฟแนนซ์รถ ---
     function calcSimInst(){
       const price = Math.max(0, Number(document.getElementById("simInstPrice")?.value || 0));
+      const downIn = Math.max(0, Number(document.getElementById("simDownVal")?.value || 0));
+      const downBaht = simDownMode === "pct" ? Math.min(price, price * Math.min(100, downIn) / 100) : Math.min(price, downIn);
+      const principal = Math.max(0, price - downBaht);
       const months = Math.max(1, simInstMonths);
       const rate = Math.max(0, Number(document.getElementById("simInstRate")?.value || 0));
-      document.getElementById("simInstPriceLbl").textContent = fmt(price) + " ฿";
+      const mode = document.getElementById("simRateMode")?.value || "flat_m";
+      const inclVat = Boolean(document.getElementById("simVat7")?.checked);
+      const extraFee = Math.max(0, Number(document.getElementById("simExtraFee")?.value || 0));
 
-      let monthly = 0, totalInt = 0, totalPay = 0;
-      if (rate === 0) {
-        monthly = price / months;
-        totalInt = 0;
-        totalPay = price;
-      } else if (simRateMode === "flat_m") {
-        totalInt = price * (rate / 100) * months;
-        totalPay = price + totalInt;
-        monthly = totalPay / months;
+      let monthlyNoVat = 0, totalInt = 0;
+      if (principal === 0) {
+        monthlyNoVat = 0; totalInt = 0;
+      } else if (rate === 0) {
+        monthlyNoVat = principal / months; totalInt = 0;
+      } else if (mode === "flat_y") {
+        // Real Thai auto finance flat-rate formula: Principal * (rate%/yr) * (months/12)
+        totalInt = principal * (rate / 100) * (months / 12);
+        monthlyNoVat = (principal + totalInt) / months;
+      } else if (mode === "flat_m") {
+        // Flat rate per month (Thai motorcycle dealers / SPayLater)
+        totalInt = principal * (rate / 100) * months;
+        monthlyNoVat = (principal + totalInt) / months;
       } else {
+        // Effective reducing balance (PMT formula for home/cards/personal loan)
         const r = rate / 100 / 12;
-        monthly = price * r * Math.pow(1 + r, months) / (Math.pow(1 + r, months) - 1);
-        totalPay = monthly * months;
-        totalInt = Math.max(0, totalPay - price);
+        monthlyNoVat = principal * r * Math.pow(1 + r, months) / (Math.pow(1 + r, months) - 1);
+        totalInt = Math.max(0, monthlyNoVat * months - principal);
       }
+
+      const monthly = inclVat ? monthlyNoVat * 1.07 : monthlyNoVat;
+      const vatTotal = inclVat ? (monthly - monthlyNoVat) * months : 0;
+      const upfront = downBaht + extraFee;
+      const totalAll = upfront + monthly * months;
+
+      const yrTxt = months >= 12 ? ` (${(months / 12).toFixed(months % 12 === 0 ? 0 : 1)} ปี)` : "";
+      document.getElementById("simMonthsLbl").textContent = `${months} งวด${yrTxt}`;
+      document.getElementById("simFinanceAmtLine").innerHTML = `ยอดจัดไฟแนนซ์ <b>${fmt(Math.round(principal))} ฿</b> (ดาวน์ ${fmt(Math.round(downBaht))} ฿)`;
+
+      document.getElementById("rcPrincipal").textContent = `${fmt(Math.round(principal))} ฿`;
+      document.getElementById("rcInterest").textContent = `${fmt(Math.round(totalInt))} ฿${inclVat ? ` (+VAT ${fmt(Math.round(vatTotal))})` : ""}`;
+      document.getElementById("rcMonthlyLbl").textContent = inclVat ? "ค่างวดต่อเดือน (รวม VAT 7%)" : "ค่างวดต่อเดือน";
+      document.getElementById("rcMonthly").textContent = `${fmt(Math.round(monthly))} ฿`;
+      document.getElementById("rcUpfront").textContent = `${fmt(Math.round(upfront))} ฿`;
+      document.getElementById("rcTotalAll").textContent = `${fmt(Math.round(totalAll))} ฿`;
 
       const mt = getCurrentMetrics();
       const newDaily = Math.max(0, mt.baseDaily - (monthly / 30));
       const dailyEl = document.getElementById("simInstDaily");
-      dailyEl.textContent = fmt(Math.round(newDaily)) + " ฿";
-      dailyEl.style.color = newDaily < 50 ? "#E11D48" : (newDaily < 100 ? "#D97706" : "");
-      document.getElementById("simInstSub").textContent = `จากเดิม ${fmt(Math.round(mt.baseDaily))} ฿/วัน · ผ่อนเดือนละ ${fmt(Math.round(monthly))} ฿`;
-      document.getElementById("simInstMonthly").textContent = `ค่างวด ${fmt(Math.round(monthly))} ฿/ด.`;
-      document.getElementById("simInstInterest").textContent = `ดอกเบี้ยรวม ${fmt(Math.round(totalInt))} ฿`;
-      document.getElementById("simInstTotal").textContent = `จ่ายจริงรวม ${fmt(Math.round(totalPay))} ฿`;
+      dailyEl.textContent = fmt(Math.round(newDaily));
+      dailyEl.style.color = newDaily < 50 ? "#FB7185" : (newDaily < 100 ? "#FBBF24" : "#FFFFFF");
+      document.getElementById("simInstBaseLbl").textContent = `จากเดิม ${fmt(Math.round(mt.baseDaily))} ฿`;
+      document.getElementById("simInstMonthlyHero").innerHTML = `ผ่อนเดือนละ <b>${fmt(Math.round(monthly))} ฿</b>`;
     }
 
-    document.querySelectorAll("#simInstCats .sim-chip").forEach((c) => {
+    function applyCategory(cat){
+      simCat = cat;
+      const p = CAT_PRESETS[cat] || CAT_PRESETS["อื่นๆ"];
+      document.getElementById("simInstIcon").textContent = p.icon;
+      document.getElementById("simInstTag").textContent = p.tag;
+      document.getElementById("simInstName").value = p.name;
+      const sp = document.getElementById("simInstPrice");
+      const sr = document.getElementById("simInstRange");
+      sp.value = p.price;
+      sr.min = p.min; sr.max = p.max; sr.step = p.step; sr.value = p.price;
+      simDownMode = "pct";
+      document.querySelectorAll("#simDownMode button").forEach((b) => b.classList.toggle("active", b.dataset.dm === "pct"));
+      document.getElementById("simDownVal").value = p.downPct;
+      document.querySelectorAll("#simDownPresets .fin-chip").forEach((c) => c.classList.toggle("active", Number(c.dataset.dp) === p.downPct));
+      simInstMonths = p.months;
+      renderMonthChips(p.mList);
+      document.getElementById("simInstRate").value = p.rate;
+      document.getElementById("simRateMode").value = p.mode;
+      document.getElementById("simVat7").checked = p.vat;
+      calcSimInst();
+    }
+
+    document.querySelectorAll("#simInstCats .fin-chip").forEach((c) => {
       c.onclick = () => {
-        document.querySelectorAll("#simInstCats .sim-chip").forEach((x) => x.classList.remove("active"));
+        document.querySelectorAll("#simInstCats .fin-chip").forEach((x) => x.classList.remove("active"));
         c.classList.add("active");
-        const presets = { "มือถือ": 15000, "โน้ตบุ๊ก": 25000, "มอเตอร์ไซค์": 65000, "ของใช้": 3500, "อื่นๆ": 5000 };
-        const pv = presets[c.dataset.cat] || 5000;
-        document.getElementById("simInstName").value = c.dataset.cat;
-        document.getElementById("simInstPrice").value = pv;
-        document.getElementById("simInstRange").value = pv;
-        calcSimInst();
+        applyCategory(c.dataset.cat);
       };
     });
-    document.querySelectorAll("#simInstMonths .sim-chip").forEach((c) => {
-      c.onclick = () => {
-        document.querySelectorAll("#simInstMonths .sim-chip").forEach((x) => x.classList.remove("active"));
-        c.classList.add("active");
-        simInstMonths = Number(c.dataset.m || 6);
-        calcSimInst();
-      };
-    });
-    document.querySelectorAll("#simRateMode button").forEach((b) => {
+
+    document.querySelectorAll("#simDownMode button").forEach((b) => {
       b.onclick = () => {
-        document.querySelectorAll("#simRateMode button").forEach((x) => x.classList.remove("active"));
+        const price = Math.max(1, Number(document.getElementById("simInstPrice")?.value || 1));
+        const cur = Number(document.getElementById("simDownVal")?.value || 0);
+        const newMode = b.dataset.dm;
+        if (newMode !== simDownMode) {
+          document.getElementById("simDownVal").value = newMode === "baht" ? Math.round(price * cur / 100) : Math.round((cur / price) * 100);
+          simDownMode = newMode;
+        }
+        document.querySelectorAll("#simDownMode button").forEach((x) => x.classList.remove("active"));
         b.classList.add("active");
-        simRateMode = b.dataset.mode;
         calcSimInst();
       };
     });
+
+    document.querySelectorAll("#simDownPresets .fin-chip").forEach((c) => {
+      c.onclick = () => {
+        simDownMode = "pct";
+        document.querySelectorAll("#simDownMode button").forEach((b) => b.classList.toggle("active", b.dataset.dm === "pct"));
+        document.getElementById("simDownVal").value = c.dataset.dp;
+        document.querySelectorAll("#simDownPresets .fin-chip").forEach((x) => x.classList.remove("active"));
+        c.classList.add("active");
+        calcSimInst();
+      };
+    });
+
     const sp = document.getElementById("simInstPrice");
     const sr = document.getElementById("simInstRange");
-    const srate = document.getElementById("simInstRate");
     if (sp && sr) {
-      sp.oninput = () => { sr.value = Math.min(150000, Math.max(500, Number(sp.value || 0))); calcSimInst(); };
+      sp.oninput = () => {
+        const v = Number(sp.value || 0);
+        sr.value = Math.min(Number(sr.max), Math.max(Number(sr.min), v));
+        calcSimInst();
+      };
       sr.oninput = () => { sp.value = sr.value; calcSimInst(); };
     }
-    if (srate) srate.oninput = calcSimInst;
+    ["simDownVal", "simInstRate", "simExtraFee"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.oninput = () => {
+        if (id === "simDownVal") document.querySelectorAll("#simDownPresets .fin-chip").forEach((x) => x.classList.remove("active"));
+        calcSimInst();
+      };
+    });
+    ["simRateMode", "simVat7"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.onchange = calcSimInst;
+    });
 
     const btnSaveInst = document.getElementById("simSaveToInst");
     if (btnSaveInst) btnSaveInst.onclick = () => {
       const name = document.getElementById("simInstName").value.trim() || "ของผ่อนใหม่";
-      const price = Number(document.getElementById("simInstPrice").value || 0);
-      const rate = Number(document.getElementById("simInstRate").value || 0);
-      const totalRatePct = simRateMode === "flat_m" ? +(rate * simInstMonths).toFixed(2) : rate;
-      // Switch to installments modal pre-filled in หารราคาเต็ม mode
+      const price = Math.max(0, Number(document.getElementById("simInstPrice").value || 0));
+      const downIn = Math.max(0, Number(document.getElementById("simDownVal").value || 0));
+      const downBaht = simDownMode === "pct" ? Math.min(price, price * Math.min(100, downIn) / 100) : Math.min(price, downIn);
+      const principal = Math.max(0, price - downBaht);
+      const months = Math.max(1, simInstMonths);
+      const rate = Math.max(0, Number(document.getElementById("simInstRate").value || 0));
+      const mode = document.getElementById("simRateMode").value;
+      const inclVat = Boolean(document.getElementById("simVat7").checked);
+      let monthly = principal / months;
+      if (principal > 0 && rate > 0) {
+        if (mode === "flat_y") monthly = (principal + principal * (rate / 100) * (months / 12)) / months;
+        else if (mode === "flat_m") monthly = (principal + principal * (rate / 100) * months) / months;
+        else { const r = rate / 100 / 12; monthly = principal * r * Math.pow(1 + r, months) / (Math.pow(1 + r, months) - 1); }
+      }
+      if (inclVat) monthly *= 1.07;
+
       const modal = document.getElementById("instModal");
       if (modal) {
+        const eqBtn = document.getElementById("instModeEqual");
+        if (eqBtn) eqBtn.click();
         const nm = document.getElementById("instName"); if (nm) nm.value = name;
-        const pIn = document.getElementById("instSplitPrice"); if (pIn) pIn.value = price;
-        const mIn = document.getElementById("instSplitMonths"); if (mIn) mIn.value = simInstMonths;
-        const iIn = document.getElementById("instSplitInt"); if (iIn) iIn.value = totalRatePct;
-        const splitTab = document.querySelector('#instModeSeg button[data-mode="split"]');
-        if (splitTab) splitTab.click();
+        const eqAmt = document.getElementById("instEqualAmount"); if (eqAmt) eqAmt.value = Math.round(monthly);
+        const eqMo = document.getElementById("instEqualMonths"); if (eqMo) eqMo.value = months;
+        const spPrice = document.getElementById("instSplitPrice"); if (spPrice) spPrice.value = Math.round(principal);
+        const spMo = document.getElementById("instSplitMonths"); if (spMo) spMo.value = months;
         modal.classList.add("open");
-        if (pIn) pIn.dispatchEvent(new Event("input"));
       }
     };
 
-    // --- 2) โปะหนี้ / ปิดผ่อน ---
+    // --- 2) โปะหนี้ (Stacked Cards) ---
     function gatherRealDebts(){
       const items = [];
       (state.installments || []).forEach((p) => {
@@ -3126,17 +3434,17 @@
         if (bal > 0) {
           const minPay = Math.max(1, Number(unpaid[0].amount || 0));
           const key = "inst-" + p.id;
-          items.push({ key, name: p.name || p.title || "แผนผ่อน", bal, minPay, apr: customAprMap[key] ?? 0, isMock: false });
+          items.push({ key, ico:"💳", name: p.name || p.title || "แผนผ่อน", bal, minPay, apr: customAprMap[key] ?? 0, isMock: false });
         }
       });
       ((state.allDebts && state.allDebts.length ? state.allDebts : state.debts) || []).forEach((d) => {
         if (d.direction === "borrowed" && d.status !== "settled" && Number(d.amount || 0) > 0) {
           const key = "debt-" + d.id;
           const bal = Number(d.amount || 0);
-          items.push({ key, name: (d.person ? `หนี้ ${d.person}` : (d.note || "หนี้ยืม")), bal, minPay: Math.max(500, Math.round(bal * 0.1)), apr: customAprMap[key] ?? 0, isMock: false });
+          items.push({ key, ico:"🏦", name: (d.person ? `หนี้ ${d.person}` : (d.note || "หนี้ยืม")), bal, minPay: Math.max(500, Math.round(bal * 0.1)), apr: customAprMap[key] ?? 0, isMock: false });
         }
       });
-      mockDebts.forEach((mItem, idx) => items.push({ ...mItem, idx, isMock: true }));
+      mockDebts.forEach((mItem, idx) => items.push({ ...mItem, ico:"📝", idx, isMock: true }));
       return items;
     }
 
@@ -3149,15 +3457,12 @@
       const MAX_MO = 120;
       while (mo < MAX_MO && items.some((x) => x.rem > 0.5)) {
         mo++;
-        // accrue interest
         for (const it of items) {
           if (it.rem > 0 && it.apr > 0) {
             const intr = it.rem * (it.apr / 100 / 12);
-            it.rem += intr;
-            totalInt += intr;
+            it.rem += intr; totalInt += intr;
           }
         }
-        // minimum payments
         let pool = extraPerMonth;
         for (const it of items) {
           if (it.rem <= 0) continue;
@@ -3165,13 +3470,11 @@
           it.rem -= pay;
           if (pay < it.minPay) pool += (it.minPay - pay);
         }
-        // apply extra pool by strategy
         const targets = items.filter((x) => x.rem > 0.5).sort((a, b) => strat === "avalanche" ? (b.apr - a.apr || a.rem - b.rem) : (a.rem - b.rem || b.apr - a.apr));
         for (const t of targets) {
           if (pool <= 0) break;
           const p = Math.min(t.rem, pool);
-          t.rem -= p;
-          pool -= p;
+          t.rem -= p; pool -= p;
         }
       }
       return { months: mo, totalInt: Math.round(totalInt), firstTarget };
@@ -3181,17 +3484,30 @@
       const listEl = document.getElementById("simDebtList");
       if (!listEl) return;
       const items = gatherRealDebts();
+      const totalBal = items.reduce((s, x) => s + x.bal, 0);
+      const totLbl = document.getElementById("simDebtTotalLbl");
+      if (totLbl) totLbl.textContent = `หนี้ทั้งหมด ${fmt(Math.round(totalBal))} ฿`;
       if (!items.length) {
-        listEl.innerHTML = `<div class="empty-state">ยังไม่มียอดหนี้หรือผ่อนค้าง — กด “ลองเพิ่มก้อนหนี้สมมติ” ด้านบนเพื่อจำลองได้เลยครับ</div>`;
+        listEl.innerHTML = `<div style="font-size:13px;color:var(--muted);padding:12px 0;text-align:center">ยังไม่มียอดหนี้หรือผ่อนค้าง — กด “+ เพิ่มหนี้สมมติ” ด้านบนเพื่อลองคำนวณได้ครับ</div>`;
         return;
       }
       listEl.innerHTML = items.map((it) => `
-        <div class="sim-debt-row">
-          <div style="font-size:12.5px;font-weight:700">${esc(it.name)}</div>
-          <input type="number" min="0" step="100" value="${Math.round(it.bal)}" ${it.isMock ? `data-mock-bal="${it.idx}"` : "disabled"} title="ยอดคงเหลือ">
-          <input type="number" min="0" step="0.5" value="${it.apr}" data-apr-key="${esc(it.key)}" placeholder="ดอก%/ปี" title="ดอกเบี้ย % ต่อปี">
-          <input type="number" min="1" step="100" value="${Math.round(it.minPay)}" ${it.isMock ? `data-mock-min="${it.idx}"` : "disabled"} title="จ่ายขั้นต่ำ/เดือน">
-          ${it.isMock ? `<button type="button" class="mini-nav-btn" data-del-mock="${it.idx}">✕</button>` : `<span style="font-size:10px;color:var(--muted)">จริง</span>`}
+        <div class="fin-debt-item">
+          <div class="fin-debt-left">
+            <div class="fin-debt-ico">${it.ico}</div>
+            <div class="fin-debt-meta">
+              <div class="fin-debt-name">${esc(it.name)}</div>
+              <div class="fin-debt-sub">
+                <span>ดอก <input type="number" min="0" step="0.5" value="${it.apr}" data-apr-key="${esc(it.key)}" title="ดอกเบี้ย % ต่อปี">%/ปี</span>
+                <span>· จ่าย ${fmt(Math.round(it.minPay))} ฿</span>
+                ${it.isMock ? `<button type="button" class="mini-nav-btn" data-del-mock="${it.idx}" style="padding:1px 6px;font-size:10px">ลบ</button>` : ""}
+              </div>
+            </div>
+          </div>
+          ${it.isMock
+            ? `<input class="fin-debt-bal-in" type="number" min="0" step="500" value="${Math.round(it.bal)}" data-mock-bal="${it.idx}">`
+            : `<div class="fin-debt-bal">${fmt(Math.round(it.bal))} ฿</div>`
+          }
         </div>
       `).join("");
       listEl.querySelectorAll("[data-apr-key]").forEach((inp) => {
@@ -3207,9 +3523,6 @@
       listEl.querySelectorAll("[data-mock-bal]").forEach((inp) => {
         inp.oninput = () => { mockDebts[Number(inp.dataset.mockBal)].bal = Math.max(0, Number(inp.value || 0)); calcSimDebt(); };
       });
-      listEl.querySelectorAll("[data-mock-min]").forEach((inp) => {
-        inp.oninput = () => { mockDebts[Number(inp.dataset.mockMin)].minPay = Math.max(1, Number(inp.value || 1)); calcSimDebt(); };
-      });
       listEl.querySelectorAll("[data-del-mock]").forEach((b) => {
         b.onclick = () => { mockDebts.splice(Number(b.dataset.delMock), 1); renderDebtSimList(); calcSimDebt(); };
       });
@@ -3220,29 +3533,29 @@
       document.getElementById("simExtraLbl").textContent = fmt(extra) + " ฿";
       const items = gatherRealDebts();
       const totalBal = items.reduce((s, x) => s + x.bal, 0);
+      const totLbl = document.getElementById("simDebtTotalLbl");
+      if (totLbl) totLbl.textContent = `หนี้ทั้งหมด ${fmt(Math.round(totalBal))} ฿`;
       if (!items.length) {
-        document.getElementById("simDebtDate").textContent = "ไม่มีหนี้ค้าง 🎉";
-        document.getElementById("simDebtSub").textContent = "ยอดคงเหลือรวม 0 ฿";
-        document.getElementById("simDebtInt").textContent = "ดอกเบี้ยรวม 0 ฿";
+        document.getElementById("simDebtDate").textContent = "ไม่มีหนี้ 🎉";
+        document.getElementById("simDebtSub").textContent = "ตอนนี้ปลอดหนี้และค่างวดแล้วครับ";
         document.getElementById("simDebtSave").style.display = "none";
-        document.getElementById("simDebtRec").textContent = "ตอนนี้ปลอดหนี้และค่างวดแล้วครับ!";
+        document.getElementById("simDebtRec").textContent = "";
         return;
       }
       const base = simulatePayoff(items, 0, simDebtStrat);
       const cur = simulatePayoff(items, extra, simDebtStrat);
       document.getElementById("simDebtDate").textContent = cur.months >= 120 ? "เกิน 10 ปี" : fmtMonthOffset(cur.months);
-      document.getElementById("simDebtSub").textContent = `อีก ${cur.months} เดือน · ยอดคงเหลือรวม ${fmt(Math.round(totalBal))} ฿`;
-      document.getElementById("simDebtInt").textContent = `ดอกเบี้ยรวม ${fmt(cur.totalInt)} ฿`;
-      const saveBadge = document.getElementById("simDebtSave");
+      document.getElementById("simDebtSub").textContent = `อีก ${cur.months} เดือน · ดอกเบี้ยรวม ${fmt(cur.totalInt)} ฿`;
+      const saveEl = document.getElementById("simDebtSave");
       const savedMo = base.months - cur.months;
       const savedInt = base.totalInt - cur.totalInt;
       if (extra > 0 && (savedMo > 0 || savedInt > 0)) {
-        saveBadge.style.display = "inline-flex";
-        saveBadge.textContent = `เร็วขึ้น ${savedMo} เดือน${savedInt > 0 ? " · ประหยัดดอก " + fmt(savedInt) + " ฿" : ""}`;
+        saveEl.style.display = "inline-flex";
+        saveEl.textContent = `⚡ เร็วขึ้น ${savedMo} เดือน${savedInt > 0 ? " · ประหยัดดอก " + fmt(savedInt) + " ฿" : ""}`;
       } else {
-        saveBadge.style.display = "none";
+        saveEl.style.display = "none";
       }
-      document.getElementById("simDebtRec").textContent = `💡 แนะนำเอาเงินที่เหลือไปโปะ “${cur.firstTarget}” ก่อน (${simDebtStrat === "avalanche" ? "ดอกแพงสุด ประหยัดดอกเบี้ยสูงสุด" : "ยอดเล็กสุด ปิดจบไว ได้กำลังใจเร็ว"})`;
+      document.getElementById("simDebtRec").innerHTML = `เอาเงินที่เหลือไปโปะ <b>${esc(cur.firstTarget)}</b> ก่อน (${simDebtStrat === "avalanche" ? "ดอกแพงสุด ประหยัดดอกสูงสุด" : "ก้อนเล็กสุด ปิดจบไว"})`;
     }
 
     const debtExtraEl = document.getElementById("simDebtExtra");
@@ -3262,7 +3575,7 @@
       calcSimDebt();
     };
 
-    // --- 3) ถ้าไม่มีรายรับ อยู่ได้อีกกี่วัน ---
+    // --- 3) อยู่ได้อีกกี่วัน ---
     function calcSimRunway(){
       const mt = getCurrentMetrics();
       const extraCash = Math.max(0, Number(document.getElementById("simRunExtraCash")?.value || 0));
@@ -3275,12 +3588,12 @@
       }
       const userDaily = Math.max(1, Number(spendSlider?.value || 100));
       const totalDailyBurn = userDaily + dailyBills;
-      document.getElementById("simRunSpendLbl").textContent = fmt(userDaily) + " ฿/วัน";
-      document.getElementById("simRunPool").textContent = `เงินตั้งต้น ${fmt(Math.round(pool))} ฿`;
+      document.getElementById("simRunSpendLbl").textContent = fmt(userDaily) + " ฿";
+      document.getElementById("simRunPool").textContent = `เงินตั้งต้นทั้งหมด ${fmt(Math.round(pool))} ฿`;
 
       const days = Math.floor(pool / Math.max(1, totalDailyBurn));
       const baseDays = Math.floor(pool / Math.max(1, mt.avgDaily + dailyBills));
-      document.getElementById("simRunDays").textContent = days >= 365 ? "365+ วัน" : `${fmt(days)} วัน`;
+      document.getElementById("simRunDays").textContent = days >= 365 ? "365+" : fmt(days);
       const endDate = new Date(Date.now() + 7 * 3600 * 1000 + days * 86400 * 1000);
       document.getElementById("simRunSub").textContent = days >= 365
         ? "อยู่ได้สบายเกิน 1 ปี"
@@ -3293,9 +3606,9 @@
       } else {
         diffEl.style.display = "none";
       }
-      document.getElementById("simRunNote").textContent = inclBills && dailyBills > 0
-        ? `💡 คิดรวมบิล/ค่างวดเฉลี่ยวันละ ${fmt(Math.round(dailyBills))} ฿ ด้วย (รวมจ่ายจริงวันละ ${fmt(Math.round(totalDailyBurn))} ฿)`
-        : `💡 คำนวณเฉพาะค่าใช้จ่ายประจำวัน (${fmt(userDaily)} ฿/วัน) เทียบกับเฉลี่ยจริง ${fmt(Math.round(mt.avgDaily))} ฿/วัน`;
+      document.getElementById("simRunNote").innerHTML = inclBills && dailyBills > 0
+        ? `คิดรวมบิล/ค่างวดเฉลี่ยวันละ <b>${fmt(Math.round(dailyBills))} ฿</b> ด้วย (รวมจ่ายจริงวันละ <b>${fmt(Math.round(totalDailyBurn))} ฿</b>)`
+        : `คำนวณเฉพาะค่าใช้จ่ายประจำวัน เทียบกับเฉลี่ยจริง <b>${fmt(Math.round(mt.avgDaily))} ฿/วัน</b>`;
     }
 
     const rExtra = document.getElementById("simRunExtraCash");
@@ -3305,7 +3618,8 @@
     if (rBills) rBills.onchange = calcSimRunway;
     if (rSpend) rSpend.oninput = () => { runwayUserTouched = true; calcSimRunway(); };
 
-    // Auto-init when switching to #mainTabs -> sim
+    // Initialize default view cleanly
+    applyCategory("มอเตอร์ไซค์");
     const simTabBtn = document.querySelector('#mainTabs button[data-tab="sim"]');
     if (simTabBtn) simTabBtn.addEventListener("click", () => {
       calcSimInst();
@@ -4163,6 +4477,143 @@
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
 })();
+
+  // v27 2-Step Reset All Controller (Dashboard -> Supabase Edge Function)
+  (function initResetAllV27(){
+    const openBtn = document.getElementById("btnResetAll");
+    const modal = document.getElementById("resetAllModal");
+    if (!openBtn || !modal) return;
+    const step1 = document.getElementById("rstStep1");
+    const step2 = document.getElementById("rstStep2");
+    const chk = document.getElementById("rstUnderstand");
+    const nextBtn = document.getElementById("rstNextBtn");
+    const cancel1 = document.getElementById("rstCancel1");
+    const backBtn = document.getElementById("rstBackBtn");
+    const inp = document.getElementById("rstConfirmInput");
+    const execBtn = document.getElementById("rstExecBtn");
+    const scopeDesc = document.getElementById("rstScopeDesc");
+    const scopeSum = document.getElementById("rstScopeSummary");
+
+    const getScope = () => (document.querySelector('input[name="rstScope"]:checked')?.value || "month");
+    const updateScopeText = () => {
+      const sc = getScope();
+      if (sc === "all") {
+        scopeDesc.textContent = "จะล้างทั้งหมด: รายรับ–รายจ่ายทุกเดือน, เงินต้น, ยอดยกมา, บิลประจำ, แผนผ่อน และรายการหนี้ทั้งหมด";
+        scopeSum.textContent = "ล้างทั้งหมดทุกเดือน (เริ่มใหม่จาก 0 ฿)";
+      } else {
+        scopeDesc.textContent = `จะล้างเฉพาะเดือน ${m}/${y + 543}: รายรับ–รายจ่าย และเงินต้นของเดือนที่กำลังดูอยู่เท่านั้น`;
+        scopeSum.textContent = `ล้างเฉพาะเดือน ${m}/${y + 543}`;
+      }
+    };
+    const resetModalUI = () => {
+      step1.classList.add("active");
+      step2.classList.remove("active");
+      chk.checked = false;
+      nextBtn.disabled = true;
+      inp.value = "";
+      execBtn.disabled = true;
+      execBtn.textContent = "🗑️ ยืนยันล้างข้อมูลถาวร";
+      updateScopeText();
+    };
+
+    openBtn.onclick = () => { resetModalUI(); modal.classList.add("open"); };
+    cancel1.onclick = () => modal.classList.remove("open");
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+    document.querySelectorAll('input[name="rstScope"]').forEach((r) => r.onchange = updateScopeText);
+    chk.onchange = () => { nextBtn.disabled = !chk.checked; };
+    nextBtn.onclick = () => {
+      updateScopeText();
+      step1.classList.remove("active");
+      step2.classList.add("active");
+      inp.value = "";
+      execBtn.disabled = true;
+      setTimeout(() => inp.focus(), 60);
+    };
+    backBtn.onclick = () => { step2.classList.remove("active"); step1.classList.add("active"); };
+    inp.oninput = () => { execBtn.disabled = inp.value.trim() !== "รีเซ็ต"; };
+
+    execBtn.onclick = async () => {
+      if (inp.value.trim() !== "รีเซ็ต") return;
+      const scope = getScope();
+      execBtn.disabled = true;
+      execBtn.textContent = "กำลังล้างข้อมูล...";
+      try {
+        const res = await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "reset_all",
+            scope,
+            target_y: y,
+            target_m: m,
+            confirm_code: "RESET_ALL",
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.ok) {
+          showToast((data && data.error) || "ฝั่ง LINE/Supabase ยังไม่ได้เพิ่มคำสั่ง reset_all ครับ", true);
+          execBtn.disabled = false;
+          execBtn.textContent = "🗑️ ยืนยันล้างข้อมูลถาวร";
+          return;
+        }
+        modal.classList.remove("open");
+        showToast(scope === "all" ? "รีเซ็ตข้อมูลทั้งหมดเรียบร้อยแล้วครับ" : `รีเซ็ตยอดเดือน ${m}/${y + 543} เรียบร้อยแล้วครับ`);
+        if (state && state.monthCache) state.monthCache = {};
+        setTimeout(() => location.reload(), 650);
+      } catch (err) {
+        showToast("เชื่อมต่อเซิร์ฟเวอร์ไม่สำเร็จ ลองใหม่อีกครั้งครับ", true);
+        execBtn.disabled = false;
+        execBtn.textContent = "🗑️ ยืนยันล้างข้อมูลถาวร";
+      }
+    };
+  })();
+
 </script>
+
+<div class="modal-bg" id="resetAllModal">
+  <div class="modal" style="max-width:440px">
+    <h3 style="color:#E11D48;margin-top:0">⚠️ รีเซ็ตยอดทั้งหมด (ยืนยัน 2 รอบ)</h3>
+
+    <!-- Step 1 -->
+    <div class="rst-step active" id="rstStep1">
+      <div class="rst-warn">
+        <b>รอบที่ 1/2 — เลือกขอบเขตที่จะล้าง</b><br>
+        ข้อมูลที่ลบไปแล้วจะ<b>กู้คืนไม่ได้</b>นะครับ กรุณาตรวจสอบให้แน่ใจก่อนไปต่อ
+      </div>
+      <div class="rst-scope">
+        <label><input type="radio" name="rstScope" value="month" checked> <span>เฉพาะเดือนนี้</span></label>
+        <label><input type="radio" name="rstScope" value="all"> <span>ทั้งหมดทุกเดือน</span></label>
+      </div>
+      <div id="rstScopeDesc" style="font-size:12px;color:var(--muted);margin-bottom:12px">
+        จะล้าง: รายรับ–รายจ่าย และเงินต้นของเดือนที่กำลังดูอยู่เท่านั้น
+      </div>
+      <label style="display:flex;align-items:flex-start;gap:8px;font-size:12.5px;font-weight:600;cursor:pointer;margin-bottom:14px">
+        <input id="rstUnderstand" type="checkbox" style="margin-top:3px;accent-color:#E11D48">
+        <span>ฉันเข้าใจว่าข้อมูลที่ถูกล้างจะไม่สามารถกู้คืนได้</span>
+      </label>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button type="button" class="btn btn-theme" id="rstCancel1">ยกเลิก</button>
+        <button type="button" class="btn rst-danger-btn" id="rstNextBtn" disabled>ไปต่อ (ยืนยันรอบที่ 1)</button>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="rst-step" id="rstStep2">
+      <div class="rst-warn">
+        <b>รอบที่ 2/2 — ยืนยันขั้นสุดท้าย</b><br>
+        ขอบเขตที่เลือก: <b id="rstScopeSummary">เฉพาะเดือนนี้</b>
+      </div>
+      <div class="field">
+        <label>พิมพ์คำว่า <b style="color:#E11D48">รีเซ็ต</b> เพื่อยืนยัน</label>
+        <input id="rstConfirmInput" type="text" placeholder="พิมพ์คำว่า รีเซ็ต" autocomplete="off">
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+        <button type="button" class="btn btn-theme" id="rstBackBtn">← กลับ</button>
+        <button type="button" class="btn rst-danger-btn" id="rstExecBtn" disabled>🗑️ ยืนยันล้างข้อมูลถาวร</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 </body>
 </html>
