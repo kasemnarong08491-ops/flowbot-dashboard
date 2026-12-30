@@ -1397,21 +1397,55 @@ html[data-theme="dark"] #mainTabs .tab-btn[data-tab="sim"]   { --t-bg:rgba(249,1
 
 @media (max-width: 768px) {
   #mainTabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 8px;
-    padding-bottom: 4px;
+    flex-wrap: wrap !important;
+    overflow-x: visible !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    padding-bottom: 2px;
   }
-  #mainTabs::-webkit-scrollbar { display: none; }
   #mainTabs .tab-btn {
-    font-size: 14px !important;
-    padding: 8px 13px !important;
+    font-size: 12.5px !important;
+    padding: 6px 10px !important;
     flex: 0 0 auto;
   }
-  #mainTabs .tab-btn .tab-cnt { font-size: 11px; padding: 1px 6px; }
+  #mainTabs .tab-btn .tab-cnt { font-size: 10.5px; padding: 1px 5px; margin-left: 3px; }
 }
+
+/* === v30.6 Inline Calendar Day Summary Card === */
+.cal-day-summary {
+  margin-top: 12px;
+  padding: 12px 13px;
+  border-radius: 16px;
+  border: 1.5px solid rgba(99,102,241,0.32);
+  background: rgba(99,102,241,0.07);
+  animation: paneFadeUp .2s ease;
+}
+html[data-theme="dark"] .cal-day-summary {
+  background: rgba(99,102,241,0.14);
+  border-color: rgba(129,140,248,0.38);
+}
+.cds-head { display:flex; align-items:center; justify-content:space-between; gap:8px; font-size:13.5px; }
+.cds-acts { display:flex; align-items:center; gap:5px; }
+.cds-btn {
+  border: 0;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #4F46E5;
+  color: #fff;
+  font-family: inherit;
+}
+.cds-btn.ghost { background: rgba(148,163,184,0.22); color: var(--text); padding: 4px 8px; }
+.cds-tot { display:flex; flex-wrap:wrap; gap:10px; font-size:12px; font-weight:700; margin:6px 0 8px; font-variant-numeric:tabular-nums; }
+.cds-list { display:flex; flex-direction:column; gap:4px; }
+.cds-row {
+  display:flex; justify-content:space-between; align-items:center; gap:8px;
+  padding: 6px 9px; border-radius: 10px; background: var(--card, #fff);
+  font-size: 12.5px; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.cds-more, .cds-empty { font-size: 12px; color: var(--muted); font-weight: 600; padding: 4px 2px; }
 
 
 /* === v30.3 Add Button + Card-Style Add Modal + Theme-Matched Sim Hero === */
@@ -1735,6 +1769,7 @@ html[data-theme="dark"] .sim-rate-hint {
         <span><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#FDA4AF;margin-right:3px"></i>สูง</span>
         <span style="color:#059669;font-weight:700">+รายรับ</span><span style="color:#E11D48;font-weight:700">-รายจ่าย</span><span><i style="display:inline-block;width:6px;height:6px;border-radius:99px;background:#6366F1;margin-right:3px"></i>วันครบกำหนดบิล/ผ่อน</span>
       </div>
+      <div id="calDaySummary" class="cal-day-summary" style="display:none"></div>
     </div>
   </div>
 
@@ -3149,6 +3184,54 @@ html[data-theme="dark"] .sim-rate-hint {
         </div>
       </div>`;
     }
+    const renderCalDayBox = (dd, mm, yy, items, isCurrentMonth) => {
+      const box = document.getElementById("calDaySummary");
+      if (!box) return;
+      if (!dd) { box.style.display = "none"; box.innerHTML = ""; return; }
+      const thMo = ["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."][mm - 1] || mm;
+      const incS = items.filter((r) => r.type === "income").reduce((s, r) => s + Number(r.amount || 0), 0);
+      const expS = items.filter((r) => r.type === "expense").reduce((s, r) => s + Number(r.amount || 0), 0);
+      const rowsHtml = items.length
+        ? items.slice(0, 6).map((r) => {
+            const isInc = r.type === "income";
+            return `<div class="cds-row"><span>${esc(r.category || "อื่นๆ")}</span><b style="color:${isInc ? "#059669" : "#E11D48"}">${isInc ? "+" : "-"}${fmt(Number(r.amount || 0))} ฿</b></div>`;
+          }).join("") + (items.length > 6 ? `<div class="cds-more">และอีก ${items.length - 6} รายการ...</div>` : "")
+        : `<div class="cds-empty">ไม่มีรายการในวันนี้</div>`;
+      box.style.display = "block";
+      box.innerHTML = `
+        <div class="cds-head">
+          <b>📅 ${dd} ${thMo} ${yy + 543}</b>
+          <div class="cds-acts">
+            ${isCurrentMonth && items.length ? `<button type="button" class="cds-btn" id="cdsJumpTbl">ดูในตาราง ↓</button>` : ""}
+            <button type="button" class="cds-btn ghost" id="cdsCloseBtn">✕</button>
+          </div>
+        </div>
+        <div class="cds-tot">
+          <span style="color:#059669">รับ +${fmt(incS)} ฿</span>
+          <span style="color:#E11D48">จ่าย -${fmt(expS)} ฿</span>
+          <span style="color:var(--muted)">(${items.length} รายการ)</span>
+        </div>
+        <div class="cds-list">${rowsHtml}</div>`;
+      const clsBtn = document.getElementById("cdsCloseBtn");
+      if (clsBtn) clsBtn.onclick = () => {
+        if (isCurrentMonth) { state.selectedDay = null; renderDailyBars(); renderTable(); }
+        else { box.style.display = "none"; }
+      };
+      const jmpBtn = document.getElementById("cdsJumpTbl");
+      if (jmpBtn) jmpBtn.onclick = () => {
+        const tabsEl = document.getElementById("mainTabs");
+        if (tabsEl) {
+          const topPos = Math.max(0, tabsEl.getBoundingClientRect().top + window.scrollY - 12);
+          window.scrollTo({ top: topPos, behavior: "smooth" });
+        }
+      };
+    };
+    if (cy === y && cm === m && state.selectedDay !== null) {
+      const selItems = srcRows.filter((r) => toBkkDayInfo(r.created_at).day === state.selectedDay);
+      renderCalDayBox(state.selectedDay, cm, cy, selItems, true);
+    } else if (cy === y && cm === m) {
+      renderCalDayBox(null, cm, cy, [], true);
+    }
     const grid = document.getElementById("calGrid");
     grid.innerHTML = html;
     grid.querySelectorAll("[data-cal-day]").forEach((cell) => {
@@ -3163,12 +3246,8 @@ html[data-theme="dark"] .sim-rate-hint {
           renderDailyBars();
           renderTable();
         } else {
-          // Past month quick summary toast
           const dayItems = srcRows.filter((r) => toBkkDayInfo(r.created_at).day === d);
-          if (!dayItems.length) { showToast(`วันที่ ${d}/${cm}/${cy + 543}: ไม่มีรายการ`); return; }
-          const incS = dayItems.filter((r) => r.type === "income").reduce((s, r) => s + Number(r.amount || 0), 0);
-          const expS = dayItems.filter((r) => r.type === "expense").reduce((s, r) => s + Number(r.amount || 0), 0);
-          showToast(`${d}/${cm}/${cy + 543}: รับ +${fmt(incS)} • จ่าย -${fmt(expS)} ฿ (${dayItems.length} รายการ)`);
+          renderCalDayBox(d, cm, cy, dayItems, false);
         }
       };
     });
@@ -4753,7 +4832,11 @@ html[data-theme="dark"] .sim-rate-hint {
         const target = document.querySelector(`#mainTabs .tab-btn[data-tab="${b.dataset.mbTab}"]`);
         if (target) {
           target.click();
-          window.scrollTo({ top: 0, behavior: "smooth" });
+          const tabsEl = document.getElementById("mainTabs");
+          if (tabsEl) {
+            const topPos = Math.max(0, tabsEl.getBoundingClientRect().top + window.scrollY - 12);
+            window.scrollTo({ top: topPos, behavior: "smooth" });
+          }
         }
       };
     });
