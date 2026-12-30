@@ -1248,80 +1248,41 @@ html.privacy-on #safeDaily:hover {
 }
 html[data-theme="dark"] .due-dot { border-color: #0F172A; }
 
-/* Mobile Bottom Navigation Bar */
-.mobile-bottom-nav { display: none; }
+/* === v31.0 Single Floating '+' Add Button (Mobile) === */
+.mobile-add-fab { display: none; }
 @media (max-width: 768px) {
-  body { padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important; }
-  .mobile-bottom-nav {
-    display: grid;
-    grid-template-columns: 1fr 1fr auto 1fr 1fr;
-    align-items: center;
-    gap: 2px;
-    position: fixed;
-    left: 10px;
-    right: 10px;
-    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-    padding: 7px 8px;
-    border-radius: 22px;
-    background: rgba(255, 255, 255, 0.86);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(148, 163, 184, 0.25);
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
-    z-index: 900;
-  }
-  html[data-theme="dark"] .mobile-bottom-nav {
-    background: rgba(15, 23, 42, 0.88);
-    border-color: rgba(148, 163, 184, 0.22);
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
-  }
-  .mb-nav-btn {
+  body { padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)) !important; }
+  .mobile-add-fab {
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
-    padding: 6px 2px;
-    border: 0;
-    border-radius: 14px;
-    background: transparent;
-    color: var(--muted);
-    font-size: 10px;
-    font-weight: 700;
-    font-family: inherit;
-    cursor: pointer;
-    transition: background .16s ease, color .16s ease, transform .12s ease;
-  }
-  .mb-nav-btn .ico { font-size: 18px; line-height: 1.1; }
-  .mb-nav-btn.active {
-    color: var(--accent, #4F46E5);
-    background: rgba(99, 102, 241, 0.12);
-  }
-  html[data-theme="dark"] .mb-nav-btn.active {
-    color: #A5B4FC;
-    background: rgba(129, 140, 248, 0.18);
-  }
-  .mb-nav-btn:active { transform: scale(.94); }
-  .mb-nav-add {
-    width: 48px;
-    height: 48px;
-    border-radius: 16px;
-    border: 0;
-    margin: 0 4px;
+    position: fixed;
+    right: 16px;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    width: 56px;
+    height: 56px;
+    border-radius: 999px;
+    border: 2px solid rgba(255, 255, 255, 0.35);
     background: linear-gradient(135deg, #6366F1, #8B5CF6);
-    color: #fff;
-    font-size: 26px;
+    color: #FFFFFF;
+    font-size: 30px;
     font-weight: 700;
     line-height: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.42);
+    padding: 0;
+    box-shadow: 0 10px 26px rgba(79, 70, 229, 0.48), 0 2px 6px rgba(15, 23, 42, 0.18);
     cursor: pointer;
-    transition: transform .14s ease;
+    z-index: 900;
+    touch-action: manipulation;
+    transition: transform .14s ease, box-shadow .16s ease, filter .16s ease;
   }
-  .mb-nav-add:active { transform: scale(.92); }
-  .mb-nav-btn .due-dot { top: 2px; right: 12px; min-width: 15px; height: 15px; line-height: 15px; font-size: 9px; }
+  .mobile-add-fab:active {
+    transform: scale(.92);
+    filter: brightness(1.06);
+  }
+  html[data-theme="dark"] .mobile-add-fab {
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 12px 30px rgba(99, 102, 241, 0.56), 0 4px 10px rgba(0, 0, 0, 0.45);
+  }
 }
 
 
@@ -1418,7 +1379,7 @@ html[data-theme="dark"] #mainTabs .tab-btn[data-tab="sim"]   { --t-solid:linear-
   #mainTabs .tab-btn .tab-cnt { font-size: 10.5px; padding: 1px 5px; margin-left: 3px; }
 }
 
-/* === v30.8 Inline Calendar Day Summary Card === */
+/* === v31.0 Inline Calendar Day Summary Card === */
 .cal-day-summary {
   margin-top: 12px;
   padding: 12px 13px;
@@ -4807,8 +4768,7 @@ html[data-theme="dark"] .sim-rate-hint {
     setDot(document.querySelector('#mainTabs .tab-btn[data-tab="bills"]'), billsDue);
     setDot(document.querySelector('#mainTabs .tab-btn[data-tab="inst"]'), instDue);
     setDot(document.querySelector('#mainTabs .tab-btn[data-tab="notes"]'), remDue);
-    setDot(document.querySelector('#mobileBottomNav .mb-nav-btn[data-mb-tab="bills"]'), billsDue + instDue);
-    setDot(document.querySelector('#mobileBottomNav .mb-nav-btn[data-mb-tab="notes"]'), remDue);
+
     document.querySelectorAll("#mainTabs .tab-cnt").forEach((c) => {
       c.classList.toggle("is-zero", (c.textContent || "").trim() === "0");
     });
@@ -4833,33 +4793,18 @@ html[data-theme="dark"] .sim-rate-hint {
       try { localStorage.setItem("flowbot_privacy_v30", next ? "1" : "0"); } catch {}
     };
 
-    // Sync Mobile Bottom Nav with #mainTabs
-    const syncMbNav = (tab) => {
-      document.querySelectorAll("#mobileBottomNav .mb-nav-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.mbTab === tab || (tab === "inst" && b.dataset.mbTab === "bills"));
-      });
-    };
-    document.querySelectorAll("#mainTabs .tab-btn").forEach((t) => {
-      t.addEventListener("click", () => syncMbNav(t.dataset.tab));
+    // v31.0 Single Floating '+' Button (event delegation works reliably on mobile)
+    document.addEventListener("click", (ev) => {
+      const addBtn = ev.target.closest("#mbNavAddBtn");
+      if (!addBtn) return;
+      const openBtn = document.getElementById("btnOpenAdd");
+      if (openBtn) {
+        openBtn.click();
+      } else {
+        const m = document.getElementById("addModal");
+        if (m) m.classList.add("open");
+      }
     });
-    document.querySelectorAll("#mobileBottomNav .mb-nav-btn").forEach((b) => {
-      b.onclick = () => {
-        const target = document.querySelector(`#mainTabs .tab-btn[data-tab="${b.dataset.mbTab}"]`);
-        if (target) {
-          target.click();
-          const tabsEl = document.getElementById("mainTabs");
-          if (tabsEl) {
-            const topPos = Math.max(0, tabsEl.getBoundingClientRect().top + window.scrollY - 12);
-            window.scrollTo({ top: topPos, behavior: "smooth" });
-          }
-        }
-      };
-    });
-    const mbAdd = document.getElementById("mbNavAddBtn");
-    if (mbAdd) mbAdd.onclick = () => {
-      const m = document.getElementById("addModal");
-      if (m) m.classList.add("open");
-    };
   })();
 
 
@@ -5639,12 +5584,6 @@ html[data-theme="dark"] .sim-rate-hint {
 </div>
 
 
-<nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="เมนูหลักมือถือ">
-  <button type="button" class="mb-nav-btn active" data-mb-tab="tx"><span class="ico">💸</span><span>รายการ</span></button>
-  <button type="button" class="mb-nav-btn" data-mb-tab="bills"><span class="ico">🧾</span><span>บิล</span></button>
-  <button type="button" class="mb-nav-add" id="mbNavAddBtn" aria-label="เพิ่มรายการ">+</button>
-  <button type="button" class="mb-nav-btn" data-mb-tab="notes"><span class="ico">📝</span><span>งาน/โน้ต</span></button>
-  <button type="button" class="mb-nav-btn" data-mb-tab="sim"><span class="ico">🧮</span><span>จำลอง</span></button>
-</nav>
+<button type="button" class="mobile-add-fab" id="mbNavAddBtn" aria-label="เพิ่มรายการ">+</button>
 </body>
 </html>
