@@ -1411,7 +1411,7 @@ html[data-theme="dark"] #mainTabs .tab-btn[data-tab="sim"]   { --t-bg:rgba(249,1
   #mainTabs .tab-btn .tab-cnt { font-size: 10.5px; padding: 1px 5px; margin-left: 3px; }
 }
 
-/* === v30.6 Inline Calendar Day Summary Card === */
+/* === v30.7 Inline Calendar Day Summary Card === */
 .cal-day-summary {
   margin-top: 12px;
   padding: 12px 13px;
@@ -2597,22 +2597,23 @@ html[data-theme="dark"] .sim-rate-hint {
     const net = startBal + inc - expAmt + Number(data.debtCashAdj || 0);
     const totalSaved = Number(data.totalSaved || 0);
     const totalIn = Math.max(1, startBal + inc);
-    const savingRate = Math.max(0, Math.round(((totalIn - expAmt) / totalIn) * 100));
+    const savingRate = Math.max(0, Math.round((net / totalIn) * 100));
     const byCat = {};
     for (const r of rows) {
-      if (r.type === "expense") byCat[r.category || "อื่นๆ"] = (byCat[r.category || "อื่นๆ"] || 0) + Number(r.amount || 0);
+      if (r.type === "expense") { const ck = String(r.category || "อื่นๆ").trim() || "อื่นๆ"; byCat[ck] = (byCat[ck] || 0) + Number(r.amount || 0); }
     }
-    const topCats = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    const topCats = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
     const catHtml = topCats.length
       ? topCats.map(([c, amt]) => {
         const pct = expAmt > 0 ? Math.round((amt / expAmt) * 100) : 0;
         return `<div class="rep-cat"><div class="rep-cat-top"><span>${esc(c)}</span><b>-${amt.toLocaleString()} ฿ (${pct}%)</b></div><div class="rep-bar-bg"><div class="rep-bar-fg" style="width:${Math.min(100,pct)}%"></div></div></div>`;
       }).join("")
       : `<p style="color:#64748B;font-size:13px">ยังไม่มีรายจ่ายในเดือนนี้</p>`;
-    const txHtml = rows.slice(0, 80).map((r) => {
+    const repTxCap = 200;
+    const txHtml = rows.slice(0, repTxCap).map((r) => {
       const isInc = r.type === "income";
-      return `<tr><td>${esc(r.time_label || "")}</td><td style="white-space:nowrap"><span class="badge ${isInc ? "inc" : "exp"}">${isInc ? "รายรับ" : "รายจ่าย"}</span></td><td>${esc(r.category)}</td><td style="text-align:right;font-weight:700;color:${isInc ? "#059669" : "#E11D48"}">${isInc ? "+" : "-"}${Number(r.amount || 0).toLocaleString()} ฿</td></tr>`;
-    }).join("");
+      return `<tr><td>${esc(r.time_label || "")}</td><td style="white-space:nowrap"><span class="badge ${isInc ? "inc" : "exp"}">${isInc ? "รายรับ" : "รายจ่าย"}</span></td><td>${esc(String(r.category || "อื่นๆ").trim() || "อื่นๆ")}</td><td style="text-align:right;font-weight:700;color:${isInc ? "#059669" : "#E11D48"}">${isInc ? "+" : "-"}${Number(r.amount || 0).toLocaleString()} ฿</td></tr>`;
+    }).join("") + (rows.length > repTxCap ? `<tr><td colspan="4" style="text-align:center;color:#64748B;font-size:12px">แสดง ${repTxCap} รายการล่าสุด จากทั้งหมด ${rows.length} รายการ</td></tr>` : "");
     box.innerHTML = `<div class="rep-head">
         <div>
           <small style="color:#6366F1;font-weight:800">FLOW BOT • MONTHLY REPORT (READ-ONLY)</small>
@@ -3001,8 +3002,12 @@ html[data-theme="dark"] .sim-rate-hint {
     const rest = entries.slice(7).reduce((s, [, v]) => s + v, 0);
     if (rest > 0) {
       const otherIdx = top.findIndex(([k]) => k === "อื่นๆ");
-      if (otherIdx >= 0) top[otherIdx][1] += rest;
-      else top.push(["อื่นๆ", rest]);
+      if (otherIdx >= 0) {
+        top[otherIdx][0] = "อื่นๆ (รวมหมวดย่อย)";
+        top[otherIdx][1] += rest;
+      } else {
+        top.push(["หมวดย่อยอื่นๆ", rest]);
+      }
     }
     let offset = 25;
     const circles = top.map(([name, val], idx) => {
@@ -3018,7 +3023,7 @@ html[data-theme="dark"] .sim-rate-hint {
     const prevMap = {};
     for (const pr of prevRows) {
       if (pr.type !== kind) continue;
-      const pk = String(pr.category || "ทั่วไป");
+      const pk = String(pr.category || "อื่นๆ").trim() || "อื่นๆ";
       prevMap[pk] = (prevMap[pk] || 0) + Number(pr.amount || 0);
     }
     const hasPrevData = prevRows.length > 0;
@@ -3027,7 +3032,8 @@ html[data-theme="dark"] .sim-rate-hint {
       const color = COLORS[idx % COLORS.length];
       let deltaHtml = "";
       if (hasPrevData) {
-        const pv = prevMap[name] || 0;
+        const cmpName = name === "อื่นๆ (รวมหมวดย่อย)" ? "อื่นๆ" : name;
+        const pv = prevMap[cmpName] || 0;
         if (pv === 0) {
           deltaHtml = `<span class="cat-delta cd-new">ใหม่</span>`;
         } else {
@@ -3996,11 +4002,12 @@ html[data-theme="dark"] .sim-rate-hint {
     function getCurrentMetrics(){
       const inc = (state.rows || []).filter((r) => r.type === "income").reduce((s, r) => s + Number(r.amount || 0), 0);
       const exp = (state.rows || []).filter((r) => r.type === "expense").reduce((s, r) => s + Number(r.amount || 0), 0);
-      const net = Number(state.budget || 0) + Number(state.carryOver || 0) + inc - exp;
+      const net = Number(state.budget || 0) + Number(state.carryOver || 0) + inc - exp + Number(state.debtCashAdj || 0);
+      const spendable = net - Number(state.totalSaved || 0) - Number(state.pendingPayablesTotal || 0);
       const now = nowBkkInfo();
       const daysInMo = new Date(Date.UTC(y, m, 0)).getUTCDate();
       const remainDays = (y === now.y && m === now.m) ? Math.max(1, daysInMo - now.day + 1) : 1;
-      const baseDaily = Math.max(0, net / remainDays);
+      const baseDaily = Math.max(0, spendable / remainDays);
       const actDays = new Set();
       (state.rows || []).forEach((r) => { if (r.type === "expense") { const i = toBkkDayInfo(r.created_at); actDays.add(`${i.y}-${i.m}-${i.day}`); } });
       const avgDaily = exp / Math.max(1, actDays.size);
@@ -4502,7 +4509,7 @@ html[data-theme="dark"] .sim-rate-hint {
       const monthName = TH_FULL[(m - 1 + 12) % 12] + " " + (y + 543);
       const inc = state.rows.filter((r) => r.type === "income").reduce((s, r) => s + Number(r.amount || 0), 0);
       const exp = state.rows.filter((r) => r.type === "expense").reduce((s, r) => s + Number(r.amount || 0), 0);
-      const net = Number(state.budget || 0) + Number(state.carryOver || 0) + inc - exp;
+      const net = Number(state.budget || 0) + Number(state.carryOver || 0) + inc - exp + Number(state.debtCashAdj || 0);
       const activeDaysPng = new Set();
       state.rows.forEach((r) => {
         if (r.type !== "expense") return;
@@ -4513,10 +4520,21 @@ html[data-theme="dark"] .sim-rate-hint {
 
       const catMap = {};
       state.rows.filter((r) => r.type === "expense").forEach((r) => {
-        const k = String(r.category || "ทั่วไป");
+        const k = String(r.category || "อื่นๆ").trim() || "อื่นๆ";
         catMap[k] = (catMap[k] || 0) + Number(r.amount || 0);
       });
-      const topCats = Object.entries(catMap).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      const pngEntries = Object.entries(catMap).sort((a, b) => b[1] - a[1]);
+      const topCats = pngEntries.slice(0, 5).map(([k, v]) => [k, v]);
+      const pngRest = pngEntries.slice(5).reduce((s, [, v]) => s + v, 0);
+      if (pngRest > 0) {
+        const oIdx = topCats.findIndex(([k]) => k === "อื่นๆ");
+        if (oIdx >= 0) {
+          topCats[oIdx][0] = "อื่นๆ (รวมหมวดย่อย)";
+          topCats[oIdx][1] += pngRest;
+        } else {
+          topCats.push(["หมวดย่อยอื่นๆ", pngRest]);
+        }
+      }
 
       const roundRect = (x, yy, w, h, r) => {
         ctx.beginPath();
