@@ -1327,6 +1327,324 @@ html[data-theme="dark"] .due-dot { border-color: #0F172A; }
   .mb-nav-btn .due-dot { top: 2px; right: 12px; min-width: 15px; height: 15px; line-height: 15px; font-size: 9px; }
 }
 
+
+/* === v30.2 Distinct 7-Color Glossy Tab Pills (16px Desktop / 14px Mobile) === */
+#mainTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+#mainTabs .tab-btn {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  padding: 10px 18px !important;
+  border-radius: 999px !important;
+  border: 1.5px solid var(--t-bd, rgba(148,163,184,0.35)) !important;
+  background: var(--t-bg, #fff) !important;
+  color: var(--t-fg, #334155) !important;
+  box-shadow: 0 2px 8px rgba(15,23,42,0.06);
+  transition: transform .15s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+  white-space: nowrap;
+}
+#mainTabs .tab-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px var(--t-glow, rgba(15,23,42,0.12));
+}
+#mainTabs .tab-btn:active { transform: scale(.97); }
+#mainTabs .tab-btn.active {
+  background: var(--t-solid, #4F46E5) !important;
+  border-color: var(--t-solid, #4F46E5) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 18px var(--t-glow, rgba(79,70,229,0.38)) !important;
+}
+#mainTabs .tab-btn .tab-cnt {
+  font-size: 12px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-left: 4px;
+  background: rgba(15,23,42,0.08);
+  color: inherit;
+}
+#mainTabs .tab-btn.active .tab-cnt {
+  background: rgba(255,255,255,0.26);
+  color: #FFFFFF;
+}
+html[data-theme="dark"] #mainTabs .tab-btn .tab-cnt {
+  background: rgba(255,255,255,0.14);
+}
+#mainTabs .tab-btn .tab-cnt.is-zero {
+  opacity: 0.45;
+  font-weight: 600;
+}
+
+/* 7 Unique Colors — Light Mode */
+#mainTabs .tab-btn[data-tab="tx"]    { --t-bg:#EEF2FF; --t-bd:#C7D2FE; --t-fg:#3730A3; --t-solid:linear-gradient(135deg,#6366F1,#4F46E5); --t-glow:rgba(79,70,229,0.38); }
+#mainTabs .tab-btn[data-tab="goals"] { --t-bg:#ECFDF5; --t-bd:#A7F3D0; --t-fg:#047857; --t-solid:linear-gradient(135deg,#10B981,#059669); --t-glow:rgba(16,185,129,0.38); }
+#mainTabs .tab-btn[data-tab="bills"] { --t-bg:#FFFBEB; --t-bd:#FDE68A; --t-fg:#B45309; --t-solid:linear-gradient(135deg,#F59E0B,#D97706); --t-glow:rgba(245,158,11,0.40); }
+#mainTabs .tab-btn[data-tab="inst"]  { --t-bg:#F0F9FF; --t-bd:#BAE6FD; --t-fg:#0369A1; --t-solid:linear-gradient(135deg,#0EA5E9,#0284C7); --t-glow:rgba(14,165,233,0.38); }
+#mainTabs .tab-btn[data-tab="debts"] { --t-bg:#FFF1F2; --t-bd:#FECDD3; --t-fg:#BE123C; --t-solid:linear-gradient(135deg,#F43F5E,#E11D48); --t-glow:rgba(244,63,94,0.38); }
+#mainTabs .tab-btn[data-tab="notes"] { --t-bg:#F0FDFA; --t-bd:#99F6E4; --t-fg:#0F766E; --t-solid:linear-gradient(135deg,#14B8A6,#0D9488); --t-glow:rgba(20,184,166,0.38); }
+#mainTabs .tab-btn[data-tab="sim"]   { --t-bg:#FFF7ED; --t-bd:#FED7AA; --t-fg:#C2410C; --t-solid:linear-gradient(135deg,#F97316,#EA580C); --t-glow:rgba(249,115,22,0.38); }
+
+/* 7 Unique Colors — Dark Mode */
+html[data-theme="dark"] #mainTabs .tab-btn[data-tab="tx"]    { --t-bg:rgba(99,102,241,0.16);  --t-bd:rgba(129,140,248,0.45); --t-fg:#C7D2FE; }
+html[data-theme="dark"] #mainTabs .tab-btn[data-tab="goals"] { --t-bg:rgba(16,185,129,0.16);  --t-bd:rgba(52,211,153,0.45);  --t-fg:#A7F3D0; }
+html[data-theme="dark"] #mainTabs .tab-btn[data-tab="bills"] { --t-bg:rgba(245,158,11,0.16);  --t-bd:rgba(251,191,36,0.45);  --t-fg:#FDE68A; }
+html[data-theme="dark"] #mainTabs .tab-btn[data-tab="inst"]  { --t-bg:rgba(14,165,233,0.16);  --t-bd:rgba(56,189,248,0.45);  --t-fg:#BAE6FD; }
+html[data-theme="dark"] #mainTabs .tab-btn[data-tab="debts"] { --t-bg:rgba(244,63,94,0.16);   --t-bd:rgba(251,113,133,0.45); --t-fg:#FECDD3; }
+html[data-theme="dark"] #mainTabs .tab-btn[data-tab="notes"] { --t-bg:rgba(20,184,166,0.16);  --t-bd:rgba(45,212,191,0.45);  --t-fg:#99F6E4; }
+html[data-theme="dark"] #mainTabs .tab-btn[data-tab="sim"]   { --t-bg:rgba(249,115,22,0.16);  --t-bd:rgba(251,146,60,0.45);  --t-fg:#FED7AA; }
+
+@media (max-width: 768px) {
+  #mainTabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 8px;
+    padding-bottom: 4px;
+  }
+  #mainTabs::-webkit-scrollbar { display: none; }
+  #mainTabs .tab-btn {
+    font-size: 14px !important;
+    padding: 8px 13px !important;
+    flex: 0 0 auto;
+  }
+  #mainTabs .tab-btn .tab-cnt { font-size: 11px; padding: 1px 6px; }
+}
+
+
+/* === v30.3 Add Button + Card-Style Add Modal + Theme-Matched Sim Hero === */
+#btnOpenAdd {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 15.5px !important;
+  font-weight: 800 !important;
+  padding: 10px 18px !important;
+  border-radius: 14px !important;
+  background: linear-gradient(135deg, #6366F1, #4F46E5) !important;
+  color: #FFFFFF !important;
+  border: 0 !important;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.36) !important;
+  transition: transform .14s ease, box-shadow .18s ease;
+}
+#btnOpenAdd:hover { transform: translateY(-1px); box-shadow: 0 12px 24px rgba(79, 70, 229, 0.44) !important; }
+#btnOpenAdd:active { transform: scale(.96); }
+#btnOpenAdd .add-plus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.22);
+  color: #FFFFFF;
+  font-size: 19px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+/* Theme-matched Simulator Hero Cards (replace pure black) */
+.fin-hero {
+  background: linear-gradient(135deg, #6366F1 0%, #4F46E5 55%, #7C3AED 100%) !important;
+  border: 1px solid rgba(255,255,255,0.24) !important;
+  box-shadow: 0 16px 34px rgba(79,70,229,0.28), inset 0 1px 0 rgba(255,255,255,0.28) !important;
+}
+html[data-theme="dark"] .fin-hero {
+  background: linear-gradient(135deg, #312E81 0%, #1E1B4B 58%, #0F172A 100%) !important;
+  border: 1px solid rgba(129,140,248,0.28) !important;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.14) !important;
+}
+
+/* Card-Style Add Transaction Modal */
+.modal.add-modal-v303 {
+  max-width: 440px;
+  padding: 16px !important;
+  border-radius: 26px !important;
+  overflow: hidden;
+}
+.add-hero {
+  position: relative;
+  padding: 18px 18px 16px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+  color: #FFFFFF;
+  background: linear-gradient(135deg, #FB7185 0%, #E11D48 100%);
+  box-shadow: 0 12px 26px rgba(225, 29, 72, 0.30), inset 0 1px 0 rgba(255,255,255,0.28);
+  transition: background .25s ease, box-shadow .25s ease;
+}
+.add-hero.is-income {
+  background: linear-gradient(135deg, #34D399 0%, #059669 100%);
+  box-shadow: 0 12px 26px rgba(16, 185, 129, 0.30), inset 0 1px 0 rgba(255,255,255,0.28);
+}
+.add-close-x {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255,255,255,0.22);
+  color: #FFFFFF;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.add-close-x:hover { background: rgba(255,255,255,0.34); }
+.add-hero-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.92;
+  margin-bottom: 6px;
+}
+.add-hero-pill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.22);
+  font-size: 11px;
+  font-weight: 800;
+}
+.add-hero-amt {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.add-hero-sub {
+  font-size: 12.5px;
+  font-weight: 600;
+  opacity: 0.92;
+  margin-top: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.add-type-seg { margin-bottom: 12px; }
+.add-amt-input {
+  font-size: 26px !important;
+  font-weight: 800 !important;
+  text-align: center !important;
+  padding: 12px 14px !important;
+  border-radius: 16px !important;
+  font-variant-numeric: tabular-nums;
+  -moz-appearance: textfield;
+}
+.add-amt-input::-webkit-outer-spin-button,
+.add-amt-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.add-cat-input {
+  border-radius: 14px !important;
+  padding: 10px 14px !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+.add-tag-more {
+  margin: 8px 0 12px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px dashed var(--border);
+  background: rgba(148,163,184,0.06);
+}
+.add-tag-more summary {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+}
+.add-modal-actions {
+  display: grid !important;
+  grid-template-columns: auto 1fr;
+  gap: 8px;
+  margin-top: 6px;
+}
+.add-submit-btn {
+  width: 100%;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  padding: 12px 18px !important;
+  border-radius: 14px !important;
+  border: 0 !important;
+  color: #FFFFFF !important;
+  background: linear-gradient(135deg, #F43F5E, #E11D48) !important;
+  box-shadow: 0 8px 20px rgba(225, 29, 72, 0.30) !important;
+  transition: background .2s ease, box-shadow .2s ease, transform .14s ease;
+}
+.add-submit-btn.is-income {
+  background: linear-gradient(135deg, #10B981, #059669) !important;
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.30) !important;
+}
+.add-submit-btn:active { transform: scale(.97); }
+
+
+/* === v30.4 Larger Theme-Matched #simSubTabs + Live Interest Explainer === */
+.sim-top-nav {
+  flex-wrap: wrap;
+  gap: 10px !important;
+  margin-bottom: 14px !important;
+}
+#simSubTabs {
+  padding: 5px !important;
+  border-radius: 16px !important;
+  gap: 5px !important;
+  background: rgba(148,163,184,0.14) !important;
+  border: 1px solid var(--border) !important;
+}
+html[data-theme="dark"] #simSubTabs {
+  background: rgba(30,41,59,0.72) !important;
+  border-color: rgba(148,163,184,0.22) !important;
+}
+#simSubTabs button {
+  font-size: 14.5px !important;
+  font-weight: 700 !important;
+  padding: 9px 15px !important;
+  border-radius: 12px !important;
+  color: var(--muted) !important;
+  transition: background .18s ease, color .18s ease, box-shadow .18s ease, transform .12s ease;
+}
+#simSubTabs button:hover { color: var(--text) !important; }
+#simSubTabs button.active {
+  background: linear-gradient(135deg, #6366F1, #4F46E5) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 16px rgba(79,70,229,0.34) !important;
+}
+#simSubTabs button:active { transform: scale(.96); }
+.sim-rate-hint {
+  margin-top: 6px;
+  margin-bottom: 8px;
+  padding: 8px 11px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--muted);
+  background: rgba(99,102,241,0.08);
+  border: 1px solid rgba(99,102,241,0.18);
+}
+.sim-rate-hint b { color: var(--text); }
+html[data-theme="dark"] .sim-rate-hint {
+  background: rgba(99,102,241,0.15);
+  border-color: rgba(129,140,248,0.26);
+}
+@media (max-width: 768px) {
+  #simSubTabs button {
+    font-size: 13.5px !important;
+    padding: 8px 12px !important;
+  }
+}
+
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1465,7 +1783,7 @@ html[data-theme="dark"] .due-dot { border-color: #0F172A; }
     <div class="panel panel-char">
       <img class="pchar-bg pchar-samurai img-dark" src="./hero-warrior.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" /><img class="pchar-bg pchar-samurai img-light" src="./light-tech.jpg" alt="" aria-hidden="true" onerror="this.style.display='none'" />
       <div class="toolbar" style="margin-bottom:12px">
-        <button type="button" class="btn" id="btnOpenAdd">➕ เพิ่มรายการใหม่</button>
+        <button type="button" class="btn" id="btnOpenAdd"><span class="add-plus">+</span><span>เพิ่มรายการใหม่</span></button>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><button type="button" class="day-filter-pill" id="dayFilterPill"></button><div id="filterSummary" style="font-size:12.5px;color:var(--muted);font-weight:700"></div></div>
       </div>
       <div class="toolbar">
@@ -1608,22 +1926,27 @@ html[data-theme="dark"] .due-dot { border-color: #0F172A; }
 </div>
 
 <div class="modal-bg" id="addModal">
-  <div class="modal">
-    <h3>➕ เพิ่มรายการใหม่</h3>
+  <div class="modal add-modal-v303" id="addModalCard">
+    <div class="add-hero" id="addHeroCard">
+      <button type="button" class="add-close-x" id="addCloseX" aria-label="ปิด">✕</button>
+      <div class="add-hero-top">
+        <span>Flow bot</span>
+        <span class="add-hero-pill" id="addHeroPill">รายจ่าย</span>
+      </div>
+      <div class="add-hero-amt" id="addHeroAmt">-0 ฿</div>
+      <div class="add-hero-sub" id="addHeroSub">เลือกรายการและใส่จำนวนเงินด้านล่าง</div>
+    </div>
+
     <form id="addForm">
       <input type="hidden" id="addType" value="expense">
-      <div class="seg-full">
-        <button type="button" id="addTypeExp" class="active-exp">รายจ่าย (-)</button>
+      <div class="seg-full add-type-seg">
+        <button type="button" id="addTypeExp" class="active-exp">รายจ่าย (−)</button>
         <button type="button" id="addTypeInc">รายรับ (+)</button>
       </div>
-      <div class="field">
-        <label>ชื่อรายการ</label>
-        <input id="addCategory" type="text" placeholder="เลือกกดด้านล่าง หรือพิมพ์เอง เช่น ข้าว, ค่ารถ" required>
-        <div class="chip-row" id="addCatChips"></div>
-      </div>
-      <div class="field">
+
+      <div class="field add-amt-field">
         <label>จำนวนเงิน (บาท)</label>
-        <input id="addAmount" type="number" step="any" min="0.01" placeholder="ใส่จำนวนเงิน" required>
+        <input id="addAmount" class="add-amt-input" type="number" step="any" min="0.01" placeholder="0" inputmode="decimal" required>
         <div class="chip-row" id="addAmtChips">
           <button type="button" class="q-chip" data-amt="20">20</button>
           <button type="button" class="q-chip" data-amt="35">35</button>
@@ -1632,15 +1955,26 @@ html[data-theme="dark"] .due-dot { border-color: #0F172A; }
           <button type="button" class="q-chip" data-amt="60">60</button>
           <button type="button" class="q-chip" data-amt="100">100</button>
           <button type="button" class="q-chip" data-amt="200">200</button>
+          <button type="button" class="q-chip" data-amt="500">500</button>
         </div>
       </div>
+
       <div class="field">
-        <label>#แท็ก ทริป/งาน (ไม่บังคับ)</label>
-        <input id="addTag" type="text" placeholder="เช่น เชียงใหม่, โปรเจกต์">
+        <label>ชื่อรายการ</label>
+        <input id="addCategory" class="add-cat-input" type="text" placeholder="เลือกกดด้านล่าง หรือพิมพ์เอง เช่น ข้าว, ค่ารถ" required>
+        <div class="chip-row" id="addCatChips"></div>
       </div>
-      <div class="modal-actions">
+
+      <details class="add-tag-more">
+        <summary>🏷️ เพิ่ม #แท็ก ทริป/งาน (ไม่บังคับ)</summary>
+        <div class="field" style="margin:8px 0 0">
+          <input id="addTag" type="text" placeholder="เช่น เชียงใหม่, โปรเจกต์">
+        </div>
+      </details>
+
+      <div class="modal-actions add-modal-actions">
         <button type="button" class="btn btn-ghost" id="addCancel">ยกเลิก</button>
-        <button type="submit" class="btn" id="addSubmit">💾 บันทึกรายการ</button>
+        <button type="submit" class="btn add-submit-btn" id="addSubmit">บันทึกรายจ่าย</button>
       </div>
     </form>
   </div>
@@ -1861,6 +2195,7 @@ html[data-theme="dark"] .due-dot { border-color: #0F172A; }
               </select>
             </div>
           </div>
+          <div id="simRateHint" class="sim-rate-hint"></div>
 
           <!-- ตัวเลือกเสริมพับได้ -->
           <details class="fin-more">
@@ -2385,7 +2720,7 @@ html[data-theme="dark"] .due-dot { border-color: #0F172A; }
     exp, rows: [], donutKind: "expense", dateRange: "all", selectedDay: null, trendMonths: 6, selectedIds: new Set(),
     calY: y, calM: m, monthCache: {},
     trendEndY: y, trendEndM: m, trendSelectedYM: null,
-    debtFilter: "open", debtDir: "lent", txLimit: 20,
+    debtFilter: "open", debtDir: "lent", txLimit: 10,
   };
 
   const txBody = document.getElementById("txBody");
@@ -2629,9 +2964,13 @@ html[data-theme="dark"] .due-dot { border-color: #0F172A; }
       leg.innerHTML = `<div class="empty-state">ยังไม่มีข้อมูลในเดือนนี้</div>`;
       return;
     }
-    const top = entries.slice(0, 7);
+    const top = entries.slice(0, 7).map(([k, v]) => [k, v]);
     const rest = entries.slice(7).reduce((s, [, v]) => s + v, 0);
-    if (rest > 0) top.push(["อื่นๆ", rest]);
+    if (rest > 0) {
+      const otherIdx = top.findIndex(([k]) => k === "อื่นๆ");
+      if (otherIdx >= 0) top[otherIdx][1] += rest;
+      else top.push(["อื่นๆ", rest]);
+    }
     let offset = 25;
     const circles = top.map(([name, val], idx) => {
       const pct = (val / total) * 100;
@@ -3015,7 +3354,7 @@ html[data-theme="dark"] .due-dot { border-color: #0F172A; }
       return;
     }
     const isFiltering = Boolean(q || tf !== "all" || cf || tg || df || dt || state.selectedDay !== null || state.dateRange !== "all");
-    const limit = isFiltering ? list.length : Math.max(20, state.txLimit || 20);
+    const limit = isFiltering ? list.length : Math.max(10, state.txLimit || 10);
     const shown = list.slice(0, limit);
     const remCount = Math.max(0, list.length - shown.length);
     const rowsHtml = shown.map((r) => {
@@ -3073,7 +3412,7 @@ html[data-theme="dark"] .due-dot { border-color: #0F172A; }
     const pagerEl = document.getElementById("txPagerBar");
     if (pagerEl) {
       const canMore = !isFiltering && remCount > 0;
-      const canLess = !isFiltering && state.txLimit > 20 && list.length > 20;
+      const canLess = !isFiltering && state.txLimit > 10 && list.length > 10;
       if (!canMore && !canLess) {
         pagerEl.style.display = "none";
         pagerEl.innerHTML = "";
@@ -3085,9 +3424,9 @@ html[data-theme="dark"] .due-dot { border-color: #0F172A; }
           (canMore ? `<button type="button" class="tx-pager-btn" id="btnTxMore"><span>ดูเพิ่มเติม</span>${downSvg}</button>` : "") +
           (canLess ? `<button type="button" class="tx-pager-btn subtle" id="btnTxLess"><span>ย่อรายการ</span>${upSvg}</button>` : "");
         const bMore = document.getElementById("btnTxMore");
-        if (bMore) bMore.onclick = () => { state.txLimit = (state.txLimit || 20) + 20; renderTable(); };
+        if (bMore) bMore.onclick = () => { state.txLimit = (state.txLimit || 10) + 10; renderTable(); };
         const bLess = document.getElementById("btnTxLess");
-        if (bLess) bLess.onclick = () => { state.txLimit = 20; renderTable(); document.getElementById("tab-tx").scrollIntoView({ behavior: "smooth", block: "start" }); };
+        if (bLess) bLess.onclick = () => { state.txLimit = 10; renderTable(); document.getElementById("tab-tx").scrollIntoView({ behavior: "smooth", block: "start" }); };
       }
     }
 
@@ -3709,6 +4048,19 @@ html[data-theme="dark"] .due-dot { border-color: #0F172A; }
       if (dAvg) dAvg.textContent = `เฉลี่ยวันละ ${fmt(Math.round(monthly / 30))} ฿`;
       const tiEl = document.getElementById("simInstTotalIntHero");
       if (tiEl) tiEl.innerHTML = `ดอกเบี้ยรวม <b>${fmt(Math.round(totalInt))} ฿</b>`;
+      const rhEl = document.getElementById("simRateHint");
+      if (rhEl) {
+        if (rate === 0) {
+          rhEl.textContent = "✨ ผ่อน 0% ไม่มีดอกเบี้ยเพิ่ม จ่ายเท่าราคาเต็มของสินค้า";
+        } else if (mode === "flat_m") {
+          const yrFlat = (rate * 12).toFixed(2).replace(/\.00$/, "");
+          rhEl.innerHTML = `💡 ดอกคงที่ <b>${rate}%/เดือน</b> ≈ <b>${yrFlat}%/ปี</b> — คิดจากยอดเต็มทุกเดือน เทียบลดต้นลดดอกจริงจะสูงกว่าเกือบ 2 เท่า`;
+        } else if (mode === "flat_y") {
+          rhEl.innerHTML = `💡 ดอกคงที่ <b>${rate}%/ปี</b> — คิดจากยอดจัดก้อนแรกตลอดสัญญา (เรตรถใหม่ทั่วไป 1.99%–3.49% · มือสอง 3.5%–6.5%)`;
+        } else {
+          rhEl.innerHTML = `💡 ลดต้นลดดอก <b>${rate}%/ปี</b> — คิดดอกเฉพาะยอดหนี้ที่เหลืออยู่ ยิ่งโปะต้นลดลง ดอกเดือนหน้ายิ่งถูกลง`;
+        }
+      }
     }
 
     function applyCategory(cat){
@@ -4305,6 +4657,154 @@ html[data-theme="dark"] .due-dot { border-color: #0F172A; }
       requestAnimationFrame(tick);
     });
   }
+
+  // === v30 Polish: Privacy Eye, Mobile Bottom Nav & Due-Soon Red Dots ===
+  function updateDueSoonDots(){
+    const now = nowBkkInfo();
+    const todayMs = Date.UTC(now.y, now.m - 1, now.day);
+    const diffDays = (ymd) => {
+      if (!ymd || !/^\d{4}-\d{2}-\d{2}/.test(String(ymd))) return 999;
+      const [yy, mm, dd] = String(ymd).slice(0, 10).split("-").map(Number);
+      return Math.round((Date.UTC(yy, mm - 1, dd) - todayMs) / 86400000);
+    };
+    const daysInMo = new Date(Date.UTC(now.y, now.m, 0)).getUTCDate();
+
+    // Bills & Payables due within 0..3 days
+    let billsDue = 0;
+    (state.bills || []).forEach((b) => {
+      const dd = Number(b.due_day || 0);
+      if (dd >= 1 && dd <= 31) {
+        let gap = dd - now.day;
+        if (gap < 0) gap += daysInMo;
+        if (gap >= 0 && gap <= 3) billsDue++;
+      }
+    });
+    (state.pendingPayables || []).forEach((p) => {
+      if (!p.paid && diffDays(p.due_date) <= 3) billsDue++;
+    });
+
+    // Installments with next unpaid round due within 3 days (or overdue)
+    let instDue = 0;
+    (state.installments || []).forEach((pl) => {
+      const nextR = (pl.rounds || []).find((r) => !r.paid);
+      if (nextR && diffDays(nextR.due_date) <= 3) instDue++;
+    });
+
+    // Reminders not done due within 3 days (or overdue)
+    let remDue = 0;
+    (state.reminders || []).forEach((r) => {
+      if (!r.is_done && diffDays(r.due_date) <= 3) remDue++;
+    });
+
+    const setDot = (el, cnt) => {
+      if (!el) return;
+      let dot = el.querySelector(".due-dot");
+      if (cnt > 0) {
+        if (!dot) {
+          dot = document.createElement("span");
+          dot.className = "due-dot";
+          el.appendChild(dot);
+        }
+        dot.textContent = cnt > 9 ? "9+" : String(cnt);
+        dot.title = `ใกล้ครบกำหนด ${cnt} รายการ (ภายใน 3 วัน)`;
+      } else if (dot) {
+        dot.remove();
+      }
+    };
+
+    setDot(document.querySelector('#mainTabs .tab-btn[data-tab="bills"]'), billsDue);
+    setDot(document.querySelector('#mainTabs .tab-btn[data-tab="inst"]'), instDue);
+    setDot(document.querySelector('#mainTabs .tab-btn[data-tab="notes"]'), remDue);
+    setDot(document.querySelector('#mobileBottomNav .mb-nav-btn[data-mb-tab="bills"]'), billsDue + instDue);
+    setDot(document.querySelector('#mobileBottomNav .mb-nav-btn[data-mb-tab="notes"]'), remDue);
+    document.querySelectorAll("#mainTabs .tab-cnt").forEach((c) => {
+      c.classList.toggle("is-zero", (c.textContent || "").trim() === "0");
+    });
+  }
+
+  (function initV30Polish(){
+    // Privacy Eye Toggle
+    const privBtn = document.getElementById("btnPrivacyToggle");
+    const applyPriv = (on) => {
+      document.documentElement.classList.toggle("privacy-on", on);
+      if (privBtn) {
+        privBtn.classList.toggle("active", on);
+        privBtn.textContent = on ? "🙈" : "👁️";
+        privBtn.title = on ? "แสดงยอดเงิน" : "ซ่อนยอดเงิน";
+      }
+    };
+    const savedPriv = (() => { try { return localStorage.getItem("flowbot_privacy_v30") === "1"; } catch { return false; } })();
+    applyPriv(savedPriv);
+    if (privBtn) privBtn.onclick = () => {
+      const next = !document.documentElement.classList.contains("privacy-on");
+      applyPriv(next);
+      try { localStorage.setItem("flowbot_privacy_v30", next ? "1" : "0"); } catch {}
+    };
+
+    // Sync Mobile Bottom Nav with #mainTabs
+    const syncMbNav = (tab) => {
+      document.querySelectorAll("#mobileBottomNav .mb-nav-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.mbTab === tab || (tab === "inst" && b.dataset.mbTab === "bills"));
+      });
+    };
+    document.querySelectorAll("#mainTabs .tab-btn").forEach((t) => {
+      t.addEventListener("click", () => syncMbNav(t.dataset.tab));
+    });
+    document.querySelectorAll("#mobileBottomNav .mb-nav-btn").forEach((b) => {
+      b.onclick = () => {
+        const target = document.querySelector(`#mainTabs .tab-btn[data-tab="${b.dataset.mbTab}"]`);
+        if (target) {
+          target.click();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      };
+    });
+    const mbAdd = document.getElementById("mbNavAddBtn");
+    if (mbAdd) mbAdd.onclick = () => {
+      const m = document.getElementById("addModal");
+      if (m) m.classList.add("open");
+    };
+  })();
+
+
+  // === v30.3 Live Hero Preview Sync inside #addModal ===
+  (function initAddModalHeroV303(){
+    const hero = document.getElementById("addHeroCard");
+    const pill = document.getElementById("addHeroPill");
+    const amtEl = document.getElementById("addHeroAmt");
+    const subEl = document.getElementById("addHeroSub");
+    const submitBtn = document.getElementById("addSubmit");
+    const typeIn = document.getElementById("addType");
+    const amtIn = document.getElementById("addAmount");
+    const catIn = document.getElementById("addCategory");
+    const closeX = document.getElementById("addCloseX");
+    const modal = document.getElementById("addModal");
+
+    function syncHero(){
+      const isInc = (typeIn && typeIn.value === "income");
+      const rawAmt = Number((amtIn && amtIn.value) || 0);
+      const amtFmt = rawAmt > 0 ? rawAmt.toLocaleString("th-TH", { maximumFractionDigits: 2 }) : "0";
+      const catTxt = ((catIn && catIn.value) || "").trim();
+      if (hero) hero.classList.toggle("is-income", isInc);
+      if (pill) pill.textContent = isInc ? "รายรับ" : "รายจ่าย";
+      if (amtEl) amtEl.textContent = `${isInc ? "+" : "-"}${amtFmt} ฿`;
+      if (subEl) subEl.textContent = catTxt ? `${catTxt} · บันทึกลงแดชบอร์ดและ LINE` : "เลือกรายการและใส่จำนวนเงินด้านล่าง";
+      if (submitBtn) {
+        submitBtn.classList.toggle("is-income", isInc);
+        submitBtn.textContent = isInc ? "บันทึกรายรับ" : "บันทึกรายจ่าย";
+      }
+    }
+    if (closeX && modal) closeX.onclick = () => modal.classList.remove("open");
+    if (amtIn) amtIn.addEventListener("input", syncHero);
+    if (catIn) catIn.addEventListener("input", syncHero);
+    document.getElementById("addTypeExp")?.addEventListener("click", () => setTimeout(syncHero, 10));
+    document.getElementById("addTypeInc")?.addEventListener("click", () => setTimeout(syncHero, 10));
+    document.getElementById("addAmtChips")?.addEventListener("click", () => setTimeout(syncHero, 10));
+    document.getElementById("addCatChips")?.addEventListener("click", () => setTimeout(syncHero, 10));
+    document.getElementById("btnOpenAdd")?.addEventListener("click", () => setTimeout(syncHero, 20));
+    document.getElementById("mbNavAddBtn")?.addEventListener("click", () => setTimeout(syncHero, 20));
+    syncHero();
+  })();
 
   function renderAll(){
     renderStats();
@@ -4994,111 +5494,6 @@ html[data-theme="dark"] .due-dot { border-color: #0F172A; }
   })();
 
 
-
-  // === v30 Polish: Privacy Eye, Mobile Bottom Nav & Due-Soon Red Dots ===
-  function updateDueSoonDots(){
-    const now = nowBkkInfo();
-    const todayMs = Date.UTC(now.y, now.m - 1, now.day);
-    const diffDays = (ymd) => {
-      if (!ymd || !/^\d{4}-\d{2}-\d{2}/.test(String(ymd))) return 999;
-      const [yy, mm, dd] = String(ymd).slice(0, 10).split("-").map(Number);
-      return Math.round((Date.UTC(yy, mm - 1, dd) - todayMs) / 86400000);
-    };
-    const daysInMo = new Date(Date.UTC(now.y, now.m, 0)).getUTCDate();
-
-    // Bills & Payables due within 0..3 days
-    let billsDue = 0;
-    (state.bills || []).forEach((b) => {
-      const dd = Number(b.due_day || 0);
-      if (dd >= 1 && dd <= 31) {
-        let gap = dd - now.day;
-        if (gap < 0) gap += daysInMo;
-        if (gap >= 0 && gap <= 3) billsDue++;
-      }
-    });
-    (state.payables || []).forEach((p) => {
-      if (!p.paid && diffDays(p.due_date) <= 3) billsDue++;
-    });
-
-    // Installments with next unpaid round due within 3 days (or overdue)
-    let instDue = 0;
-    (state.installments || []).forEach((pl) => {
-      const nextR = (pl.rounds || []).find((r) => !r.paid);
-      if (nextR && diffDays(nextR.due_date) <= 3) instDue++;
-    });
-
-    // Reminders not done due within 3 days (or overdue)
-    let remDue = 0;
-    (state.reminders || []).forEach((r) => {
-      if (!r.is_done && diffDays(r.due_date) <= 3) remDue++;
-    });
-
-    const setDot = (el, cnt) => {
-      if (!el) return;
-      let dot = el.querySelector(".due-dot");
-      if (cnt > 0) {
-        if (!dot) {
-          dot = document.createElement("span");
-          dot.className = "due-dot";
-          el.appendChild(dot);
-        }
-        dot.textContent = cnt > 9 ? "9+" : String(cnt);
-        dot.title = `ใกล้ครบกำหนด ${cnt} รายการ (ภายใน 3 วัน)`;
-      } else if (dot) {
-        dot.remove();
-      }
-    };
-
-    setDot(document.querySelector('#mainTabs .tab-btn[data-tab="bills"]'), billsDue);
-    setDot(document.querySelector('#mainTabs .tab-btn[data-tab="inst"]'), instDue);
-    setDot(document.querySelector('#mainTabs .tab-btn[data-tab="notes"]'), remDue);
-    setDot(document.querySelector('#mobileBottomNav .mb-nav-btn[data-mb-tab="bills"]'), billsDue + instDue);
-    setDot(document.querySelector('#mobileBottomNav .mb-nav-btn[data-mb-tab="notes"]'), remDue);
-  }
-
-  (function initV30Polish(){
-    // Privacy Eye Toggle
-    const privBtn = document.getElementById("btnPrivacyToggle");
-    const applyPriv = (on) => {
-      document.documentElement.classList.toggle("privacy-on", on);
-      if (privBtn) {
-        privBtn.classList.toggle("active", on);
-        privBtn.textContent = on ? "🙈" : "👁️";
-        privBtn.title = on ? "แสดงยอดเงิน" : "ซ่อนยอดเงิน";
-      }
-    };
-    const savedPriv = (() => { try { return localStorage.getItem("flowbot_privacy_v30") === "1"; } catch { return false; } })();
-    applyPriv(savedPriv);
-    if (privBtn) privBtn.onclick = () => {
-      const next = !document.documentElement.classList.contains("privacy-on");
-      applyPriv(next);
-      try { localStorage.setItem("flowbot_privacy_v30", next ? "1" : "0"); } catch {}
-    };
-
-    // Sync Mobile Bottom Nav with #mainTabs
-    const syncMbNav = (tab) => {
-      document.querySelectorAll("#mobileBottomNav .mb-nav-btn").forEach((b) => {
-        b.classList.toggle("active", b.dataset.mbTab === tab || (tab === "inst" && b.dataset.mbTab === "bills"));
-      });
-    };
-    document.querySelectorAll("#mainTabs .tab-btn").forEach((t) => {
-      t.addEventListener("click", () => syncMbNav(t.dataset.tab));
-    });
-    document.querySelectorAll("#mobileBottomNav .mb-nav-btn").forEach((b) => {
-      b.onclick = () => {
-        const target = document.querySelector(`#mainTabs .tab-btn[data-tab="${b.dataset.mbTab}"]`);
-        if (target) {
-          target.click();
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        }
-      };
-    });
-    const mbAdd = document.getElementById("mbNavAddBtn");
-    if (mbAdd) mbAdd.onclick = () => {
-      const m = document.getElementById("addModal");
-      if (m) m.classList.add("open");
-    };
-  })();
 
 </script>
 
