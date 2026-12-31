@@ -1248,7 +1248,7 @@ html.privacy-on #safeDaily:hover {
 }
 html[data-theme="dark"] .due-dot { border-color: #0F172A; }
 
-/* === v31.0 Single Floating '+' Add Button (Mobile) === */
+/* === v31.1 Single Floating '+' Add Button (Mobile) === */
 .mobile-add-fab { display: none; }
 @media (max-width: 768px) {
   body { padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px)) !important; }
@@ -1379,7 +1379,7 @@ html[data-theme="dark"] #mainTabs .tab-btn[data-tab="sim"]   { --t-solid:linear-
   #mainTabs .tab-btn .tab-cnt { font-size: 10.5px; padding: 1px 5px; margin-left: 3px; }
 }
 
-/* === v31.0 Inline Calendar Day Summary Card === */
+/* === v31.1 Inline Calendar Day Summary Card === */
 .cal-day-summary {
   margin-top: 12px;
   padding: 12px 13px;
@@ -3330,12 +3330,15 @@ html[data-theme="dark"] .sim-rate-hint {
     document.getElementById("bulkText").textContent = `เลือกไว้ ${n} รายการ`;
   }
 
+  // v31.1 Normalize category key (strips invisible chars & unifies Thai Unicode NFC)
+  const normCatFilter = (s) => String(s ?? "").normalize("NFC").replace(/[\u200B-\u200D\uFEFF\u00A0]/g, " ").replace(/\s+/g, " ").trim() || "อื่นๆ";
+
   function populateCatFilter(){
     if (!catFilter) return;
     const prev = catFilter.value;
     const cats = new Set();
     for (const r of state.rows) {
-      const c = String(r.category || "").trim();
+      const c = normCatFilter(r.category);
       if (c) cats.add(c);
     }
     const opts = [`<option value="">ทุกหมวด</option>`];
@@ -3358,7 +3361,7 @@ html[data-theme="dark"] .sim-rate-hint {
     const now = nowBkkInfo();
     const list = state.rows.filter((r) => {
       if (tf !== "all" && r.type !== tf) return false;
-      if (cf && String(r.category || "").trim() !== cf) return false;
+      if (cf && normCatFilter(r.category) !== cf) return false;
       if (tg && !extractTags(r.raw_text).includes(tg)) return false;
       if (q && !(String(r.category || "") + " " + String(r.raw_text || "")).toLowerCase().includes(q)) return false;
       if (df || dt) {
@@ -4793,7 +4796,7 @@ html[data-theme="dark"] .sim-rate-hint {
       try { localStorage.setItem("flowbot_privacy_v30", next ? "1" : "0"); } catch {}
     };
 
-    // v31.0 Single Floating '+' Button (event delegation works reliably on mobile)
+    // v31.1 Single Floating '+' Button (event delegation works reliably on mobile)
     document.addEventListener("click", (ev) => {
       const addBtn = ev.target.closest("#mbNavAddBtn");
       if (!addBtn) return;
